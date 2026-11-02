@@ -277,7 +277,7 @@ export default async function SolutionPage({ params }: Props) {
               </div>
               <div className="reveal" style={{ ['--d' as string]: '160ms' }}>
                 <h3 className="t-label text-fg-3">Stack</h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
+                <ul className="mt-4 flex flex-wrap gap-2 [&>.chip]:whitespace-normal">
                   {s.stack.map((x) => (
                     <li key={x} className="chip font-mono text-[0.8rem]">
                       {x}

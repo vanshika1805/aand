@@ -50,12 +50,12 @@ export function Footer() {
           </p>
           <div className="mt-8 space-y-2 text-fg-2">
             <p>
-              <a href={`mailto:${site.email}`} className="link-underline hover:text-fg" data-track="email_click">
+              <a href={`mailto:${site.email}`} className="link-underline -my-1 inline-block bg-origin-content py-1 hover:text-fg" data-track="email_click">
                 {site.email}
               </a>
             </p>
             <p>
-              <a href={site.phoneHref} className="link-underline hover:text-fg" data-track="phone_click">
+              <a href={site.phoneHref} className="link-underline -my-1 inline-block bg-origin-content py-1 hover:text-fg" data-track="phone_click">
                 {site.phone}
               </a>
             </p>
@@ -93,14 +93,14 @@ export function Footer() {
           {categories.map((cat) => (
             <div key={cat.slug}>
               <h2 className="t-label text-fg-3">
-                <Link prefetch={false} href={`/services/${cat.slug}`} className="hover:text-accent-text">
+                <Link prefetch={false} href={`/services/${cat.slug}`} className="-my-2 inline-block py-2 hover:text-accent-text">
                   {cat.name}
                 </Link>
               </h2>
               <ul className="mt-4 space-y-2.5 text-[0.95rem] text-fg-2">
                 {servicesIn(cat.slug).map((s) => (
                   <li key={s.slug}>
-                    <Link prefetch={false} href={`/services/${s.slug}`} className="hover:text-fg">
+                    <Link prefetch={false} href={`/services/${s.slug}`} className="-my-1 inline-block py-1 hover:text-fg">
                       {s.name}
                     </Link>
                   </li>
@@ -113,7 +113,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-[0.95rem] text-fg-2">
               {company.map((c) => (
                 <li key={c.href}>
-                  <Link prefetch={false} href={c.href} className="hover:text-fg">
+                  <Link prefetch={false} href={c.href} className="-my-1 inline-block py-1 hover:text-fg">
                     {c.label}
                   </Link>
                 </li>
@@ -137,22 +137,22 @@ export function Footer() {
         </p>
         <ul className="flex gap-6">
           <li>
-            <Link prefetch={false} href="/privacy" className="hover:text-fg">
+            <Link prefetch={false} href="/privacy" className="-my-1 inline-block py-1 hover:text-fg">
               Privacy
             </Link>
           </li>
           <li>
-            <Link prefetch={false} href="/terms" className="hover:text-fg">
+            <Link prefetch={false} href="/terms" className="-my-1 inline-block py-1 hover:text-fg">
               Terms
             </Link>
           </li>
           <li>
-            <Link href="/sitemap.xml" className="hover:text-fg" prefetch={false}>
+            <Link href="/sitemap.xml" className="-my-1 inline-block py-1 hover:text-fg" prefetch={false}>
               Sitemap
             </Link>
           </li>
           <li>
-            <ConsentSettingsButton className="hover:text-fg" />
+            <ConsentSettingsButton className="-my-1 py-1 hover:text-fg" />
           </li>
         </ul>
       </div>

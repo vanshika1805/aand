@@ -230,7 +230,7 @@ export default function BillingDemo({ compact = false }: DemoProps) {
       <section className="ui-panel p-4" aria-labelledby="bill-to">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h3 id="bill-to" className="text-sm font-[750]">Bill to</h3>
-          <button type="button" className="ui-link text-[0.72rem]" onClick={() => setParty('buyer', 'gstin', SAMPLE_BUYER_GSTIN)}>
+          <button type="button" className="ui-link -my-1 py-1 text-[0.72rem]" onClick={() => setParty('buyer', 'gstin', SAMPLE_BUYER_GSTIN)}>
             Try a sample Maharashtra GSTIN
           </button>
         </div>

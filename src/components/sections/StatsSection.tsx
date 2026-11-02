@@ -1,19 +1,16 @@
 import { site } from '@/content/site';
-import { creatorCount } from '@/content/creators';
-import { brandCount } from '@/content/brands';
 import { Counter } from '@/components/motion/Counter';
 import { Motif } from '@/components/motion/Motif';
 import { cx } from '@/lib/utils';
 
-/** Headline numbers. Creator/brand counts are computed; projects/clients come from site.ts (⚠ verify). */
-export function StatsSection({ totalSubscribers }: { totalSubscribers: number | null }) {
+/** Headline numbers, all from site.ts: projects/clients (⚠ verify) and the owner's network-wide creator figures (D-068). */
+export function StatsSection() {
+  const { projects, clients, creatorsInTouch, reach } = site.stats;
   const stats = [
-    { value: site.stats.projects.value, suffix: site.stats.projects.suffix, label: site.stats.projects.label, compact: false },
-    { value: site.stats.clients.value, suffix: site.stats.clients.suffix, label: site.stats.clients.label, compact: false },
-    { value: creatorCount, suffix: '', label: 'Creators in our network', compact: false },
-    totalSubscribers
-      ? { value: totalSubscribers, suffix: '+', label: 'Combined subscribers', compact: true }
-      : { value: brandCount, suffix: '', label: 'Brands featured', compact: false },
+    { ...projects, compact: false },
+    { ...clients, compact: false },
+    { ...creatorsInTouch, compact: false },
+    { ...reach, compact: true },
   ];
 
   return (

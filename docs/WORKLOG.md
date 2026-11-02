@@ -536,3 +536,45 @@ waves with the whole catalogue listed now). D-051 … D-054. This round is **Pha
 - All 40 checked tab by tab at 1440; one per direction at full size; hover scroll checked; 390 checked (tabs wrap,
   cards stack, no overflow); arrow keys switch business. Production build clean (408 pages), no console errors, all
   40 designs present in the HTML.
+
+## 2026-11-02 — The title sequence becomes the home hero (D-067)
+
+### 41. Built and verified
+- `sections/Hero.tsx` + `sections/hero.css`: hero lab option 36 moved out of the lab (component from `HeroSetH`,
+  styles from `hero-lab-7.css`, loops switched to the global `spin`/`marquee` keyframes). The home page passes it
+  the creators' combined subscribers (the same figure as the stats section). The lab shows 36 from there; the
+  previous collage hero is lab option 0 (`hero-lab/HeroPrevious.tsx`).
+- The cut is held while the first-visit intro covers the page: checked with `?intro` — the clock stays at 0 during
+  the intro and starts when it ends, or right after a skip click.
+- All seven scenes checked at 1440 and 390 against the lab version: identical. No horizontal overflow, no console
+  errors. Reduced motion: rests on the end card. Production build clean (447 pages).
+- Owner follow-up: the lower third (headline, pitch, CTAs) removed — the motion graphic is the whole hero; the h1
+  stays, visually hidden. Desktop scenes now centre in the full stage (the room kept for the bar is gone).
+- Owner follow-up: slight zoom on scroll. Measured at 1440 and 390: scale 1.00 at the top, rising evenly to 1.12
+  exactly as the hero leaves the screen; clipped inside the hero; stays 1.00 with reduced motion. Build clean.
+- Found, not part of this change: with reduced motion, pages using `StickyStack` (home services cards, web
+  development page) log a React hydration error (#418) — `useReducedMotion()` differs between server and client.
+
+## 2026-11-02 — Headline creator figures and hero content (D-068)
+
+### 42. Built and verified
+- `site.ts`: `stats.reach` and `stats.creatorsInTouch`. Used by the hero, `StatsSection` (no longer takes the live
+  total; home and About stop fetching it) and the /creators headline card.
+- Hero: TecARC in the website scene; creators scene "1,740+ creators" with "In touch · and still counting"; subscriber
+  scene "100M+" in solid pink.
+- Owner follow-up: scroll zoom raised from 1.12× to 1.2×.
+- Owner follow-up: the end card's logo is back to its brand colours (cyan wings); the hero no longer overrides the accent colour.
+
+## 2026-11-02 — Mobile and all-devices pass (D-070), rocket intro (D-069)
+
+### 43. Mobile pass
+- Audit of all 204 sitemap pages at 5 widths (CDP script) plus Lighthouse mobile on 7 pages; fixes as listed in
+  D-070 (CLS from the first-screen marquees, solution stack chips, reduced-motion hydration error, tap targets,
+  small labels, home review fan at 1024 px). After: CLS 0 on every page measured; re-audit of all pages clean.
+- Lighthouse performance numbers from the second run are not comparable with the first: the machine was running a
+  game and other apps at the time. A same-conditions A/B (first vs return visits, alternating) was used instead.
+
+### 44. Rocket intro
+- `IntroLoader.tsx` rewritten (rocket, flame, trail, smoke, sparks, thrown pieces, badge); its CSS block in
+  `globals.css` replaced (paper-fold rules removed). Checked frame by frame at 1440 and 390, the end and skip paths
+  and the home hero hold; production build clean (447 pages).

@@ -628,3 +628,84 @@ If you want to change a decision, add a new entry that supersedes the old one.
 - Tabs are radio buttons styled as pills (CSS only): all 40 designs are in the HTML, the arrow keys switch
   business, nothing needs JavaScript. Hovering a design scrolls its page inside the frame (off with reduced
   motion). The web development page is about 155 KB gzipped with the gallery (was 111 KB).
+
+---
+
+## Round 8 — owner feedback (2 Nov 2026): the title sequence becomes the home hero
+
+### D-067 · Home hero: the title sequence (replaces D-036)
+- Why: the owner picked hero lab option 36 ("Title sequence") and asked for it on the home page with the same look
+  and motion.
+- What: a 15-second promo cut on one CSS clock. Seven scenes: "Got an idea?" → what we build (three marquee
+  rows, "We build it.") → a real client site going live (Daksh Healthcare, browser + phone) → "Then we launch it."
+  → five creator cards and the creator count → combined subscribers (live; the brand count without the YouTube
+  key) → the end card. A skewed bar wipes every cut. The motion graphic is the whole hero: the owner asked to drop
+  the lab version's lower third (headline, pitch, CTAs), so the stage fills the space under the header. The stage
+  is decorative (`aria-hidden`); the page's h1 (the keyword sentence) is kept but visually hidden, and "Start a
+  project" stays in the header.
+- Moved out of the lab, not duplicated: `sections/Hero.tsx` + `sections/hero.css` are the only copy; the lab shows
+  option 36 from there. Its rotate/marquee loops use the global `spin` and `marquee` keyframes instead of the
+  lab's. The previous collage hero (D-036) is lab option 0 (`hero-lab/HeroPrevious.tsx`).
+- First visit: the cut is held while the intro covers the page and starts as the intro clears or is skipped, so
+  visitors see it from "Got an idea?". Browsers without `:has()` let it run underneath; without JavaScript it simply
+  plays. Off screen it pauses (`data-loop`); with reduced motion it rests on the end card.
+- Scroll: the picture pushes in (to 1.2×, inside its frame; first 1.12×, raised on the owner's request) from the
+  first pixel of scroll until the hero has left the screen — a CSS scroll-driven animation on the root scroller,
+  no JavaScript. Gentler than the old
+  hero's zoom-through (1.35× and a fade), and on every screen size, since the hero is no longer taller than a phone
+  screen. Off with reduced motion; static where scroll timelines are not supported.
+
+### D-068 · Headline creator figures: 100M+ subscribers, 1,740+ creators in touch
+- Why: the owner gave the network-wide figures to show: 100 million subscribers and 1,740+ creators in touch, still
+  counting. The live YouTube total (49.1M) only covers the 34 creators listed on /creators.
+- What: `site.stats.reach` (100M+, "Combined subscribers") and `site.stats.creatorsInTouch` (1,740+, "Creators in
+  touch") replace the live total and the listed count wherever a headline stat is shown: the home hero (creators
+  scene now reads "1,740+ creators · In touch · and still counting"), the stats band (home and About) and the
+  /creators headline card, whose "Live from YouTube" note was replaced as it would no longer be true. Copy that
+  describes the listed network ("a network of 34 creators", the /creators title, meta descriptions) still uses the
+  computed count; each creator card still shows its own live numbers.
+- Hero website scene now shows TecARC (tecarc.in, desktop + phone) instead of Daksh Healthcare.
+- The hero's subscriber number is one solid colour (the hero pink) instead of gradient text, on the owner's call.
+
+### D-069 · Intro: the logo is a rocket (replaces the paper-fold intro of D-039)
+- Why: the owner's idea — the Arcade logo is shaped like a rocket, so the loading animation should launch it, and
+  its thrust should throw the social icons and the rest out until they fill the page, then the site loads. Asked
+  for the logo to fill about half the screen.
+- What (≈ 4.1 s): the logo assembles on a launch pad with its own entrance (wings in, gems drop), the engine
+  ignites (flame with a cyan core and orange outer flame, rumble, glow and smoke on the ground) and it lifts off at
+  1 s with an accelerating climb and an exhaust trail. During the climb the exhaust throws the 12 service cards,
+  the 6 social icons and sparks: each piece flies out of the flame — from where the flame is at that moment — on an
+  arc to its landing spot, so the screen fills. The brand badge pops into the middle at 2.05 s; at 2.85 s everything
+  falls away under gravity while the backdrop lifts and the site appears; the home hero then starts from the top.
+- Size: about 46% of the screen height on landscape screens (`min(80vw, 54vh)` wide), about 90% of the width on
+  phones (limited by the width there).
+- Unchanged: CSS only, the page fully rendered underneath (no effect on SEO/LCP); first visit only (30 days, D-041);
+  skipped on any click or key; off with reduced motion and without JavaScript; `--intro-delay`, the 2.95 s backdrop
+  fade and the 4.1 s end are the same, so IntroSkip and the home hero's hold work as before.
+- Cost: every intro animation runs on the compositor (Lighthouse lists none of them as non-composited). Measured
+  back to back on the same machine, first visits (intro) cost no more main-thread time than return visits.
+
+### D-070 · Mobile and all-devices pass
+- How: every page in the sitemap (204) loaded at 320, 390, 768, 1024 and 1280 px, checking content cut off at the
+  screen edge (the body clips x, so overflow hides content rather than scrolling), document overflow, the share of
+  text under 12 px, tap targets under 24 px and console errors / failed requests; Lighthouse (mobile) on 7 pages.
+- Found and fixed:
+  - Layout shift on every page (CLS 0.03–0.05): the announcement bar's marquee used `content-visibility: auto`, so it
+    first laid out at its 3rem placeholder and then shrank, moving the whole page up 28 px. The marquees in the first
+    screen (announcement bar, home brand strip) opt out (`.marquee-eager`); off-screen ones keep the saving. CLS is 0.
+  - Solution pages (30): long "Stack" chips (`white-space: nowrap`) ran off the screen at 768–1024 px; they wrap now.
+  - Reduced-motion visitors got a React hydration error (#418) on pages with `StickyStack` (home, web development):
+    it read the preference during hydration; it now hydrates as "no preference" and updates (`useSyncExternalStore`).
+  - Tap targets: breadcrumb links, footer links (headings, lists, email/phone, legal row, cookie settings), the
+    "How we measured" toggle and a demo link get 28–30 px hit areas; padding is cancelled by negative margins, so the
+    layout does not move.
+  - Text: the "Popular" badge and the reel captions were 10–11 px; now 12 px.
+  - Home review fan (D-046) at 1024–1150 px: seven tilted cards on fixed 7.2rem steps ran ~36 px past each screen
+    edge once the fan opened. The steps now scale with the width up to 1280 px (`min(7.2rem, 9vw)`, hover
+    `min(8.6rem, 10.5vw)`); at 1280 px and up it looks as before; at 1024 px it keeps 31 px clear of each edge.
+- After (390/768/1024 px, all 204 pages): content cut off at the screen edge 35 → 0, tap targets under 24 px
+  4,920 → 203 (left: buttons inside the interactive demos), no page wider than the screen, no console errors, no
+  failed requests; accessibility, best practices and SEO unchanged (100 on most pages; 97 on two).
+- Not changed: the web development and solutions catalogue pages are heavy by design (40 designs and 98 previews in
+  the HTML, D-065/D-066; ~1.1 MB raw HTML) — the next step there would be rendering below-the-fold parts on demand.
+  The mockups' tiny text is decorative (each frame is one labelled image) and does not affect the SEO score.

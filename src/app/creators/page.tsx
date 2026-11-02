@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
+import { site } from '@/content/site';
 import { creators, creatorCount, niches } from '@/content/creators';
 import { faqGroups } from '@/content/faqs';
 import { getService } from '@/content/services';
 import { creatorsJsonLd, pageMetadata } from '@/lib/seo';
-import { getChannels, totalSubscribers } from '@/lib/youtube';
+import { getChannels } from '@/lib/youtube';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Page } from '@/components/layout/Page';
 import { PageHero } from '@/components/pages/PageHero';
@@ -35,7 +36,6 @@ const creatorBenefits = [
 
 export default async function CreatorsPage() {
   const channels = await getChannels(creators.map((c) => c.handle));
-  const total = totalSubscribers(channels);
   const partners = creators.filter((c) => c.tier === 'partner');
   const network = creators.filter((c) => c.tier === 'network');
   const campaignSteps = getService('influencer-marketing')?.process;
@@ -49,12 +49,13 @@ export default async function CreatorsPage() {
         intro={`Gaming, tech, food, comedy, vlogs and lifestyle — ${niches.length} niches, one team that casts, briefs and reports. Brands get authentic reach; creators get deals, editing and growth.`}
         aside={
           <div className="card p-8 md:p-10">
-            <p className="t-label text-fg-3">{total ? 'Combined YouTube subscribers' : 'Creators in the network'}</p>
+            <p className="t-label text-fg-3">{site.stats.reach.label}</p>
             <p className="t-display mt-4 text-accent-text">
-              {total ? <Counter value={total} compact suffix="+" /> : creatorCount}
+              <Counter value={site.stats.reach.value} compact suffix={site.stats.reach.suffix} />
             </p>
             <p className="mt-4 text-sm text-fg-2">
-              {total ? 'Live from YouTube, refreshed daily.' : `Across ${niches.map((n) => n.toLowerCase()).join(', ')}.`}
+              Across {site.stats.creatorsInTouch.value.toLocaleString('en-IN')}
+              {site.stats.creatorsInTouch.suffix} creators we are in touch with — and still counting.
             </p>
           </div>
         }

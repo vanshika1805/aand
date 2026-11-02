@@ -25,7 +25,7 @@ export function ServiceCard({ service, className, index = 0 }: { service: Servic
           className="absolute inset-0 m-auto h-[88%] w-[88%] text-fg transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105"
         />
         {service.popular && (
-          <span className="t-label absolute left-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[0.65rem] text-[#001018]">
+          <span className="t-label absolute left-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[#001018]">
             Popular
           </span>
         )}

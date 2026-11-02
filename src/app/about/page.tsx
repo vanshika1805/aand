@@ -11,8 +11,6 @@ import { Button } from '@/components/ui/Button';
 import { ScrubText } from '@/components/motion/ScrubText';
 import { StatsSection } from '@/components/sections/StatsSection';
 import { CtaBand } from '@/components/sections/CtaBand';
-import { getChannels, totalSubscribers } from '@/lib/youtube';
-import { creators } from '@/content/creators';
 
 export const revalidate = 86400;
 
@@ -41,10 +39,7 @@ const phases = [
   { phase: 'Scale & growth', text: 'Double down on what works — creators, content, features and new markets.', deliverables: ['Growth plan', 'Roadmap', 'Retainers'] },
 ];
 
-export default async function AboutPage() {
-  const channels = await getChannels(creators.map((c) => c.handle));
-  const total = totalSubscribers(channels);
-
+export default function AboutPage() {
   return (
     <Page>
       <PageHero
@@ -170,7 +165,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <StatsSection totalSubscribers={total} />
+      <StatsSection />
       <CtaBand title="Let’s build something *together.*" />
       <JsonLd data={webPageJsonLd('AboutPage', '/about', `About ${site.name}`)} />
     </Page>

@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties } from 'react';
 import {
   Bot,
   Clapperboard,
@@ -15,7 +15,6 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { SocialIcon, type SocialIconName } from '@/components/ui/SocialIcon';
-import { cx } from '@/lib/utils';
 import { LogoMark } from './Logo';
 import { IntroSkip } from './IntroSkip';
 
@@ -61,26 +60,30 @@ const socials: SocialItem[] = [
   { name: 'discord', land: [51, 74, 12], port: [28, 50, 12] },
 ];
 
-// Throw order: shuffled so the screen fills organically instead of column by column.
+// Throw order: shuffled so the screen fills organically, not row by row. Fall order: a different shuffle.
 const order = [3, 14, 0, 9, 16, 6, 1, 12, 10, 4, 17, 7, 2, 13, 11, 5, 15, 8];
-// Fold order: a different shuffle, so the cards fold and drop in a ripple, not in sequence.
-const foldOrder = [9, 2, 15, 6, 0, 12, 4, 17, 11, 1, 8, 14, 3, 16, 7, 13, 5, 10];
+const fallOrder = [9, 2, 15, 6, 0, 12, 4, 17, 11, 1, 8, 14, 3, 16, 7, 13, 5, 10];
 
-// Timeline (D-049, ≈ 4.1 s): throw-in 0–1.8 s · short hold · folds ripple 2.25–3.4 s ·
-// pieces lift and fall 2.6–3.95 s while the backdrop lifts · intro-end 4.1 s (globals.css).
-const THROW_STAGGER = 55;
-const FOLD_START = 2250; // ms — every card has landed and settled
-const FOLD_STAGGER = 26;
-const FALL_AFTER_FOLD = 380;
+// Timeline (D-069, ≈ 4.1 s; the overlay's own end, backdrop fade and --intro-delay are unchanged in globals.css):
+// logo assembles + engine ignites 0–1 s · lift-off 1 s, gone by 2.1 s · the exhaust throws the pieces 1–1.5 s, they
+// land by 2.4 s · the brand badge pops 2.05 s · everything falls 2.85–4 s while the backdrop lifts (2.95–3.6 s).
+const LIFT = 1000;
+const ASCENT = 1100; // matches .rk-rocket's lift animation
+const THROW_STAGGER = 30;
+const FALL_START = 2850;
+const FALL_STAGGER = 22;
+/** How far the rocket has climbed (vh) at a moment of its lift-off (the climb accelerates, quadratic ease-in).
+ *  Pieces fly out of the flame — its height (--exhaust, set per orientation in CSS) minus this — so later ones
+ *  start higher up the trail. */
+const climbAt = (ms: number) => 185 * Math.max(0, (ms - LIFT) / ASCENT) ** 2;
 
 function timing(index: number): CSSProperties {
-  const fold = FOLD_START + foldOrder.indexOf(index) * FOLD_STAGGER;
+  const t = LIFT + order.indexOf(index) * THROW_STAGGER;
   return {
-    '--t': `${order.indexOf(index) * THROW_STAGGER}ms`,
-    '--lift': `${((index * 37) % 30) - 15}vh`,
-    '--spin': `${index % 2 ? 38 : -26}deg`,
-    '--fold': `${fold}ms`,
-    '--fall': `${fold + FALL_AFTER_FOLD}ms`,
+    '--t': `${t}ms`,
+    '--climb': climbAt(t).toFixed(1),
+    '--spin': `${index % 2 ? 160 : -140}deg`,
+    '--fall': `${FALL_START + fallOrder.indexOf(index) * FALL_STAGGER}ms`,
     '--fx': `${((index * 53) % 21) - 10}vw`,
     '--fr': `${((index * 37) % 70) - 35}deg`,
   } as CSSProperties;
@@ -94,104 +97,106 @@ function place(land: Spot, port: Spot): CSSProperties {
     '--xp': `${port[0]}%`,
     '--yp': `${port[1]}%`,
     '--rp': `${port[2]}deg`,
+    // the same spots as plain numbers, for the throw's vw/vh maths
+    '--xn': land[0],
+    '--yn': land[1],
+    '--xpn': port[0],
+    '--ypn': port[1],
   } as CSSProperties;
 }
 
-interface FoldProps {
-  style: CSSProperties;
-  /** Classes of the visible face (size, colour, layout) */
-  face: string;
-  /** Classes of the paper back that the fold reveals */
-  back: string;
-  axis: 'x' | 'y';
-  variant?: string;
-  children: ReactNode;
-}
+/** Smoke rolling out along the ground at ignition and lift-off: [dx vw, dy vh, size vmax, delay ms]. */
+const puffs: [number, number, number, number][] = [
+  [-9, -2, 11, 420], [9, -1, 11, 460], [-18, -3, 14, 560], [17, -2, 14, 600], [-5, -6, 12, 700], [6, -7, 12, 760],
+  [-28, -4, 18, 960], [27, -3, 18, 980], [-42, -2, 21, 1040], [41, -3, 21, 1060], [-18, -10, 16, 1100], [19, -9, 16, 1120],
+];
+/** Sparks flung out of the flame at lift-off: [dx vw, dy vh, delay ms, colour]. */
+const sparkColours = ['#ffb53d', '#ff4fa7', '#00aeef', '#ffd23f'];
+const sparks = Array.from({ length: 16 }, (_, i) => {
+  const a = (i / 16) * Math.PI * 2;
+  return [Math.round(Math.cos(a) * (22 + (i % 3) * 9)), Math.round(Math.abs(Math.sin(a)) * (14 + (i % 4) * 5) - 2), 1000 + (i % 5) * 70, sparkColours[i % 4]] as const;
+});
 
 /**
- * One intro piece that folds like paper (D-039): the face is drawn twice — the in-flow copy
- * shows one half, the copy on the flap shows the other half and swings over it — then the
- * folded piece drops off the screen.
- */
-function Fold({ style, face, back, axis, variant, children }: FoldProps) {
-  return (
-    <div className="intro-item" style={style}>
-      <div className={cx('fold', axis === 'y' && 'fold-y', variant)}>
-        <span className="fold-shadow" />
-        <div className={cx('fold-face', face)}>{children}</div>
-        <div className="fold-flap">
-          <div className={cx('fold-face', face)}>{children}</div>
-          <span className={cx('fold-back', back)} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * First-visit intro (D-034, D-039): service cards and social icons are thrown in from the
- * right until they fill the screen, then every piece folds in half like paper and drops
- * away, revealing the page. Pure CSS — the page is fully rendered underneath (no effect on
- * SEO/LCP). Shown once per browser session (inline script in the layout adds `intro-seen`),
- * skipped with any click or key, never shown with reduced motion.
+ * First-visit intro (D-034, D-069): the logo is a rocket. It assembles on a launch pad, ignites and lifts off;
+ * its exhaust throws the service cards and social icons out until they fill the screen, the brand badge lands
+ * in the middle, then everything falls away under gravity as the backdrop lifts and the site appears. Pure CSS —
+ * the page is fully rendered underneath (no effect on SEO/LCP). Shown on a first visit (inline script in the
+ * layout adds `intro-seen` otherwise), skipped with any click or key, never shown with reduced motion.
  */
 export function IntroLoader() {
-  const brandFold = FOLD_START + foldOrder.length * FOLD_STAGGER + 80;
   return (
     <div id="intro" className="intro" aria-hidden="true">
+      <span className="rk-shadow" />
+      {puffs.map(([dx, dy, size, d], i) => (
+        <span key={i} className="rk-puff" style={{ '--dx': `${dx}vw`, '--dy': `${dy}vh`, '--s': `${size}vmax`, '--d': `${d}ms` } as CSSProperties} />
+      ))}
+      {sparks.map(([dx, dy, d, c], i) => (
+        <span key={i} className="rk-spark" style={{ '--dx': `${dx}vw`, '--dy': `${dy}vh`, '--d': `${d}ms`, background: c } as CSSProperties} />
+      ))}
+
       {cards.map((c, i) => (
-        <Fold
-          key={c.label}
-          style={{ ...place(c.land, c.port), ...timing(i) }}
-          face={`intro-card theme-${c.tone}`}
-          back={`theme-${c.tone}`}
-          axis={i % 3 === 1 ? 'y' : 'x'}
-        >
-          <span className="intro-card-icon">
-            <c.Icon size={20} strokeWidth={1.75} />
-          </span>
-          <span className="mt-auto block">
-            <span className="intro-card-label">{c.label}</span>
-            <span className="intro-card-note">{c.note}</span>
-          </span>
-        </Fold>
+        <div key={c.label} className="intro-item" style={{ ...place(c.land, c.port), ...timing(i) }}>
+          <div className="rk-x">
+            <div className={`rk-y intro-card theme-${c.tone}`}>
+              <span className="intro-card-icon">
+                <c.Icon size={20} strokeWidth={1.75} />
+              </span>
+              <span className="mt-auto block">
+                <span className="intro-card-label">{c.label}</span>
+                <span className="intro-card-note">{c.note}</span>
+              </span>
+            </div>
+          </div>
+        </div>
       ))}
       {socials.map((s, i) => (
-        <Fold
-          key={s.name}
-          style={{ ...place(s.land, s.port), ...timing(cards.length + i) }}
-          face={`intro-social intro-social-${s.name}`}
-          back={`intro-social-${s.name}`}
-          axis={i % 2 ? 'y' : 'x'}
-          variant="fold-social"
-        >
-          <SocialIcon name={s.name} size={44} className="size-[46%]" />
-        </Fold>
+        <div key={s.name} className="intro-item" style={{ ...place(s.land, s.port), ...timing(cards.length + i) }}>
+          <div className="rk-x">
+            <div className={`rk-y intro-social intro-social-${s.name}`}>
+              <SocialIcon name={s.name} size={44} className="size-[46%]" />
+            </div>
+          </div>
+        </div>
       ))}
-      <Fold
-        style={
-          {
-            ...place([50, 50, -2], [50, 50, -2]),
-            '--t': '1000ms',
-            '--lift': '0vh',
-            '--spin': '24deg',
-            '--fold': `${brandFold}ms`,
-            '--fall': `${brandFold + FALL_AFTER_FOLD}ms`,
-            '--fx': '0vw',
-            '--fr': '-12deg',
-          } as CSSProperties
-        }
-        face="intro-brand"
-        back="theme-white"
-        axis="x"
-        variant="fold-brand"
+
+      <div
+        className="intro-item rk-brand"
+        style={{ ...place([50, 50, -2], [50, 50, -2]), '--fall': `${FALL_START + fallOrder.length * FALL_STAGGER}ms`, '--fx': '0vw', '--fr': '-12deg' } as CSSProperties}
       >
-        <LogoMark className="h-9 w-auto shrink-0 sm:h-11" />
-        <span className="leading-none">
-          <span className="block text-[clamp(1.05rem,2vw,1.6rem)] font-[780] tracking-[-0.035em] [font-stretch:112%]">Arcade Alliance</span>
-          <span className="t-label mt-1.5 block text-fg-3">Build · Grow · Amplify</span>
+        <div className="rk-pop intro-brand">
+          <LogoMark className="h-9 w-auto shrink-0 sm:h-11" />
+          <span className="leading-none">
+            <span className="block text-[clamp(1.05rem,2vw,1.6rem)] font-[780] tracking-[-0.035em] [font-stretch:112%]">Arcade Alliance</span>
+            <span className="t-label mt-1.5 block text-fg-3">Build · Grow · Amplify</span>
+          </span>
+        </div>
+      </div>
+
+      {/* The rocket: the logo itself, with its engine flame and exhaust trail */}
+      <div className="rk-rocket">
+        <span className="rk-trail" />
+        <span className="rk-flame">
+          <svg viewBox="0 0 40 100" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="rk-fire" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#fff6cf" />
+                <stop offset="0.3" stopColor="#ffc24a" />
+                <stop offset="0.65" stopColor="#ff6a2b" stopOpacity="0.85" />
+                <stop offset="1" stopColor="#ff4fa7" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="rk-core" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#ffffff" />
+                <stop offset="0.45" stopColor="#6ad8ff" />
+                <stop offset="1" stopColor="#00aeef" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M20 0C34 9 39 29 34 51 30 70 24 86 20 100 16 86 10 70 6 51 1 29 6 9 20 0Z" fill="url(#rk-fire)" />
+            <path d="M20 3C28 10 30 25 27 40 25 50 22 59 20 68 18 59 15 50 13 40 10 25 12 10 20 3Z" fill="url(#rk-core)" />
+          </svg>
         </span>
-      </Fold>
+        <LogoMark className="rk-ship" />
+      </div>
       <IntroSkip />
     </div>
   );

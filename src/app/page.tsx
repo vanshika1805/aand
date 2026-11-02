@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { creators } from '@/content/creators';
 import { reviews } from '@/content/reviews';
 import { homeFaqs } from '@/content/faqs';
-import { getChannels, totalSubscribers } from '@/lib/youtube';
+import { getChannels } from '@/lib/youtube';
 import { pageMetadata } from '@/lib/seo';
 import { Page } from '@/components/layout/Page';
 import { Hero } from '@/components/sections/Hero';
@@ -40,15 +40,12 @@ export const metadata: Metadata = pageMetadata({
 export default async function HomePage() {
   const handles = [...creators.map((c) => c.handle), ...reviews.flatMap((r) => (r.handle ? [r.handle] : []))];
   const channels = await getChannels(handles);
-  const total = totalSubscribers(
-    Object.fromEntries(Object.entries(channels).filter(([h]) => creators.some((c) => c.handle === h))),
-  );
 
   // Note: no <Suspense> wrappers here on purpose — React streams Suspense content as
   // hidden blocks that need JavaScript to appear, which breaks the no-JS guarantee (D-027).
   return (
     <Page>
-      <Hero channels={channels} />
+      <Hero />
       <BrandTicker />
       <Manifesto channels={channels} />
       <KineticBand />
@@ -57,7 +54,7 @@ export default async function HomePage() {
       <IndustryStrip />
       <ReviewsWall channels={channels} theme="sand" layout="fan" />
       <ProcessSteps />
-      <StatsSection totalSubscribers={total} />
+      <StatsSection />
       <FaqSection faqs={homeFaqs} />
       <CtaBand />
     </Page>

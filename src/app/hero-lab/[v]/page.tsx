@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import type { ReactElement } from 'react';
 import { creators } from '@/content/creators';
-import { getChannels } from '@/lib/youtube';
+import { getChannels, type ChannelStats } from '@/lib/youtube';
 import { Page } from '@/components/layout/Page';
 import { BrandTicker } from '@/components/sections/BrandTicker';
+import { Hero } from '@/components/sections/Hero';
+import { HeroPrevious } from '@/components/sections/hero-lab/HeroPrevious';
 import { HeroWall } from '@/components/sections/hero-lab/HeroWall';
 import { HeroSwitch } from '@/components/sections/hero-lab/HeroSwitch';
 import { HeroIndex } from '@/components/sections/hero-lab/HeroIndex';
@@ -15,13 +18,18 @@ import { HeroArcade, HeroBlueprint, HeroBrutal, HeroRiso, HeroTerminal } from '@
 import { HeroCinema, HeroClay, HeroDesi, HeroDesktop, HeroNoir } from '@/components/sections/hero-lab/HeroSetE';
 import { HeroComic, HeroMetro, HeroNeon, HeroPostcard, HeroSheet } from '@/components/sections/hero-lab/HeroSetF';
 import { HeroAurora, HeroBento, HeroChalk, HeroFestival, HeroLetter } from '@/components/sections/hero-lab/HeroSetG';
-import { HeroGlitch, HeroLiquid, HeroParticles, HeroPromo, HeroWarp } from '@/components/sections/hero-lab/HeroSetH';
+import { HeroGlitch, HeroLiquid, HeroParticles, HeroWarp } from '@/components/sections/hero-lab/HeroSetH';
+
+/** 36 was chosen as the home hero (D-067); it lives in sections/Hero and is shown here from there. */
+const HeroPromo: (props: { channels?: Record<string, ChannelStats> }) => ReactElement = () => <Hero />;
 
 /**
  * Temporary: candidate home heroes to compare in the browser (not linked, not indexed,
- * not in the sitemap). Delete this route once one is chosen.
+ * not in the sitemap). Option 36 (Title sequence) is now the home hero (D-067); delete this
+ * route once it is no longer needed for comparison.
  */
 const variants = {
+  '0': { name: 'Collage (previous)', Hero: HeroPrevious },
   '1': { name: 'Wall', Hero: HeroWall },
   '2': { name: 'Switchboard', Hero: HeroSwitch },
   '3': { name: 'Index', Hero: HeroIndex },

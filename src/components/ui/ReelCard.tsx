@@ -77,7 +77,7 @@ export function ReelCard({ review, audience }: ReelCardProps) {
         <span className="absolute inset-x-0 bottom-0 p-4 text-white">
           <span className="block text-base font-semibold leading-tight">{review.name}</span>
           <span className="mt-1 block text-xs text-white/70">{audience}</span>
-          <span className="mt-3 inline-block rounded-full border border-white/25 px-2.5 py-1 text-[0.7rem] text-white/85">
+          <span className="mt-3 inline-block rounded-full border border-white/25 px-2.5 py-1 text-[0.75rem] text-white/85">
             {review.serviceLabel}
           </span>
         </span>

@@ -52,12 +52,17 @@ export const site = {
   /**
    * Headline numbers. ⚠ VERIFY before launch.
    * The old site showed 500+ / 5000+ / 150+ projects and 80+ / 150+ clients.
-   * We use the most conservative values. Creator and brand counts are
-   * computed from real data elsewhere and need no editing.
+   * We use the most conservative values. The listed-creator and brand counts are
+   * computed from real data elsewhere and need no editing; reach and creatorsInTouch
+   * are the owner's network-wide figures.
    */
   stats: {
     projects: { value: 500, suffix: '+', label: 'Projects delivered' },
     clients: { value: 80, suffix: '+', label: 'Clients served' },
+    /** Owner's figures (2 Nov 2026, D-068): the whole creator network we work with, not only the creators
+     *  listed on /creators — so they replace the live YouTube total and the listed count in headline stats. */
+    reach: { value: 100_000_000, suffix: '+', label: 'Combined subscribers' },
+    creatorsInTouch: { value: 1740, suffix: '+', label: 'Creators in touch' },
   },
 
   /** Typical first-response time promised on forms and the thank-you page. */

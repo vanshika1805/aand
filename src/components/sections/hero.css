@@ -1,0 +1,412 @@
+/* ═══ Home hero: the title sequence (D-067) ═══════════════════════════════════════════════════
+   A 15-second promo cut on one CSS clock: seven scenes, each with its own background, and the
+   elements inside them. The per-element keyframes are generated in Hero.tsx (`promoCss`); this file
+   holds the look. Transform/opacity only; the loop pauses off screen (data-loop → data-playing),
+   waits for the first-visit intro, and stops on its end card under reduced motion. */
+.hpm {
+  --pk: #ff4fa7;
+  /* --color-accent is left as the brand cyan, so the end card's logo keeps its own colours */
+  --bg: #0b0b10;
+  --surface: #16161d;
+  --fg: #f6f4ef;
+  --fg-2: #c6c4ce;
+  --fg-3: #9d9ba8;
+  --line: rgb(255 255 255 / 0.12);
+  --line-strong: rgb(255 255 255 / 0.35);
+  --burst: polygon(50% 0%, 59% 15%, 75% 7%, 76% 25%, 93% 25%, 85% 41%, 100% 50%, 85% 59%, 93% 75%, 76% 75%, 75% 93%, 59% 85%, 50% 100%, 41% 85%, 25% 93%, 24% 75%, 7% 75%, 15% 59%, 0% 50%, 15% 41%, 7% 25%, 24% 25%, 25% 7%, 41% 15%);
+  background: #0b0b10;
+  color: var(--fg);
+  color-scheme: dark;
+}
+.hpm-stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  container-type: size;
+}
+.hpm-scene {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hpm-scene,
+.hpm-scene [style] {
+  animation-duration: 15s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+/* Scene children are flex items, so z-index works without changing their positioning */
+.hpm-scene > :not(.hpm-burst, .hpm-rays) {
+  z-index: 1;
+  flex-shrink: 0;
+}
+.hpm-scene b {
+  display: block;
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+.hpm-line {
+  display: flex;
+  gap: 2.4cqw;
+}
+.hpm-c1 {
+  background: #00aeef;
+  color: #03131b;
+}
+.hpm-c2 {
+  background: #0b0b10;
+}
+.hpm-c3 {
+  background: #ff4fa7;
+}
+.hpm-c4 {
+  background: #ffd23f;
+  color: #141008;
+}
+.hpm-c5 {
+  background: #6c4cf5;
+}
+.hpm-c6 {
+  background: #07070b;
+}
+.hpm-c7 {
+  --fg: #0e0e12;
+  background: #f6f3ec;
+  color: #0e0e12;
+}
+.hpm-burst {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 64cqh;
+  aspect-ratio: 1;
+  margin: -32cqh 0 0 -32cqh;
+}
+.hpm-burst::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #ffd23f;
+  clip-path: var(--burst);
+  animation: spin 7s linear infinite;
+}
+.hpm-w1 {
+  font-size: 10cqw;
+}
+.hpm-w2 {
+  color: #fff;
+  font-size: 18cqw;
+  text-shadow: 0.05em 0.05em 0 #03131b;
+}
+.hpm-row {
+  position: absolute;
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.hpm-r1 {
+  top: 6%;
+}
+.hpm-r2 {
+  top: 31%;
+}
+.hpm-r3 {
+  top: 56%;
+}
+.hpm-row-in {
+  display: flex;
+  width: max-content;
+  animation: marquee 9s linear infinite;
+}
+.hpm-r2 .hpm-row-in {
+  animation-direction: reverse;
+}
+.hpm-row-in > span {
+  display: flex;
+}
+.hpm-row-in b {
+  margin-right: 0.5em;
+  color: transparent;
+  font-size: 7.5cqw;
+  -webkit-text-stroke: 2px rgb(255 255 255 / 0.5);
+}
+.hpm-row-in b:nth-child(2) {
+  color: var(--pk);
+  -webkit-text-stroke: 0;
+}
+.hpm-w3 {
+  z-index: 2;
+  padding: 0.12em 0.3em;
+  background: #0b0b10;
+  color: #fff;
+  font-size: 10.5cqw;
+  text-shadow: 0.06em 0.06em 0 var(--pk);
+}
+.hpm-browser {
+  position: absolute;
+  top: 9cqh;
+  left: 8cqw;
+  width: 46cqw;
+  overflow: hidden;
+  border-radius: 1.2cqw;
+  background: #fff;
+  box-shadow: 0 3cqw 6cqw -2cqw rgb(80 0 40 / 0.55);
+}
+.hpm-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6cqw;
+  padding: 0.9cqw 1.2cqw;
+  background: #f6f3ec;
+  color: #555;
+  font-size: 1.3cqw;
+  font-weight: 600;
+}
+.hpm-bar i {
+  width: 1cqw;
+  height: 1cqw;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.hpm-bar i:nth-child(2) {
+  background: #febc2e;
+}
+.hpm-bar i:nth-child(3) {
+  margin-right: 0.6cqw;
+  background: #28c840;
+}
+.hpm-phone {
+  position: absolute;
+  top: 6cqh;
+  right: 13cqw;
+  width: 16cqw;
+  aspect-ratio: 9 / 19;
+  overflow: hidden;
+  border: 0.8cqw solid #0e0e12;
+  border-radius: 3cqw;
+  background: #fff;
+  box-shadow: 0 3cqw 6cqw -2cqw rgb(80 0 40 / 0.55);
+}
+.hpm-chip {
+  position: absolute;
+  top: 60cqh;
+  right: 6cqw;
+  padding: 1cqw 2cqw;
+  border-radius: 999px;
+  background: #0e0e12;
+  color: #fff;
+  font-size: 1.9cqw;
+  font-weight: 800;
+}
+.hpm-stamp {
+  position: absolute;
+  top: 44cqh;
+  left: 38cqw;
+  padding: 0.5cqw 2cqw;
+  border: 0.5cqw solid #fff;
+  border-radius: 1cqw;
+  background: #0e0e12;
+  box-shadow: 0 1.5cqw 3cqw -1cqw rgb(0 0 0 / 0.5);
+  color: #fff;
+  font-size: 4.4cqw;
+  font-weight: 900;
+  text-transform: uppercase;
+  rotate: -10deg;
+}
+.hpm-cap {
+  position: absolute;
+  top: 70cqh;
+  left: 8cqw;
+  color: #2b0016;
+  font-size: 2cqw;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.hpm-w4 {
+  font-size: 9cqw;
+}
+.hpm-w5 {
+  color: var(--pk);
+  font-size: 15cqw;
+  text-shadow: 0.06em 0.06em 0 #141008;
+  -webkit-text-stroke: 0.02em #141008;
+  paint-order: stroke fill;
+}
+.hpm-crew {
+  display: flex;
+  gap: 1.6cqw;
+}
+.hpm-card {
+  width: 14cqw;
+  padding: 0.7cqw;
+  border-radius: 1cqw;
+  background: #fff;
+  box-shadow: 0 2cqw 4cqw -1cqw rgb(0 0 0 / 0.45);
+  color: #0e0e12;
+  text-align: left;
+  rotate: var(--rot, 0deg);
+}
+.hpm-card:nth-child(1) {
+  --rot: -4deg;
+}
+.hpm-card:nth-child(2) {
+  --rot: 3deg;
+}
+.hpm-card:nth-child(3) {
+  --rot: -2deg;
+}
+.hpm-card:nth-child(4) {
+  --rot: 4deg;
+}
+.hpm-card:nth-child(5) {
+  --rot: -3deg;
+}
+.hpm-card > span {
+  overflow: hidden;
+  border-radius: 0.6cqw;
+}
+.hpm-card b {
+  margin-top: 0.6cqw;
+  overflow: hidden;
+  font-size: max(1.3cqw, 0.55rem);
+  font-stretch: 100%;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-transform: none;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.hpm-card small {
+  display: block;
+  color: #555;
+  font-size: 1.1cqw;
+}
+.hpm-w6 {
+  margin-top: 4cqh;
+  color: #fff;
+  font-size: 8cqw;
+  text-shadow: 0.05em 0.05em 0 #2a1a80;
+}
+.hpm-rays {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 160cqw;
+  aspect-ratio: 1;
+  margin: -80cqw 0 0 -80cqw;
+  background: repeating-conic-gradient(from 0deg, rgb(255 210 63 / 0.16) 0 6deg, transparent 6deg 18deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 15%, transparent 62%);
+  mask-image: radial-gradient(closest-side, #000 15%, transparent 62%);
+  animation: spin 16s linear infinite;
+}
+/* One solid colour, no gradient text (owner's call) */
+.hpm-w7 {
+  color: var(--pk);
+  font-size: 16cqw;
+  letter-spacing: -0.05em;
+}
+.hpm-w8,
+.hpm-sub {
+  margin-top: 2cqh;
+  color: #fff;
+  font-size: 2.4cqw;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.hpm-logo {
+  display: block;
+  width: 12cqw;
+  aspect-ratio: 272 / 232;
+}
+.hpm-w9 {
+  margin-top: 3cqh;
+  font-size: 6cqw;
+}
+.hpm-w10 {
+  margin-top: 2cqh;
+  color: #4a4a52;
+  font-size: 1.8cqw;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.hpm-wipe {
+  position: absolute;
+  inset: -10% -20%;
+  z-index: 5;
+  background: linear-gradient(90deg, #0b0b10 0 42%, var(--pk) 42% 54%, #22c3ff 54% 64%, #0b0b10 64%);
+  pointer-events: none;
+  animation: hpm-wipe 15s linear infinite both;
+}
+@media (max-width: 47.99rem) {
+  .hpm-browser {
+    width: 64cqw;
+  }
+  .hpm-phone {
+    right: 6cqw;
+    width: 22cqw;
+  }
+  .hpm-card small {
+    display: none;
+  }
+}
+@media (min-width: 64rem) {
+  .hpm-stage {
+    aspect-ratio: auto;
+    height: calc(100svh - 7.5rem);
+    min-height: 34rem;
+  }
+}
+html.js .hpm:not([data-playing]) :is(.hpm-scene, .hpm-scene [style], .hpm-wipe, .hpm-row-in, .hpm-rays),
+html.js .hpm:not([data-playing]) .hpm-burst::before {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hpm-scene,
+  .hpm-scene [style],
+  .hpm-row-in,
+  .hpm-rays,
+  .hpm-burst::before {
+    animation: none !important;
+  }
+  .hpm-wipe {
+    display: none;
+  }
+}
+/* First visit: hold the cut while the intro covers the page, so it plays from the top as the intro
+   clears (or as soon as it is skipped). Browsers without :has() simply let it run underneath. */
+html.js:not(.intro-seen):has(#intro:not(.intro-skip, .intro-done))
+  :is(.hpm-scene, .hpm-scene [style], .hpm-wipe, .hpm-row-in, .hpm-rays),
+html.js:not(.intro-seen):has(#intro:not(.intro-skip, .intro-done)) .hpm-burst::before {
+  animation-play-state: paused;
+}
+/* Scroll: the picture pushes in slightly inside its frame as the page scrolls past the hero (the
+   section clips it). Scroll-driven on the root scroller, so it starts with the first pixel of scroll and
+   runs on the compositor (no JavaScript). It ends as the hero leaves the screen: its bottom edge is about
+   100svh down on desktop, and 7rem (bar + header) + 125vw (the 4:5 stage) on smaller screens. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hpm-stage {
+      animation: hpm-push linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 min(100svh, 7rem + 125vw);
+    }
+  }
+}
+@keyframes hpm-push {
+  to {
+    transform: scale(1.2);
+  }
+}

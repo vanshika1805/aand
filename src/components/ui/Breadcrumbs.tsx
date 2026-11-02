@@ -25,7 +25,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                   </span>
                 ) : (
                   <>
-                    <Link href={item.path} className="link-underline hover:text-fg">
+                    <Link href={item.path} className="link-underline -my-1 inline-block bg-origin-content py-1 hover:text-fg">
                       {item.name}
                     </Link>
                     <ChevronRight size={14} aria-hidden="true" />

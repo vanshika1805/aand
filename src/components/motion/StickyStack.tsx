@@ -1,8 +1,18 @@
 'use client';
 
-import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
+import { m, useScroll, useTransform, type MotionValue } from 'motion/react';
 import { MotionProvider } from './MotionProvider';
-import { useRef, type ReactNode } from 'react';
+import { useRef, useSyncExternalStore, type ReactNode } from 'react';
+
+const REDUCE = '(prefers-reduced-motion: reduce)';
+const subscribeReduce = (onChange: () => void) => {
+  const mq = window.matchMedia(REDUCE);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+};
+/** Reduced-motion preference that hydrates as "no preference" (the server's answer) and then updates, so the
+ *  server and first client render match — `useReducedMotion()` reads it during hydration and caused error #418. */
+const useReduce = () => useSyncExternalStore(subscribeReduce, () => window.matchMedia(REDUCE).matches, () => false);
 
 /**
  * Stacking cards: on large screens each card sticks to the viewport and the next
@@ -36,7 +46,7 @@ function StackItem({
   progress: MotionValue<number>;
   children: ReactNode;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const targetScale = 1 - (total - 1 - index) * 0.05;
   const scale = useTransform(progress, [index / total, 1], [1, targetScale]);
   const dim = useTransform(progress, [index / total, 1], [0, (total - 1 - index) * 0.18]);
