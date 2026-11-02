@@ -1,0 +1,630 @@
+# Decision log ("think twice" record)
+
+Each entry: **the question → options considered → decision → why.** Newest at the bottom.
+If you want to change a decision, add a new entry that supersedes the old one.
+
+---
+
+### D-001 · New standalone app instead of extending the monorepo
+- Options: (a) add `apps/web-v2` inside the existing Turborepo; (b) a new, separate Next.js app.
+- **Decision: (b) `AAN-Web-v2`, a single Next.js app.**
+- Why: the current site must stay untouched; the monorepo's 10 packages, unused API, tRPC and DB add
+  build time and complexity a marketing site does not need. One app = one `package.json`, one deploy.
+
+### D-002 · Versions: Next.js 16.3.8, React 19.3, TypeScript 5.9, motion 13.5
+- Options: newest everything (Next 16.4.0 is 1 week old, motion 14 is 11 days old, TypeScript 7 is the new
+  Go compiler) vs the latest *mature* line.
+- **Decision: latest patch of the previous minor/major line.**
+- Why: a marketing site needs stability more than day-one features; upgrading later is a one-line change.
+
+### D-003 · Tailwind CSS 4 with tokens as CSS variables
+- Why: zero-runtime styling the team already knows; the theme (ink/paper) is a class that remaps
+  variables, so components never hard-code colours. No `tailwind-merge`/`clsx` — a 3-line `cx()` helper is enough.
+
+### D-004 · Motion: CSS first, `motion` second, no GSAP
+- Options: GSAP (+ScrollTrigger), `motion` (Framer Motion), CSS-only.
+- **Decision:** CSS keyframes + one global IntersectionObserver for reveals, marquees, SVG loops;
+  `motion` only for scroll-linked/gesture effects, loaded asynchronously via `LazyMotion`.
+- Why: ~80% of the motion costs zero JS; one animation library instead of two; React-idiomatic.
+
+### D-005 · Lenis smooth scrolling — yes, but respectful
+- Why: ~4 KB; makes scroll-driven zooms feel premium (the old site used it too). Disabled for
+  `prefers-reduced-motion` and touch devices keep native scrolling.
+
+### D-006 · One dynamic route for all service and category pages
+- Old: 16 copy-pasted page files (~450 lines each), all client components without metadata.
+- **Decision:** `app/services/[slug]/page.tsx` renders a category or a service from `src/content/services.ts`.
+- Why: one template to maintain, consistent SEO, new services = new data entry, not a new file.
+
+### D-007 · Content in typed TS files; blog in Markdown
+- Options: headless CMS (Sanity/Contentful), MDX, TS data + Markdown.
+- **Decision:** TS for structured content, `.md` files with simple front-matter for posts, rendered
+  on the server with `marked`.
+- Why: no CMS bill or login, type errors catch mistakes, Markdown is easy for writers; `marked` runs only
+  at build time so it adds 0 KB to the browser. A CMS can be added later without changing pages.
+
+### D-008 · Forms: Server Actions → same Google Apps Script → Google Sheets
+- Why: keeps the free pipeline the team uses; Server Actions remove four duplicated API routes and CORS
+  code (Next checks the origin automatically); the schema and the forms now share **one** definition, so
+  fields can no longer silently disappear (bug #1–#2 in the audit).
+- Spam: honeypot field + minimum fill time + Upstash rate limit when configured.
+- A reference Apps Script that accepts any field is provided in [APPS-SCRIPT](APPS-SCRIPT.md).
+
+### D-009 · YouTube stats fetched on the server, cached 24 h
+- Why: hides the API key, cuts quota use from ~34 calls per *visit* to ~34 per *day*, and makes subscriber
+  numbers part of the HTML (indexable). If the API fails we show names and niches only — **never random numbers**.
+
+### D-010 · No invented data
+- The 6 text testimonials (Sarah Chen etc.), blog view/like counters, the 4.9 / 80 rating and "award-winning"
+  labels are **not carried over**. Contradictory stats are consolidated in `site.ts` and flagged for the owner.
+
+### D-011 · Client brands as typographic wordmarks, not logo images
+- Why: the existing PNG/JPGs have mixed sizes and white boxes; text wordmarks are crisp, consistent with
+  the minimal design, weigh nothing and avoid logo-usage issues. Official SVG logos can be swapped in later
+  (`brands.ts` supports an optional `logo` path).
+
+### D-012 · Self-hosted, compressed review videos with tiny previews
+- Old: 158 MB, including a 101 MB 4K HEVC file most browsers can't play.
+- **Decision:** ffmpeg → 720p H.264 full versions (sound) + ~5 s 480p muted previews + small WebP posters.
+- Why: previews autoplay instantly in the reviews wall without YouTube iframes (which cost ~1 MB of JS each);
+  the full file only downloads when someone clicks.
+
+### D-013 · Drop the 30-second consultation popup
+- Why: interrupts reading, is penalised on mobile ("intrusive interstitials"), and duplicates CTAs that are
+  already on every screen. The WhatsApp button and sticky header CTA do the same job politely.
+
+### D-014 · Keep every URL; 301 only where a slug had a year in it
+- Why: existing URLs carry the domain's history. Blog slugs ending in "-2025" are renamed to evergreen
+  slugs with permanent redirects so the content can stay fresh without changing URLs every year.
+
+### D-015 · Fonts: Archivo (variable width) + Instrument Serif italic
+- Why: Archivo's width axis gives condensed labels, body text and expanded display type from one file and
+  enables kinetic "width" animation. One serif italic adds an editorial accent. The old site loaded four
+  families (Plus Jakarta, Playfair, Pacifico ×2).
+
+### D-016 · Palette: ink + paper + logo cyan `#00AEEF`
+- Why: taken directly from the logo; one accent keeps the design minimal; dark/light section rhythm creates
+  contrast without decoration. Gold kept only for rating/verified details.
+
+### D-017 · Generated OG images and icons
+- Why: `next/og` renders a branded social card per page from its title — no image files to design or keep
+  in sync, and every service/post gets a unique preview.
+
+### D-018 · Add an Influencer Marketing service page
+- Why: creator campaigns are the company's strongest proof (34 creators, Samsung/Epomaker, 17 brands) and a
+  high-intent search ("influencer marketing agency in India") — but the old site had no page for it.
+
+### D-019 · AI offerings become real pages and the "Products" section
+- Why: the four AI offerings (Agents, Automation, Custom AI, AI Apps) already had names and fixed "from"
+  prices — they are effectively products. Giving each a page creates four focused landing pages for fast-
+  growing AI searches. Any future in-house product is added to the same data file.
+
+### D-020 · One icon set (lucide) + a handful of custom brand SVGs
+- Old: Phosphor + Lucide + react-icons. Lucide is tree-shaken per icon; social brand icons are 6 tiny inline SVGs.
+
+### D-021 · No carousel library
+- Old: Swiper + Embla + a marquee component. New: CSS scroll-snap rows and CSS marquees; `motion` for the one
+  pinned horizontal gallery.
+
+### D-022 · Forms ask less
+- Contact: removed "priority" (caused validation failures and adds friction). Project form: 7 fields with
+  chip selectors. Every field that is asked is delivered to the sheet.
+
+### D-023 · Reveals that never hide content from crawlers or no-JS users
+- Elements are only hidden for animation when JavaScript is running (`html.js .reveal`), so the HTML always
+  contains visible text for search engines, readers and failed-script scenarios.
+
+### D-024 · Allow AI crawlers and publish `llms.txt`
+- Why: part of "organic reach" now happens inside AI assistants and AI Overviews. Owner can opt out per bot in `robots.ts`.
+
+### D-025 · Classic caching model, not Cache Components
+- Context: Next 16 offers opt-in "Cache Components" (`cacheComponents: true`, `'use cache'`). Verified in
+  the docs bundled with Next 16.3.8 (`node_modules/next/dist/docs`).
+- **Decision:** keep the default model: static pages + `export const revalidate = 86400` where YouTube data
+  is shown, and `fetch(..., { next: { revalidate: 86400 } })`.
+- Why: the site is almost entirely static; the classic model is simpler and fully supported.
+
+### D-026 · Page transitions with React `<ViewTransition>` (no library)
+- Context: Next 16.3's App Router ships React's `<ViewTransition>`; `<Link transitionTypes>` tags navigations.
+- **Decision:** a short cross-fade/rise between pages, plus **shared-element morphs** (a service card's title
+  "zooms" into the service page heading; a work card into its case study).
+- Why: the browser animates natively — 0 KB of extra JavaScript; unsupported browsers simply navigate
+  normally; disabled for reduced motion.
+
+### D-027 · Reveal state stored in a `data-in` attribute, not a class (revised after QA)
+- Why: React re-renders overwrite `className` and would hide an already revealed element again; an
+  attribute React doesn't manage survives re-renders.
+- **Revised:** the first version hid content from first paint (a `js` class set in `<head>`) with a CSS
+  "safety net" that unhid everything after 2.5 s. Lighthouse showed this fired a page-wide restyle on
+  slow phones (72 non-composited animations). Now `RevealObserver` first marks everything already on
+  screen as revealed and **only then** adds the `js` class — so hidden states apply only below the fold,
+  content never waits for JavaScript, and no head script or safety-net animation is needed.
+
+### D-028 · Scroll-linked effects in CSS (`animation-timeline`) instead of JavaScript
+- Context: Lighthouse attributed ~2.8 s of main-thread work (4× CPU) to motion's scroll tracking.
+- **Decision:** hero zoom-through, closing-CTA zoom-in, manifesto word scrub and the self-drawing process
+  line use CSS scroll-driven animations. `motion` remains only where CSS can't do it (sticky stacking,
+  pinned horizontal gallery, filter layout animations).
+- Why: zero JavaScript, runs off the main thread, same look. Unsupported browsers show static content.
+- Result: motion chunk cost 2,788 ms → 223 ms; home TBT 520 ms → ~200 ms.
+
+### D-029 · No `<Suspense>` wrappers around static sections
+- Tried wrapping home sections in Suspense to split hydration. React streamed them as `<div hidden>`
+  blocks that only appear after a script runs — breaking D-027 for no-JS visitors and crawlers. Reverted.
+
+### D-030 · Performance rules and a realistic JS budget
+- The plan's "≤ 150 KB total JS" was below the framework baseline itself (Next.js + React ≈ 130 KB gzip).
+  New budget: framework + ≤ 90 KB app code (measured ≈ 78 KB).
+- Rules adopted (design system §5): never loop layout-property animations (a looping `font-stretch` on the
+  hero was the single biggest cost), only `transform`/`opacity` for continuous motion, rotating HTML layers
+  instead of SVG for the hero orbit, radial-gradient `glow` instead of large `filter: blur()`, pulse dots
+  via a pseudo-element instead of `box-shadow`.
+
+### D-031 · Judge performance by field data; treat lab scores as a guide
+- Local Lighthouse scores varied by ±15 points between identical runs, and the simulated LCP charges
+  script time that real phones on mobile networks don't experience in that order (observed paint ≈ 0.6 s
+  at 4× CPU). After launch, Search Console's Core Web Vitals (real users) is the source of truth.
+
+### D-032 · Lighter home page DOM
+- The home creator rows show 18 creators (9 partners, 9 network) instead of all 34 duplicated for the
+  marquee; the full list lives on /creators. The mobile menu mounts on first interaction (its links are
+  also in the footer). The Organization `OfferCatalog` moved to /services only. DOM 1,995 → ~1,650 nodes.
+
+---
+
+## Round 2 — owner feedback (13 Oct 2026): light theme, intro, portfolio, hero
+
+### D-033 · Switch to a classy light theme (supersedes the "dark-first" part of D-016)
+- Owner request: light colour theme, classy, built to attract clients.
+- **Decision:** warm-white page (`#FAF9F6`), pure-white and sand (`#F3F1EB`) sections for rhythm, ink
+  (`#0E0E12`) type, brand cyan `#00AEEF` for fills and graphics, deep cyan `#006A94` for accent text
+  (contrast ≥ 4.5:1). Primary buttons are ink pills that flood cyan on hover. Dark ink is kept only for
+  "media objects" (video posters, reels, case-study posters), the thin announcement bar and one card in
+  the services stack — they read as framed screens on a light gallery wall.
+- Why: light + generous white space + serif accents reads premium and trustworthy for B2B clients; the
+  token system (D-003) makes it a variable change plus a sweep of section theme classes.
+
+### D-034 · Intro loader: cards and social icons thrown in, then the page appears
+- **Decision:** two phases only — (1) ~16 cards (Websites, Apps, AI, Video, Thumbnails…) and 6 social
+  icons are thrown in from the right with a spin and land to fill the screen; (2) the filled screen sweeps
+  away to the left and reveals the page. ≈ 1.9 s total.
+- Pure CSS (no JS needed to play); shown **once per browser session** (tiny inline script + sessionStorage);
+  click or any key skips it; never shown with `prefers-reduced-motion`; the page is rendered underneath, so
+  content, SEO and LCP are unaffected. Hero entrance animations wait for the sweep.
+- Why: memorable first impression that literally shows "everything we make", without a slow multi-step
+  preloader (no percentage counters, no typing effects).
+
+### D-035 · Portfolio engine for every kind of work
+- Owner request: showcase sponsored videos, video editing, thumbnails, websites, apps, software and more.
+- **Decision:** one typed data file (`src/content/portfolio.ts`) with a section per kind, each with its own
+  presentation (vertical reels with a player lightbox, zoomable thumbnail wall, browser frames whose long
+  screenshots scroll on hover, phone frames, dashboard frames, branding grid). **Drop-in publishing:** any
+  image placed in `public/portfolio/<kind>/` appears automatically (title from the file name); entries in
+  the data file add titles, clients, links and descriptions. Sections with no items are hidden.
+- Real thumbnails for YouTube work are downloaded once and self-hosted as WebP (fast, no third-party calls).
+- Rule (D-010) still applies: no invented samples — the owner adds thumbnails, websites, apps and software.
+
+### D-036 · Hero redesign: say what we build, show it immediately
+- **Decision:** headline "We build [websites · mobile apps · AI agents · videos · creator campaigns] that grow
+  brands." with the middle word rotating (all words stay in the HTML for SEO/screen readers), a proof strip
+  (creator avatars + brands) next to the CTAs, and a 3-D "work collage" of floating cards (sponsored reel,
+  thumbnail, website, app, AI chat, growth chart, social icons) that follows the pointer.
+- Why: a visitor understands the full offer in 3 seconds — the strongest lever for converting clients.
+
+### D-037 · Portfolio images listed at build time, not read from disk per request
+- The portfolio page re-renders daily on the server (live creator stats). On Vercel, files in `public/` are
+  served by the CDN and are not inside the server function, so reading the folder at request time would
+  make dropped-in work disappear after the first revalidation.
+- **Decision:** `scripts/portfolio-manifest.mjs` lists `public/portfolio/**` into
+  `src/content/generated/portfolio-files.json`; `pnpm dev` and `pnpm build` run it first. The page only
+  reads that JSON. `pnpm thumbs` (YouTube covers) refreshes it too.
+
+### D-038 · Keep the intro, measured: no cost to real loading speed
+- Verified (puppeteer, 4× CPU): first paint and LCP are 0.4–0.9 s with or without the intro — the page is
+  painted underneath it and the hero paragraph stays the LCP element. Lighthouse home score 79 (same range
+  as before the redesign); only the lab Speed Index metric sees the 2-second cover. The intro shows once
+  per session, is skippable, and is off for reduced motion and without JavaScript.
+- Entrance animations under the intro are delayed by `--intro-delay`; `intro-seen` (which removes the
+  delay) is added only after those animations finish, so nothing jumps (IntroSkip).
+
+---
+
+## Round 3 — owner feedback (14 Oct 2026): paper-fold intro, more motion graphics
+
+### D-039 · Intro ends with a paper fold instead of a sweep (supersedes the exit in D-034)
+- Owner request: after all the pieces come in, every block should fold like paper and fall, then the site loads.
+- **Decision:** keep the throw-in; then each card folds in half (the bottom or right half swings over
+  the other with depth and shading, its plain paper back showing) and drops off the screen with gravity
+  and a little spin, in a ripple; the backdrop lifts as they fall, so the site appears behind them.
+  ≈ 2.3 s in total, two moves, no extra phases.
+- How: each piece is drawn twice (one copy per half, clipped) plus a back face; CSS 3-D transforms on the
+  flap, transform/opacity only. Still CSS-only, once per session, skippable, off for reduced motion and
+  without JavaScript. Page entrances wait 1.55 s (`--intro-delay`) so the hero builds as the cards fall.
+
+### D-040 · A motion-graphics layer, each piece cheap and pausable
+- Owner request: more motion graphics across the website.
+- **Decision:** five additions, all transform/opacity (compositor) and paused while off screen:
+  1. **Cursor follower** (mouse only): an ink ring that trails the pointer, grows and turns cyan over links,
+     and becomes a "Play / View / Zoom / Watch" bubble over videos, case studies and images.
+  2. **Grid beams:** light streaks travelling along the hero's background grid lines.
+  3. **Drifting glow** behind the hero.
+  4. **Ambient motifs:** an orbit with satellites, a wave of plus signs or an equalizer in the corners
+     of the manifesto, process, reviews, stats, closing CTA and inner-page heroes.
+  5. **Kinetic type band** on the home page: two ribbons listing everything we make cross like an X and
+     run in opposite directions, speeding up with scroll. Decorative, hidden from assistive tech.
+- Measured: home Lighthouse 76–79 (unchanged range), Accessibility / Best Practices / SEO 100, CLS 0.
+
+---
+
+## Round 4 — owner feedback (14 Oct 2026)
+
+### D-041 · Intro: first visit only, ≈ 1.8 s
+- Feedback: the loading animation took about 5 seconds and played on every refresh.
+- **Decision:** shorten the whole sequence to ≈ 1.8 s (throw-in 0–0.86 s, folds 0.88–1.37 s, falls end by
+  1.76 s) and show it only on a visitor's first visit — remembered in `localStorage` for 30 days, so refreshes,
+  new tabs and other pages never replay it. If storage is blocked it is skipped (never shown every time).
+  `?intro` in the URL replays it for previews. Supersedes "once per session" in D-034.
+
+### D-042 · Cursor follower removed
+- Owner request. `CursorFollower`, its styles and the `data-cursor` labels are gone (reverses part of D-040).
+
+### D-043 · No pricing anywhere until the owner provides real prices
+- Owner request: "don't mention pricing anywhere for now".
+- **Decision:** every `priceFrom` is null (the field stays, so real prices can be switched back on per service);
+  price labels, "Projects from…", the Pricing box, price FAQs (21 service + 2 general), price claims in SEO
+  descriptions, "fixed price/quote" promises, `llms.txt` and OG-image prices removed; structured data has no
+  offers. The cost-guide blog post is hidden with the new `draft: true` front-matter flag; three posts no
+  longer quote our prices. Kept on purpose: general advice in blog posts (e.g. "ask for a written scope"),
+  and the budget / expected-rate dropdowns in the project and career forms (the client's budget, mapped to
+  the Google Sheet columns) — pending the owner's answer.
+
+### D-044 · Home page: two sections removed
+- Owner request: removed "Selected work — Proof, not promises." and "Creator network — 34 creators. One brief."
+  from the home page (their components, and the pinned horizontal gallery they used, were deleted). Work is
+  on /portfolio and the creator network on /creators.
+
+### D-045 · creatormania.in as a reference for ideas, real data first
+- Owner request: take ideas (not data or looks) from creatormania.in, keep the white theme, use only real data
+  and ask for it before building. Ideas noted: floating pill navigation, hand-drawn doodle accents on key
+  words, keyword highlight pills, sticker badges with real stats on media, client logo wall, creator photo
+  gallery, tilted colourful service cards, fanned phone-frame reels, photo collage behind the footer card.
+  These wait for the owner's real data (logos, photos, numbers, testimonials).
+
+---
+
+## Round 5 — owner feedback (14 Oct 2026): real hero, creatormania-style ideas
+
+### D-046 · Ideas adapted from creatormania.in (white theme, real data only)
+- **Floating pill navigation:** the main menu sits in a white pill in the centre of the header; the current
+  section is an ink pill (`NavLink`, `aria-current="page"`).
+- **Hand-drawn doodles** (`Doodle`): underline, loop, star, arrow and spark strokes that draw themselves on
+  the last *accent* word of key headings (`doodle` prop on `SectionHeading`, `PageHero`, `SplitWords`), plus an
+  underline under the hero's rotating word and a star after "that sell.".
+- **Keyword highlight pills** in the manifesto (`#word` in `ScrubText`): cyan, ink and outlined pills.
+- **Sticker badges** with real labels on hero pieces and review videos (client names, "Sponsored",
+  subscriber counts from reviews.ts).
+- **Tilted, tinted cards** for the AI products (cyan / sand / white tints; they straighten on hover).
+- **Fanned review videos** on the home page (`ReviewsWall layout="fan"`): the creator videos fan out like a
+  hand of cards, spread on hover, previews still play; phones keep the swipe row.
+- Not done yet (need the owner's data): client logo wall, creator photo gallery, photo collage behind the footer.
+- The hero zoom-out on scroll now runs on large screens only — on phones it faded the collage while it was
+  being read.
+
+### D-047 · Hero and portfolio show real work only
+- The hero collage's mock-ups (sample site, sample thumbnail, chat, chart) are replaced by real work:
+  Integral University (iul.ac.in) and TecARC (tecarc.in) in browser frames, Daksh Healthcare
+  (dakshhealthcare.in) on a phone, the Samsung × Ausan Gaming sponsored Reel, the Epomaker × BlazeMG video
+  thumbnail and TSG Daksh's review, each with a sticker label.
+- The three websites (provided by the owner) are in the portfolio with screenshots captured from the live
+  sites (desktop full page + phone, cookie banners declined), factual captions from each site, tags and a
+  "Visit" link; the website frames now show the phone view overlapping the browser.
+- The owner also builds ERP and billing software: added to the Software description; the section stays
+  "samples on request" until screenshots arrive.
+
+### D-048 · Hero without Integral University and BlazeMG
+- Owner request: don't use the Integral University website or the BlazeMG video in the hero (they stay in the
+  portfolio). The hero's main browser is now Daksh Healthcare (with its phone view in front), and the
+  sponsored YouTube piece is the Epomaker × Dante Hindustani Short (Magcore 87 & G84) from the same campaign.
+
+### D-049 · Intro: smoother, ≈ 4.1 s (supersedes the length in D-041)
+- Owner request: make the loading animation smooth and run for at least 4 seconds.
+- **Timeline:** throw-in 0–1.8 s (55 ms stagger, 0.8 s ease-out each) · a short hold · folds ripple from
+  2.25 s (0.6 s ease-in-out each) · each folded sheet lifts slightly, then falls with gravity (0.76 s) ·
+  the backdrop lifts at 2.95 s · the intro ends at 4.1 s; the hero builds from 3.0 s.
+- **Smoothness:** every moving piece is promoted to its own GPU layer up front (`will-change`), the overlay is
+  isolated with `contain`, and all motion is transform/opacity, so it runs on the compositor even while the
+  page's JavaScript starts. Measured: on screen ≈ 4.1 s (desktop and phone); phone frame loop with a single
+  35 ms gap; desktop main-thread pauses only during start-up, which compositor animations ride through.
+- Still first visit only (30 days), `?intro` replays, click/key skips, off for reduced motion.
+
+---
+
+## Round 6 — owner feedback (15 Oct 2026): a creative showcase of software, apps and AI
+
+### D-050 · Product lab: live prototypes that each solve a business problem
+- Owner request: show sample websites, apps and software on the portfolio in a creative way, add a useful app
+  that solves a business problem, and cover ERP, CRM, BMS, e-commerce, billing, AI tools and more, each with a
+  case study of how the problem is solved.
+- **Decision:** a *Product lab* of nine **in-house, clickable prototypes with sample data** — Stock & Purchase
+  ERP, Lead Pipeline CRM, Smart Building BMS (read as *building* management), D2C Shopping App, GST Billing,
+  WhatsApp AI Sales & Support Agent, AI Bill Reader, Clinic Appointments & Live Queue, QR Ordering & Kitchen
+  Display — across software, web apps, mobile apps and AI tools.
+- **Creative device — the Problem desk:** business problems written the way owners say them ("We run out of
+  best-sellers…") are the navigation; picking one opens its prototype live beside it. Shown on /portfolio
+  (new "Live prototypes" section + hero link) and on the new /portfolio/prototypes index.
+- **Case study per prototype** (/portfolio/prototypes/[slug]): the problem and what it costs, the approach,
+  before/after, how it's built (inputs → engine → outputs, modules, stack) and *what a business would measure*.
+- **The useful app:** GST Billing is a working free tool — automatic CGST/SGST vs IGST from the place of supply,
+  GSTIN check-digit validation (verified against real published GSTINs), Indian amount in words, HSN/SAC summary,
+  sequential numbers per financial year, print / save PDF (only the invoice prints), draft kept on the device.
+  GST slabs as in force since 22 Sep 2025 (0, 3, 5, 18, 40%).
+- **Honesty (D-010 still applies):** every page says "in-house prototype · sample data"; no client names, no
+  claimed results, no ratings; the "measure" section lists metrics, not numbers; the AI agent is labelled as
+  scripted; sample brands are placeholders ("yourbrand.", "Your Business Name", example.com addresses).
+  Rupee amounts inside demos are sample data, not our prices (D-043 unaffected).
+- **Performance:** each demo is a separate `next/dynamic` chunk, so a page downloads only the demo it shows;
+  live demos tick only while on screen and the tab is visible; space is reserved while a demo loads.
+
+---
+
+## Round 7 — owner feedback (29 Oct 2026): every product sample, interactive, with results and SEO
+
+### D-051 · A /solutions catalogue and /industries hubs (supersedes D-014 for the product lab URLs)
+- Owner request: show every kind of product we build (web, apps, business software, AI) — about a hundred samples —
+  each on its own interactive page, uncluttered, and rank for what buyers search ("school management software",
+  "AI voice agent").
+- Options: keep everything under /portfolio/prototypes; or a top-level /solutions section that reads as products.
+- **Decision (owner's choice): /solutions/[slug] for every live solution, /solutions as the hub, /industries/[slug]
+  for 14 industry hubs.** The nine prototypes moved with the same slugs; /portfolio/prototypes(/:slug) redirect
+  permanently. Content lives in `src/content/solutions/` (one file per category) and `src/content/industries.ts`.
+- Why: search intent for these keywords is commercial — a product page ("built around you, try the demo") fits it
+  better than a portfolio case study; industry hubs give each trade a page with its own problems, rules and FAQs.
+- Navigation stays light: a Solutions mega-menu (4 categories + industries), a slim industry row on the home page,
+  a "Solutions we build" row on service pages; the hub is one finder (search, category, industry) over compact rows.
+
+### D-052 · Results: in-house benchmarks, step counts and facts — plus "your numbers"
+- Owner request: Problem → Solution → Result **with a number** ("billing time cut from 5 min to 30 sec"), and make it
+  clear everything is customised.
+- D-010 still applies: these are demos, not client projects. **Decision (owner's choice):** every live solution has a
+  `result` whose `basis` is shown on the page ("How we measured"): `timed` (in-house benchmark, docs/BENCHMARKS.md),
+  `steps` (counted on the demo) or `fact` (how the system works). Until a task is timed, a step count or fact is used.
+  A **savings calculator** takes the visitor's own volume and minutes; the "with the system" time is labelled as
+  our estimate and editable. Real client numbers only ever come from `work.ts` case studies with permission.
+- **Customisation:** a "Make it yours" build brief on every page (modules, integrations, platforms, languages,
+  hosting, team size → a brief sent to /order-service or WhatsApp), the demo re-skins in the visitor's brand colour,
+  and a "Built around you" strip lists the eight things every build is tailored on. No prices (D-043).
+- Motion: a CSS scroll-timeline story (problem → solution → result) on large screens, the result struck through and
+  rising in, a before/after flip that plays once in view, rows that fade in when filtered — all transform/opacity,
+  static for reduced motion and older browsers (D-028, D-030).
+
+### D-053 · Reusable demo engines for the new samples
+- Hand-building ~90 more demos like the nine in D-050 is not realistic. **Decision:** keep the nine bespoke demos and
+  build the rest on 14 configurable engines (site, app, pipeline, stock, pos, booking, dashboard, chat, voice, extract,
+  generate, askdata, vision, forecast). A solution's `demo` is either a bespoke key or an engine with its own sample
+  data ("skin", `src/content/solutions/skins.ts`), passed from the server so a page ships only its own data.
+
+### D-054 · Waves, with the whole catalogue listed from day one
+- **Decision (owner's choice):** all 98 entries are in the catalogue now; entries without a page yet are "on request"
+  rows that open in place (`<details>`, no JavaScript, crawlable) with a summary and "Ask for a demo". They are not
+  pages and not in the sitemap, so there are no thin pages. Pages go live in waves (21, 33, 35) as their demos and
+  full content are written (plan: Phase 0 foundations → wave 1 → 2 → 3).
+- The plan's dialog for on-request entries became an in-place `<details>` row: it works without JavaScript and keeps
+  the text in the HTML.
+
+### D-055 · Wave 1: ten engines, 21 new live pages
+- **Engines as built** (`src/components/solutions/engines/`, one lazy chunk each): **workspace** (sidebar of views —
+  tables with row and bulk actions, tiles, a scripted "run", a document; replaces the planned separate *stock* and
+  *dashboard* engines, so pharmacy, warehouse, manufacturing, HR, school and hospital share one engine), **pipeline**,
+  **booking**, **pos**, **chat** (website widget or document assistant), **voice**, **extract**, **askdata**, **site**
+  and **app**. *generate*, *vision* and *forecast* follow in wave 2.
+- **Live pages added:** retail POS, WMS, pharmacy, manufacturing ERP, real estate CRM, helpdesk, HRMS & payroll,
+  school, hospital, salon (software); AI voice agent, website chatbot, document Q&A, resume screening, ask your data
+  (AI); food delivery, home services, telemedicine (apps); corporate site, e-commerce store, real-estate portal (web).
+  30 live solutions in all; 68 stay on request.
+- **Where things live:** full entries for new pages in `src/content/solutions/live/<category>.ts`, their sample data in
+  `src/content/solutions/demos/`; the category files keep the stubs and spread the live array in. The nine
+  original pages stay inline in their category files.
+- **Customisation inside the demos:** engines show the visitor's business name (typed in the demo bar or in
+  "Make it yours") and the add-ons they pick; the brand colour re-skins every engine.
+- **Layout fix:** `PhoneShell`'s `mx-auto` soaked up free space in two-column demos and pushed the second column to the
+  edge; phone demos now drop it at the side-by-side breakpoint (`@2xl:mx-0`, as `RestaurantDemo` already did).
+  Segmented controls that hide by container width are wrapped in a div, because `.ui-seg` sets its own display.
+
+### D-056 · Wave 2: three more engines, 33 new live pages
+- **Engines added:** **generate** (an AI draft — message or priced document — from a source and a few choices),
+  **vision** (a camera checks each item and draws boxes; the sensitivity changes what is rejected) and **forecast**
+  (history, a forecast band, festival effects that switch on and off, a price what-if, and the order it suggests:
+  demand over the lead time + 15% safety − stock). The workspace engine gained a **chart** view (one or two periods,
+  values labelled on the current period).
+- **Small engine options instead of new engines:** booking counts nights for hotels (`unit: 'night'`, check-in /
+  check-out wording); site listings take their own button, message and icon (doctors, rooms, notices); site heroes
+  have school, hospital and hotel art; the app's final button can say "Place order". This keeps 13 engines, not more.
+- **Live pages added:** e-invoice & e-way bill, payment reminders, Tally integration, DMS, fleet, construction ERP,
+  AMC & service CRM, geo-fenced attendance, society, coaching, pathology lab, hotel PMS, gym, BI dashboard
+  (software); HR assistant, Hindi chatbot, admissions bot, email triage, KYC extraction, WhatsApp reports, demand
+  forecasting, defect detection, AI tutor, quotation generator (AI); grocery, taxi, school parent, field sales,
+  e-learning (apps); landing page, school website, hospital website, hotel booking website (web). 63 live, 35 on
+  request.
+- **Results stay honest (D-052):** wave-2 results are step counts or facts about how each system works — none are
+  timed yet. Regulatory statements in pages and posts (e-invoice thresholds and windows, e-way bill validity, society
+  GST, TDS 194C) are written as general guidance and must be re-checked when the rules change.
+- **FAQ questions are unique across pages:** four repeated questions from earlier waves were reworded.
+
+### D-057 · Wave 3: the whole catalogue is live, and a UI pass on the demos
+- **Live pages added (35):** garment ERP, jewellery, projects & timesheets, assets, visitors, CMMS, hostel & PG,
+  garage, rentals, multi-tenant SaaS (software); shopping assistant, lead enrichment, meeting notes, social posts,
+  churn, review sentiment, number plates (ANPR), people counting, fraud, interview coach, product photos, contract
+  drafting (AI); delivery driver, fitness, expenses, loyalty, community (apps); SaaS site, personal brand,
+  marketplace, salon booking, NGO donations, job portal, news portal, event tickets (web). **98 of 98 live.**
+- **One new engine, `studio`** (product photo → catalogue shots in brand scenes and every size), because no existing
+  engine could show pictures. Everything else reuses engines with small options: vision `scene: 'gate'` (a vehicle
+  at a barrier, held for the guard), booking `unit: 'day'` (rentals), and wording options on extract (`labels`),
+  chat (`captureLabel`, `docsNote`, `site.cta`) and generate (`sentLabel`). 14 engines in all.
+- **The on-request machinery stays** (`stub.ts`, the `<details>` rows, conditional "the rest open here" wording) for
+  future entries, but no entry uses it now; hub and industry intros adapt when every entry is live.
+- **UI pass (owner’s request: the demos must look polished, not just work):** app demos show product tiles chosen
+  from the item name (`engines/item-icons.ts`), a search bar, an optional `promo` banner and a live partner idle
+  screen with `partner.stats`; site demos get a composed hero (dot pattern, rings, icon tile, the page’s highlights
+  floating), product and listing pictures with the same treatment, avatars for people and numbered feature cards.
+  The hub’s hero cloud shows 12 demos (8 on phones), not all 98; the portfolio rail shows 12 with a link to all.
+- **Scroll story fix:** the problem → solution → result panels all showed at once while scrolling in, because
+  Chromium applies no fill before a scroll-animation range starts. The animation now runs over the track’s whole
+  time on screen (`cover`) with the keyframes re-mapped, so exactly one panel shows at any position.
+
+### D-058 · SEO, AEO, GEO and efficiency pass
+- **Titles fit search results:** keyword first, then the brand only while the title stays ≤ 60 characters
+  (`seoTitle()`); long blog titles get a front-matter `seoTitle`. Descriptions ≤ 160. Every page has a social image.
+- **Answer engines:** each solution's headline question and answer lead its FAQ and FAQPage schema; `knowsAbout`
+  lists every solution keyword; `/llms-full.txt` lists the guides; a blog RSS feed is announced site-wide.
+- **No background prefetch on long link lists** (catalogue rows, footer, mega-menu, announcement bar): scrolling the
+  98-row hub or reaching the footer was downloading every target page. Primary navigation still prefetches.
+- **Animation library only where used:** the `motion` provider moved from the root layout into the six components
+  that animate with it, so most pages never download its features.
+- **₹ from the system font:** a one-glyph `Rupee` face (U+20B9 → local fonts) stops every page with "₹" from
+  downloading Archivo's 86 kB latin-ext file.
+- **No idle CPU:** at rest every page was recalculating styles every frame (40–60% of a desktop main thread).
+  Causes and fixes — the off-screen footer marquee was never composited (`content-visibility: auto` on
+  marquees); label dots pinged forever (now four pings, only on screen); SVG illustrations loop on the main thread
+  (now play five seconds each time they come into view, then rest on their full drawing — also meets WCAG 2.2.2;
+  hover replays); Lenis ran requestAnimationFrame forever (now only after input or while scrolling, with its clock
+  reset on wake so easing is kept). Anchor links now land where native scrolling does (no double offset).
+- **Not done:** first-load blocking time on a throttled phone is still high (large pages and stylesheet); cutting
+  it needs page-level work (fewer client components, smaller CSS), not tweaks. Lighthouse could not be installed
+  in this environment.
+
+### D-059 · Location pages: market hubs, not one page per city
+- **Why not a page for every city and country:** pages that differ only by the place name are doorway pages under
+  Google's spam policies and can pull the whole site down. Rankings in a city come from the Google Business Profile
+  (service areas), reviews and local links — not from thin pages.
+- **What we built instead** (`src/content/locations/`, owner's choice):
+  - `/locations` hub, `/locations/india` with every state and union territory (36 rows: the trades each is known
+    for and the solutions that fit) — one useful table instead of 36 thin pages.
+  - 20 India guides at `/locations/india/[slug]`: Uttar Pradesh (with an ODOP district table) and 19 industrial
+    cities, each built around 3–4 real local trades, local rules, languages and seasons, with unique FAQs.
+  - 8 country pages at `/locations/[slug]` (US, Canada, UK, Europe, UAE, Saudi Arabia and the Gulf, Australia,
+    Singapore): time-zone overlap, what businesses there ask for, and the data, tax, invoicing, accessibility and
+    payment rules a build takes care of.
+- **Honesty rules:** one studio in Lucknow; every other place is served remotely — pages say "no office here" when
+  asked and never imply local staff, offices or clients. Promises match the site-wide ones (calls in your hours, NDA
+  before discovery, you own the code once paid for). Legal and tax notes are summaries, labelled "not legal advice".
+  No prices (D-043).
+- **Schema:** each page is a `Service` with `areaServed` (city/region/state inside India, or the country), plus
+  FAQPage and BreadcrumbList; the organisation's `areaServed` lists India and the eight markets.
+- **Guard rails in code:** every solution and nearby slug is checked at build time; a city added by copying another
+  city's text would also break the duplicate-FAQ check in the SEO crawl.
+- **Not now:** Hindi versions of the pages (owner's choice).
+
+### D-060 · Every form submission is also emailed (Resend)
+- Why: the owner wants each lead in the inbox the moment it arrives, not only in a sheet.
+- How: `src/lib/forms/email.ts` posts to Resend's REST API (no new package) from
+  `noreply@form.arcadealliancenetwork.com` to `formreply@arcadealliancenetwork.com`. Reply-To is the visitor, so
+  "Reply" answers them; the phone number carries a WhatsApp link. Subject names the form, the person and what they
+  want; HTML and plain-text bodies list every filled field with labels, the page it came from and the time in IST.
+- Sheet and email are sent in parallel; a submission succeeds if either one receives it (D-008 still applies).
+- The key is a *sending-only* key kept in `.env.local` / Vercel environment variables — never in the code.
+  Sender and inbox can be changed with `FORMS_EMAIL_FROM` / `FORMS_EMAIL_TO`.
+- Visitor values are HTML-escaped and the subject is flattened to one line. The privacy policy lists Resend.
+
+### D-061 · Google Analytics 4 with consent for European visitors
+- ID `G-S9Y95VE0DJ` lives in `.env.production` (public, committed), so every production build has it without a
+  Vercel setting. The existing `Analytics` component loads it, keeping the `generate_lead` and WhatsApp / email /
+  phone click events.
+- **Live domain only:** the tag loads only on arcadealliancenetwork.com (and www), never on localhost or preview URLs,
+  so tests and previews do not pollute the reports.
+- **Consent Mode v2:** advertising storage, ad user data and ad personalisation are denied everywhere (no ads on the
+  site). Analytics storage is granted by default and denied in the EEA, UK and Switzerland (`region`) until the
+  visitor accepts. Why: the site now markets to the UK and Europe (D-059) and talks about GDPR and PECR — it has to
+  follow them itself.
+- **Banner** (`ConsentBanner`): shown only when the browser's time zone is European and no choice is stored; Accept
+  and Decline are the same size; the choice is stored in `localStorage` and applied before the first hit on the next
+  visit; "Cookie settings" in the footer reopens it. Not modal, never steals focus, no motion when reduced motion is
+  set. Visitors elsewhere never see it.
+- Privacy policy §5 names the cookies and the choice.
+
+### D-062 · A copy of every form submission in Discord
+- Why: the team watches Discord; a lead seen there gets an answer sooner.
+- How: `src/lib/forms/discord.ts` posts to the webhook in `DISCORD_WEBHOOK_URL` (`.env.local` / Vercel — the URL is
+  a secret: anyone who has it can post to the channel). The message line names the form, the person and what they
+  want; an embed (colour per form) lists the short answers as fields — the phone with a WhatsApp link — and the long
+  answers below, with the time of the submission.
+- Safety: `allowed_mentions` is empty, so `@everyone` or a role typed into a form never pings anyone, and visitor
+  text is Markdown-escaped, so it cannot add links or formatting. Long answers are shortened to stay inside
+  Discord's limits (6,000 characters per embed), so a long cover letter can never make the post fail.
+- Labels and formatting are shared with the email (`src/lib/forms/format.ts`). Sheet, email and Discord are sent in
+  parallel; a submission succeeds if any one of them receives it. The privacy policy lists Discord.
+
+### D-063 · "What we do" statement: living chips
+- Why: the owner found the big statement on its own boring.
+- **Living chips:** the highlight pills carry tiny pictures — a browser whose page scrolls (websites), a phone being
+  tapped (apps), sparkles (AI), a video player filling its progress bar (video) and the three biggest creators' real
+  YouTube avatars (creator; monograms without the API key). `ScrubText` takes a `glyphs` map; loops run a few times
+  while the paragraph is on screen (`data-loop`), keep going on hover, and stop with reduced motion.
+- Tried and removed at the owner's request: a "So you never need three agencies again" block below the statement
+  (struck-through list + Build/Create/Reach Venn). The statement keeps its original ending instead.
+- `ScrubText` now puts a real space between its word spans (flex layout ignores it), so screen readers, copy-paste
+  and search engines read "We build the product…" instead of "Webuildtheproduct…" — home and About.
+
+### D-064 · Designed, animated samples on the web and app development pages
+- Why: the owner wanted these two pages to show proper samples — good-looking, animated, well coloured and not
+  AI-looking. The pages had a line illustration and a text list.
+- What: `src/components/showcase/`. Four sample websites (Mitti & Co. ceramics store, nivaas property portal,
+  Ashoka Precision manufacturer, Haveli Ananta hotel) and five sample apps (Dabba food delivery, Hisaab expenses,
+  Kasrat gym, Sehat doctor consults, Bastaa school app). Each has its own type, palette and layout, drawn artwork
+  (glazed ceramics, buildings, a Lucknow map, a lakeside haveli, an engineering drawing) and Indian detail (₹, UPI,
+  RERA, real area names). No stock photos, no icon tiles, no gradient blobs.
+- Where: web development — hero (the store on desktop and phone, its headline edited live in a CMS card), a stacked
+  panel per sample site with the design brief, choices, type and palette, then the real client sites from the
+  portfolio. App development — hero (three apps) and a row of all five phones. Every sample links to its live demo.
+  `ServiceView` asks `serviceShowcase(slug)`; other services keep the standard template.
+- How it moves: each sample tells one short story on a loop (scroll to the products and add to cart; a home
+  highlighted in the list and on the map; a drawing drawn line by line; dates checked for availability; a rider
+  riding the route; a payment landing; a set logged; a consult booked; homework ticked and a bus alert). CSS only,
+  transform and opacity; loops run only while on screen (`data-loop`), pause on hover and with a "Pause animations"
+  button per section (WCAG 2.2.2), and are removed for reduced motion. Each loop's first frame is a finished
+  picture, which is what no-JS visitors and reduced-motion users see.
+- Scaling: a sample is drawn in em of its frame (1/80 of a browser screen, 1/26 of a phone), so it scales as one
+  picture from 1440 down to 390.
+- Fonts: Fraunces, Bricolage Grotesque and JetBrains Mono via next/font, not preloaded, used only by the samples.
+  Styles live in `showcase.css`, loaded only by the service pages.
+- Honesty: every brand is labelled "sample brand"; no client names or results are implied (D-010). Real client
+  work appears only in the "Client work" section, from `portfolio.ts`.
+
+### D-065 · Catalogue cards show a preview of each demo
+- Why: the owner did not want the solutions shown as a text list ("show a little preview here itself"), on every
+  page that lists them.
+- What: `CatalogueList` now renders cards. Each card starts with `SolutionPreview` — a small picture of that
+  solution's live demo — then the group or kind, the name, the owner's problem and the result. The whole card links
+  to the solution page. Used everywhere the catalogue appears: service and category pages ("Solutions we build"),
+  the /solutions hub (the filter still works on `[data-entry]`), industry pages and "related" on solution pages.
+- How: previews are drawn from each demo's own sample data, so 98 previews look like 98 products — real table rows
+  and statuses, kanban stages and cards, booking calendars, POS receipts, chat exchanges, call transcripts, CV
+  rankings, extracted fields, SQL and charts, website heroes, app screens with the partner app, camera detections,
+  forecasts. One renderer per demo engine plus one each for the nine hand-built demos. Counted KPIs are counted from
+  the same rows as the demo; chat previews pair a starter question with the answer it gets (no guardrail replies).
+- Server-rendered HTML and SVG (`preview.css`), no images and no JavaScript; decorative (`aria-hidden`), since the
+  card text says what it is. Sized in em of the card, cropped like a screenshot. Off-screen cards use
+  `content-visibility: auto`. The hub page is about 166 KB gzipped with all 98 previews.
+
+- Mobile apps (owner: "make the app samples cool and attractive") are drawn like app-store screenshots: the
+  app's colour as a gradient, its result as a big headline ("0%", "3 taps", "Live on their phone") with store
+  badges, one phone with a coloured header, search, promo card and product tiles (or a pick-one list), and a
+  notification that just landed. Neighbouring cards mirror left/right by slug. White text sits on the darker ink
+  side of the gradient, so it keeps its contrast.
+
+### D-066 · Website designs by business: eight businesses, five directions each
+- Why: the owner wanted more samples on the web development page — five designs for each kind of business, each
+  unique, simple, clean, elegant and not AI-looking.
+- What: "Every business, five ways" (`DesignGallery`, data in `designs.ts`), between the four featured sample
+  sites and the client work. Eight businesses (restaurants, clinics, schools, salons, real estate, online stores,
+  manufacturers, hotels), each designed as five different placeholder brands with their own copy and palette.
+- The five directions are five layouts with their own type systems, not one template recoloured: Editorial
+  (Fraunces, numbered list with leaders), Swiss (Archivo + JetBrains Mono, strict grid, one colour block), Warm
+  (Bricolage Grotesque, pill nav, arch, wavy underline), Luxe (Instrument Serif + expanded Archivo, dark, gold
+  line-art in a double arch) and Bold (condensed Archivo capitals, outlined accent word, sticker, marquee,
+  offset-shadow cards). Neighbouring designs mirror left/right.
+- Each business has one drawing (thali, tooth, books, bottles, houses, bag, gears, arched window) that every
+  direction renders its own way: engraved fills, duotone on a colour block, pastel, gold line-art, or thick-outlined
+  pop. Text on accent colours is black or white by the accent's luminance.
+- Tabs are radio buttons styled as pills (CSS only): all 40 designs are in the HTML, the arrow keys switch
+  business, nothing needs JavaScript. Hovering a design scrolls its page inside the frame (off with reduced
+  motion). The web development page is about 155 KB gzipped with the gallery (was 111 KB).
