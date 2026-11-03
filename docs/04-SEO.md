@@ -17,31 +17,34 @@
 
 ## 2. Keyword map (one primary keyword per page)
 
+> Updated from real autocomplete data (D-079): `docs/seo/keyword-map.md` (top phrases per page) and
+> `docs/seo/keywords.csv` (11,384 phrases). Re-run with `node scripts/keyword-research.mjs`.
+
 | Page | Primary keyword | Secondary keywords |
 |---|---|---|
 | `/` | web, app & AI development company in India | development company in India, creator marketing agency, Arcade Alliance Network |
 | `/services` | digital services company India | development, marketing and content services |
-| `/services/development` | **best development company in India** | software & app development company India, hire developers India |
-| `/services/web-development` | **web development company in India** | website development services, Next.js development company, e-commerce website development, website developer Lucknow |
-| `/services/app-development` | **app development company in India** | mobile app development company, React Native / Flutter app development, Android & iOS app developers |
+| `/services/development` | **software company in India** | IT services company India, software / IT company in Lucknow, best development company in India |
+| `/services/web-development` | **website development company in India** | web development company, website development company in Lucknow, website designing company, e-commerce, WordPress & Shopify development |
+| `/services/app-development` | **mobile app development company in India** | app development company in Lucknow, Android / iOS / Flutter / React Native app development company |
 | `/services/software-solutions` | **custom software development company India** | offshore software development India, SaaS development, CRM/ERP development |
-| `/services/ai-solutions` | **AI development company in India** | AI automation agency, generative AI services |
-| `/services/ai-agents` | AI agent development company | AI chatbot development India, WhatsApp chatbot, customer-support AI |
-| `/services/ai-automation` | AI automation services | business process automation with AI, workflow automation agency |
-| `/services/custom-ai` | custom AI solutions | machine learning development, predictive analytics, computer vision |
-| `/services/ai-apps` | AI SaaS development | AI-powered app development, build an AI app |
+| `/services/ai-solutions` | **AI development company in India** | AI solutions company in India, AI company in India, AI app development company |
+| `/services/ai-agents` | chatbot development company in India | AI chatbot / AI agent development company, WhatsApp chatbot, AI voice agent |
+| `/services/ai-automation` | business process automation services | AI automation agency in India, workflow automation services, RPA company in India |
+| `/services/custom-ai` | machine learning development company in India | custom AI solutions for business, computer vision development, predictive analytics |
+| `/services/ai-apps` | AI app development company in India | AI SaaS development services, build an AI app |
 | `/services/marketing` | digital marketing agency India | performance & brand marketing services |
-| `/services/influencer-marketing` | **influencer marketing agency in India** | gaming influencer marketing, YouTube influencer marketing, creator marketing agency |
+| `/services/influencer-marketing` | **influencer marketing agency in India** | YouTube influencer marketing agency, YouTube promotion services, gaming influencer marketing |
 | `/services/social-media-marketing` | social media marketing agency in India | social media management services |
-| `/services/organic-growth` | organic social media growth service | grow Instagram/YouTube organically |
+| `/services/organic-growth` | YouTube & Instagram growth services | YouTube channel management services, Instagram growth service India, YouTube SEO services |
 | `/services/pr-brand-marketing` | PR agency for startups in India | brand marketing agency, press release services |
-| `/services/ads-productions` | video ad production agency | ad creative production, UGC ads, performance creatives |
-| `/services/branding-design` | branding agency in India | logo design & brand identity services |
-| `/services/content-creation` | content creation agency India | video, design and writing for brands and creators |
-| `/services/vfx-video-editing` | **video editing services for YouTubers** | YouTube video editing agency, gaming video editor, VFX & motion graphics |
-| `/services/gfx-thumbnail-design` | YouTube thumbnail design service | thumbnail designer, social media graphics |
-| `/services/script-content-writing` | YouTube script writing services | content writing services India, SEO blog writing |
-| `/services/ugc-content` | UGC content creators India | UGC video ads, user-generated content agency |
+| `/services/ads-productions` | ad film / video ad production company in India | ad film production house, video production company in India, performance creative agency |
+| `/services/branding-design` | graphic design company in India | logo design company, branding agency in India, logo designer, brand identity design |
+| `/services/content-creation` | content creation company in India | content creation agency, video content creation services |
+| `/services/vfx-video-editing` | **video editing services for YouTubers** | video editing agency in India, hire video editor for YouTube, gaming video editor, VFX company in India |
+| `/services/gfx-thumbnail-design` | YouTube thumbnail design service in India | YouTube thumbnail designer, thumbnail design price in India |
+| `/services/script-content-writing` | content writing services in India | YouTube script writing services, SEO content writing services |
+| `/services/ugc-content` | UGC agency in India | UGC content creators India, UGC video ads |
 | `/portfolio` | digital agency portfolio | influencer campaign case studies |
 | `/solutions` | custom software development India | ERP, CRM, billing, school & hospital software, AI chatbots, apps |
 | `/solutions/[slug]` | the solution's `keyword` (e.g. **GST billing software**, **AI voice agent**) | `custom …`, `… India`, its modules — see the catalogue tables in the implementation plan and `src/content/solutions/` |

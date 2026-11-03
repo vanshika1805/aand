@@ -171,10 +171,10 @@ export const places: Place[] = [
     name: 'Lucknow',
     state: 'Uttar Pradesh',
     h1: 'Software and apps for *Lucknow businesses.*',
-    keyword: 'software company in Lucknow',
-    seoTitle: 'Web, App & Software Company in Lucknow',
+    keyword: 'website development company in Lucknow',
+    seoTitle: 'Website, App & Software Company in Lucknow',
     description:
-      'Web, app, software and AI development from a Lucknow studio — GST billing, school and hospital software, chikan e-commerce and apps. Try the live demos.',
+      'Website, app, software and AI development company in Lucknow — GST billing, school and hospital software, chikan e-commerce and apps. Try live demos.',
     answer:
       'Arcade Alliance Network is a web, app and AI development company based in Lucknow. We build websites, mobile apps, GST billing, ERPs, school and hospital software and AI chatbots for Lucknow businesses — chikankari brands, clinics, coaching institutes, restaurants and traders — each set up around how that business already runs.',
     clusters: [

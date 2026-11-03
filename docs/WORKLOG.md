@@ -597,3 +597,5 @@ waves with the whole catalogue listed now). D-051 … D-054. This round is **Pha
 - Creator event photo (D-076) on /creators "For creators"; checked at 1440 and 390 px on a production build.
 - Founder image (D-077): Creator Collective photo on About (portrait + avatar) and named on /creators.
 - robots.txt (D-078): removed the Yandex-only Host line Bing flagged; Bing verification file added.
+- Keyword research (D-079): 11,384 phrases; 21 service pages, 6 solution titles and the Lucknow page optimised.
+- AI search (D-080): llms.txt gains founder, figures and profiles; service pages get dateModified.

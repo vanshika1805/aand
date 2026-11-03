@@ -310,7 +310,7 @@ export const aiLiveWave2: Solution[] = [
     tone: 'rose',
     modules: ['Type & urgency tags', 'Routing rules', 'Draft replies', 'CRM & order look-ups', 'Escalation of upset customers', 'Inbox analytics'],
     keyword: 'AI email automation',
-    seoTitle: 'AI Email Triage — Sort, Route & Draft Replies, Live Demo',
+    seoTitle: 'AI Email Automation — Triage, Route & Draft Replies',
     question: 'What is AI email triage?',
     answer:
       'AI email triage reads every email that arrives in a shared inbox, decides what it is (refund, sales enquiry, billing, complaint), how urgent it is and who should handle it, looks up the customer and order, and drafts a reply for that person to check. Upset customers are escalated, not answered automatically.',

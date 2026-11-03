@@ -6,8 +6,8 @@ import { caseStudies } from '@/content/work';
 import { whatsappHref } from '@/content/site';
 import type { ChannelStats } from '@/lib/youtube';
 import type { PostMeta } from '@/lib/blog';
-import { serviceJsonLd } from '@/lib/seo';
-import { cx, formatDate } from '@/lib/utils';
+import { serviceJsonLd, webPageJsonLd } from '@/lib/seo';
+import { absoluteUrl, cx, formatDate } from '@/lib/utils';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Page } from '@/components/layout/Page';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
@@ -249,6 +249,13 @@ export function ServiceView({ service, channels, reviewIds, posts }: ServiceView
         whatsappMessage={`Hi! I'm interested in ${service.name}. Can we talk?`}
       />
       <JsonLd data={serviceJsonLd(service, category)} />
+      {/* Page freshness for answer engines (D-080) */}
+      <JsonLd
+        data={webPageJsonLd('WebPage', `/services/${service.slug}`, service.seo.title, {
+          dateModified: service.updated,
+          mainEntity: `${absoluteUrl(`/services/${service.slug}`)}#service`,
+        })}
+      />
     </Page>
   );
 }

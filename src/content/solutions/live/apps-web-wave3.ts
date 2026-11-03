@@ -35,7 +35,7 @@ export const appsLiveWave3: Solution[] = [
     tone: 'amber',
     modules: ['Route list in order', 'Proof of delivery', 'Cash & UPI collection', 'Live status for the office', 'Failed-delivery reasons', 'Day-end cash reconciliation'],
     keyword: 'delivery management app',
-    seoTitle: 'Delivery Driver App — Proof of Delivery & COD, Live Demo',
+    seoTitle: 'Delivery Management App — Drivers, POD & COD, Live Demo',
     question: 'What is a delivery driver app?',
     answer:
       'A delivery driver app gives each driver the day’s drops in route order, records proof of delivery — an OTP from the customer, a photo or a signature, with time and location — and collects cash or UPI on the spot. The office sees every driver live, customers get the proof on WhatsApp, and cash is matched at day end.',
@@ -217,7 +217,7 @@ export const appsLiveWave3: Solution[] = [
     tone: 'sky',
     modules: ['Receipt capture & reading', 'Policy checks', 'Approvals on the phone', 'Advances & reimbursements', 'Export to accounts', 'Project & cost-centre tagging'],
     keyword: 'expense management app',
-    seoTitle: 'Expense Management App — Receipts to Reimbursement',
+    seoTitle: 'Expense Management App for Business — Live Demo',
     question: 'What is an expense management app?',
     answer:
       'An expense management app lets staff photograph a bill the moment they pay; it reads the amount, date and vendor, checks it against your policy, and sends the claim to the right manager for approval on their phone. Finance verifies and pays it, and every bill lands in the accounts with its project or cost centre.',

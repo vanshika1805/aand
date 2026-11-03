@@ -444,7 +444,13 @@ export function creatorsJsonLd(list: Creator[]): Json {
   };
 }
 
-export function webPageJsonLd(type: 'AboutPage' | 'ContactPage' | 'CollectionPage', path: string, name: string): Json {
+/** `dateModified` tells answer engines how fresh the page is; `mainEntity` points at the page's main schema node. */
+export function webPageJsonLd(
+  type: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage',
+  path: string,
+  name: string,
+  extra: { dateModified?: string; mainEntity?: string } = {},
+): Json {
   return {
     '@context': 'https://schema.org',
     '@type': type,
@@ -452,5 +458,7 @@ export function webPageJsonLd(type: 'AboutPage' | 'ContactPage' | 'CollectionPag
     url: absoluteUrl(path),
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': ORG_ID },
+    ...(extra.dateModified ? { dateModified: extra.dateModified } : {}),
+    ...(extra.mainEntity ? { mainEntity: { '@id': extra.mainEntity } } : {}),
   };
 }

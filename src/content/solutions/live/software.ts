@@ -861,7 +861,7 @@ export const softwareLive: Solution[] = [
     tone: 'pink',
     modules: ['Staff calendar', 'Online booking', 'Packages & memberships', 'Billing', 'Commissions', 'WhatsApp reminders'],
     keyword: 'salon management software',
-    seoTitle: 'Salon & Spa Software — Booking & Billing, Live Demo',
+    seoTitle: 'Salon Management Software — Booking & Billing, Live Demo',
     question: 'What is salon management software?',
     answer:
       'Salon management software runs the appointment book, the counter and the staff: clients book online or at the desk without double-booking, WhatsApp reminders cut no-shows, services and packages are billed in one tap, and stylists’ commissions are worked out automatically at the end of the month.',

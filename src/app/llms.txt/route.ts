@@ -8,8 +8,12 @@ import { creatorCount } from '@/content/creators';
 import { getAllPosts } from '@/lib/blog';
 import { absoluteUrl } from '@/lib/utils';
 
-/** /llms.txt — a plain-text map of the site for AI assistants and answer engines (D-024). */
+/** /llms.txt — a plain-text map of the site for AI assistants and answer engines (D-024, D-080). */
 export const dynamic = 'force-static';
+
+/** "780+ projects delivered" — headline figures as answer engines quote them (100M+ in short form). */
+const stat = (s: { value: number; suffix: string; label: string }) =>
+  `${s.value >= 1_000_000 ? `${s.value / 1_000_000}M` : s.value.toLocaleString('en-IN')}${s.suffix} ${s.label.toLowerCase()}`;
 
 export function GET() {
   const lines: string[] = [
@@ -18,9 +22,12 @@ export function GET() {
     `> ${site.description}`,
     '',
     `- Location: ${site.address.locality}, ${site.address.region}, ${site.address.country} (${site.legalNote}); founded ${site.foundingYear}.`,
+    `- Founder: ${site.founder.name} (${site.founder.role}) — ${site.founder.linkedin} · ${absoluteUrl('/about')}`,
+    `- In numbers: ${stat(site.stats.projects)}; ${stat(site.stats.clients)}; ${stat(site.stats.creatorsInTouch)}; ${stat(site.stats.reach)} across that creator network.`,
     `- Serves clients across India and worldwide, remotely from Lucknow (no other offices): ${absoluteUrl('/locations')}`,
-    `- Creator network: ${creatorCount} Indian YouTube creators (gaming, tech, food, comedy, lifestyle).`,
+    `- Creator network: ${site.stats.creatorsInTouch.value.toLocaleString('en-IN')}${site.stats.creatorsInTouch.suffix} creators in touch; ${creatorCount} partner and network YouTube creators (gaming, tech, food, comedy, lifestyle) listed at ${absoluteUrl('/creators')}.`,
     `- Contact: ${site.email} · ${site.phone} (WhatsApp) · ${absoluteUrl('/contact')}`,
+    `- Profiles: Google Business ${site.googleBusiness} · ${site.socials.map((s) => `${s.label} ${s.href}`).join(' · ')}`,
     '',
   ];
 

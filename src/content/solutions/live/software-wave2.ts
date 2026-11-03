@@ -500,7 +500,7 @@ export const softwareLiveWave2: Solution[] = [
     tone: 'red',
     modules: ['Indents & site stores', 'Labour attendance', 'Work orders', 'RA bills', 'Budget vs actual', 'Purchase orders'],
     keyword: 'construction management software',
-    seoTitle: 'Construction ERP — Material, Labour & RA Bills Demo',
+    seoTitle: 'Construction Management Software (ERP) — Live Demo',
     question: 'What is construction ERP software?',
     answer:
       'Construction ERP software runs a building project’s day-to-day: material indents from site, store issues, labour attendance by contractor, sub-contractor work orders and running-account (RA) bills, all measured against the project budget. It shows owners where money and material are going while the work is still happening, not at the end.',
@@ -875,7 +875,7 @@ export const softwareLiveWave2: Solution[] = [
     tone: 'indigo',
     modules: ['Enquiries & demo classes', 'Batches & attendance', 'Fee instalments', 'Test series & ranks', 'Weak-topic analysis', 'Parent updates'],
     keyword: 'coaching institute management software',
-    seoTitle: 'Coaching Institute Software — Fees, Tests & Ranks Demo',
+    seoTitle: 'Coaching Institute Management Software — Fees & Tests Demo',
     question: 'What is coaching institute management software?',
     answer:
       'Coaching institute management software handles a test-prep centre’s daily work: enquiries and demo classes, batch timetables and attendance, fee instalments with reminders, and test series with ranks and topic-wise analysis. Results and attendance reach parents on WhatsApp the same day, so they see progress without calling the centre.',

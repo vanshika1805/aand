@@ -85,7 +85,7 @@ export interface Service {
   updated: string;
 }
 
-const UPDATED = '2026-10-13';
+const UPDATED = '2026-11-03';
 
 // ════════════════════════════════════════════════════════════════════
 // Categories
@@ -115,10 +115,10 @@ export const categories: ServiceCategory[] = [
       { q: 'Can you work with our existing team or codebase?', a: 'Yes. We can take over an existing project after a short code audit, or work alongside your in-house developers on specific features.' },
     ],
     seo: {
-      title: 'Best Development Company in India — Web, App & Software',
+      title: 'Software Company in India — Web, App & AI Development',
       description:
-        'Web, app and custom software development company in India. Next.js, React Native, Flutter and cloud — one in-house team from design to launch.',
-      keywords: ['development company in India', 'best development company in India', 'software development company India', 'hire developers India'],
+        'Software and IT company in Lucknow, India: websites, mobile apps, custom software and AI, built by one in-house team for clients across India and worldwide.',
+      keywords: ['software company in India', 'IT services company in India', 'software company in Lucknow', 'IT company in Lucknow', 'web and app development company India', 'best development company in India'],
     },
     illustration: 'development',
     updated: UPDATED,
@@ -147,10 +147,10 @@ export const categories: ServiceCategory[] = [
       { q: 'How long until we see results?', a: 'Focused automations and chatbots typically go live in 2–6 weeks, and we measure time saved, response times or conversions from day one.' },
     ],
     seo: {
-      title: 'AI Development Company in India — Agents & Automation',
+      title: 'AI Development & AI Solutions Company in India',
       description:
-        'AI agents, chatbots, workflow automation, custom AI and AI-powered SaaS built by an AI development company in India. Practical, secure, measurable.',
-      keywords: ['AI development company India', 'AI automation agency', 'generative AI development services', 'AI solutions company'],
+        'AI development company in India: AI agents, chatbots, automation, custom AI and AI apps — practical, secure and measured. Based in Lucknow, serving worldwide.',
+      keywords: ['AI development company in India', 'AI solutions company in India', 'AI company in India', 'AI agent development company', 'AI app development company in India', 'generative AI development company'],
     },
     illustration: 'ai',
     updated: UPDATED,
@@ -179,10 +179,10 @@ export const categories: ServiceCategory[] = [
       { q: 'Do you work with brands outside India?', a: 'Yes — including international brands reaching Indian audiences through local creators (Samsung and Epomaker campaigns are examples), and social and content work for brands worldwide.' },
     ],
     seo: {
-      title: 'Digital Marketing Agency in India — Creators, Social & PR',
+      title: 'Digital Marketing Agency in India — Social, Creators & PR',
       description:
-        'Influencer campaigns, social media marketing, organic growth, PR, ad production and branding from a digital marketing agency in India.',
-      keywords: ['digital marketing agency India', 'marketing agency in India', 'brand marketing services', 'performance marketing agency'],
+        'Digital marketing agency in India, based in Lucknow: social media marketing, influencer campaigns with Indian YouTubers, ad production, PR and branding.',
+      keywords: ['digital marketing agency in India', 'digital marketing company in India', 'digital marketing agency in Lucknow', 'social media marketing agency', 'influencer marketing agency India', 'creator marketing agency'],
     },
     illustration: 'marketing',
     updated: UPDATED,
@@ -211,10 +211,10 @@ export const categories: ServiceCategory[] = [
       { q: 'How do revisions work?', a: 'Each package includes revision rounds. We share drafts as review links so you can comment on exact frames or lines.' },
     ],
     seo: {
-      title: 'Content Creation Agency — Video Editing, Thumbnails & UGC',
+      title: 'Content Creation Company in India — Video, Design & UGC',
       description:
-        'Video editing, VFX, YouTube thumbnails, scripts and UGC from a content creation agency in India that edits for top gaming creators.',
-      keywords: ['content creation agency India', 'video editing agency', 'content production services', 'creative agency India'],
+        'Content creation company in India: video editing, VFX, YouTube thumbnails, scripts and UGC for brands and creators, by editors of top gaming YouTubers.',
+      keywords: ['content creation companies in India', 'content creation agency', 'content creation company', 'video content creation services', 'content creation agency for startups', 'video editing company in India'],
     },
     illustration: 'content',
     updated: UPDATED,
@@ -230,7 +230,7 @@ export const services: Service[] = [
     slug: 'web-development',
     category: 'development',
     name: 'Web Development',
-    h1: 'Web development that loads fast, ranks and converts',
+    h1: 'Website development that loads fast, ranks and converts',
     tagline: 'Fast, SEO-ready websites and web apps that turn visitors into customers.',
     summary:
       'Custom websites, landing pages, e-commerce stores and web apps built with Next.js and React — designed around your customers, engineered for speed and SEO, and easy for your team to update.',
@@ -272,13 +272,14 @@ export const services: Service[] = [
       { q: 'Will my website be SEO-friendly?', a: 'Yes. Fast load times, clean URLs, metadata, structured data, sitemaps, mobile responsiveness and analytics are part of every build, not an add-on.' },
       { q: 'Can I update the website myself?', a: 'Yes. We connect a CMS (or the Shopify/WordPress admin) and show your team how to edit pages, posts and products.' },
       { q: 'Do you redesign existing websites?', a: 'Yes. We audit your current site’s speed, SEO and conversions, keep what works and protect your rankings with proper redirects.' },
+      { q: 'How much does website development cost in India?', a: 'It depends on the number of pages, the design work, integrations and whether you need e-commerce or logins. A landing page is the smallest project; a business site with a CMS takes 2–6 weeks; stores and web apps take longer. After a short call you get a written proposal with scope, milestones and price.' },
     ],
     related: ['app-development', 'branding-design', 'software-solutions'],
     seo: {
-      title: 'Web Development Company in India — Fast, SEO-Ready Sites',
+      title: 'Website Development Company in India — Fast, SEO-Ready',
       description:
-        'Fast, SEO-ready websites, e-commerce stores and web apps built with Next.js & React by a web development company in India.',
-      keywords: ['web development company in India', 'website development services', 'Next.js development company', 'e-commerce website development India', 'website developer Lucknow'],
+        'Website development company in India, based in Lucknow: fast, SEO-ready business websites, e-commerce stores and web apps that your team can update.',
+      keywords: ['website development company in India', 'web development company', 'website development company in Lucknow', 'website designing company', 'e-commerce website development', 'WordPress and Shopify website development'],
     },
     illustration: 'web',
     updated: UPDATED,
@@ -287,7 +288,7 @@ export const services: Service[] = [
     slug: 'app-development',
     category: 'development',
     name: 'App Development',
-    h1: 'App development for iOS, Android and everything in between',
+    h1: 'Mobile app development for iOS, Android and everything in between',
     tagline: 'Native and cross-platform mobile apps people actually keep using.',
     summary:
       'iOS, Android and cross-platform apps built with React Native, Flutter, Swift and Kotlin — from first prototype to App Store launch and every update after.',
@@ -329,13 +330,14 @@ export const services: Service[] = [
       { q: 'React Native or Flutter — which is better?', a: 'Both are excellent for cross-platform apps. We recommend one based on your team, existing code, design needs and integrations, and explain the trade-offs in plain language.' },
       { q: 'Will you publish the app to the App Store and Play Store?', a: 'Yes. We prepare store listings, handle review requirements and manage releases under your developer accounts.' },
       { q: 'Do you maintain apps after launch?', a: 'Yes. Monthly plans cover OS updates, bug fixes, monitoring and new features.' },
+      { q: 'How much does it cost to make an app in India?', a: 'Cost follows scope: the number of screens, features such as payments, chat or maps, an admin panel, and whether you need iOS and Android. Most apps take 8–16 weeks, and one cross-platform app (React Native or Flutter) usually costs less than two native ones. After a short call you get a written proposal with scope, milestones and price.' },
     ],
     related: ['web-development', 'ai-apps', 'software-solutions'],
     seo: {
-      title: 'App Development Company in India — iOS, Android & Flutter',
+      title: 'Mobile App Development Company in India — iOS & Android',
       description:
-        'iOS, Android and cross-platform apps with React Native & Flutter — designed, built and launched by an app development company in India.',
-      keywords: ['app development company in India', 'mobile app development company', 'React Native app development', 'Flutter app development company India', 'Android app developers India'],
+        'Mobile app development company in India, based in Lucknow: iOS and Android apps in React Native and Flutter, designed, built, published and maintained.',
+      keywords: ['mobile app development company in India', 'app development company in India', 'app development company in Lucknow', 'Android app development company', 'iOS app development company', 'Flutter app development company', 'React Native app development company'],
     },
     illustration: 'app',
     updated: UPDATED,
@@ -385,13 +387,14 @@ export const services: Service[] = [
       { q: 'Can you integrate with the tools we already use?', a: 'Yes — CRMs, ERPs, accounting tools, payment gateways, WhatsApp Business, Google Workspace, Microsoft 365 and most software that offers an API.' },
       { q: 'Do you work with clients outside India?', a: 'Yes. We work across time zones with written updates, recorded demos and calls scheduled in your working hours.' },
       { q: 'How do you keep our data secure?', a: 'Role-based access, encryption in transit and at rest, audit logs, regular dependency updates and least-privilege cloud setups. We are happy to sign an NDA before discovery.' },
+      { q: 'How much does custom software development cost?', a: 'It depends on the modules, the users and roles, integrations (payment gateways, WhatsApp, accounting tools) and any data migration. Most projects take 8–20 weeks and can start with a smaller first release. After a short call you get a written proposal with scope, milestones and price.' },
     ],
     related: ['web-development', 'ai-automation', 'app-development'],
     seo: {
       title: 'Custom Software Development Company in India',
       description:
-        'Custom CRMs, ERPs, SaaS platforms, dashboards and integrations built by a custom software development company in India for clients worldwide.',
-      keywords: ['custom software development company India', 'offshore software development India', 'SaaS development company', 'CRM development India', 'outsource software development to India'],
+        'Custom software development company in India, based in Lucknow: CRMs, ERPs, SaaS platforms, dashboards and integrations built around how you work.',
+      keywords: ['custom software development company in India', 'software development company in India', 'ERP software development company', 'SaaS development company in India', 'CRM software development', 'software development company in Lucknow'],
     },
     illustration: 'software',
     updated: UPDATED,
@@ -443,15 +446,16 @@ export const services: Service[] = [
       { q: 'What is the difference between a chatbot and an AI agent?', a: 'A traditional chatbot follows fixed scripts. An AI agent understands free-form questions, reasons over your knowledge base and takes actions in your tools — booking a call, updating a CRM or creating a ticket.' },
       { q: 'Can the agent work on WhatsApp?', a: 'Yes. We deploy on the official WhatsApp Business Platform as well as websites, Instagram, Messenger and Slack.' },
       { q: 'What if the AI does not know the answer?', a: 'It says so and hands the conversation to a person with the full context. You control which topics it may answer.' },
+      { q: 'How much does an AI chatbot cost?', a: 'It depends on the channels (website, WhatsApp, voice), what it learns from, the systems it connects to and your monthly conversations, which set the AI running cost. Most agents go live in 2–6 weeks. After a short call you get a written proposal with the build price and the expected monthly running cost.' },
     ],
     related: ['ai-automation', 'ai-apps', 'web-development'],
     product: true,
     popular: true,
     seo: {
-      title: 'AI Agent & Chatbot Development Company',
+      title: 'AI Chatbot & Agent Development Company in India',
       description:
-        'Custom AI agents and chatbots for websites and WhatsApp — trained on your data, connected to your CRM, with human handoff. Built in India.',
-      keywords: ['AI agent development company', 'AI chatbot development India', 'WhatsApp chatbot development', 'customer support AI'],
+        'AI chatbot development company in India: AI agents for websites and WhatsApp, trained on your data, linked to your CRM and handing over to your team.',
+      keywords: ['chatbot development company in India', 'AI chatbot development company', 'AI agent development company', 'WhatsApp chatbot development', 'AI voice agent', 'customer support chatbot'],
     },
     illustration: 'agents',
     updated: UPDATED,
@@ -460,7 +464,7 @@ export const services: Service[] = [
     slug: 'ai-automation',
     category: 'ai-solutions',
     name: 'AI Automation Workflows',
-    h1: 'AI automation that removes repetitive work',
+    h1: 'AI and workflow automation that removes repetitive work',
     tagline: 'Workflows that read, decide and act — so your team does not have to.',
     summary:
       'Automate data entry, document processing, reporting, email triage and hand-offs between your tools with AI-powered workflows that run reliably in the background.',
@@ -505,10 +509,10 @@ export const services: Service[] = [
     related: ['ai-agents', 'software-solutions', 'custom-ai'],
     product: true,
     seo: {
-      title: 'AI Automation Services & Workflow Automation',
+      title: 'AI & Business Process Automation Services in India',
       description:
-        'AI-powered workflow automation for documents, emails, reports and data entry — integrated with your tools and measured in hours saved.',
-      keywords: ['AI automation services', 'workflow automation agency', 'business process automation AI', 'n8n automation experts'],
+        'AI and business process automation services in India: documents, emails, reports and data entry automated, linked to your tools, measured in hours saved.',
+      keywords: ['business process automation services', 'AI automation agency in India', 'workflow automation services', 'RPA company in India', 'AI automation agency', 'business process automation software'],
     },
     illustration: 'automation',
     updated: UPDATED,
@@ -563,10 +567,10 @@ export const services: Service[] = [
     product: true,
     popular: true,
     seo: {
-      title: 'Custom AI Solutions & Machine Learning Development',
+      title: 'Machine Learning & Custom AI Development Company',
       description:
-        'Predictive analytics, recommendation engines, computer vision and fine-tuned LLMs built on your data by an AI development team in India.',
-      keywords: ['custom AI solutions', 'machine learning development company', 'computer vision development', 'predictive analytics services'],
+        'Machine learning development company in India: predictive analytics, recommendations, computer vision and fine-tuned LLMs built on your own data.',
+      keywords: ['machine learning development company in India', 'custom AI solutions for business', 'computer vision development company in India', 'predictive analytics services', 'machine learning development company'],
     },
     illustration: 'custom-ai',
     updated: UPDATED,
@@ -620,10 +624,10 @@ export const services: Service[] = [
     related: ['app-development', 'ai-agents', 'custom-ai'],
     product: true,
     seo: {
-      title: 'AI App & SaaS Development Company',
+      title: 'AI App & SaaS Development Company in India',
       description:
-        'Build AI-powered SaaS and apps — copilots, generators and assistants with billing, accounts and scalable infrastructure. Built in India.',
-      keywords: ['AI SaaS development', 'AI app development company', 'build an AI app', 'AI product development India'],
+        'AI app development company in India: AI-powered SaaS, copilots, generators and assistants with accounts, billing and scalable infrastructure.',
+      keywords: ['AI app development company in India', 'AI SaaS development services', 'build an AI app', 'AI app development cost', 'AI SaaS development company'],
     },
     illustration: 'ai-apps',
     updated: UPDATED,
@@ -676,14 +680,16 @@ export const services: Service[] = [
       { q: 'Can you run campaigns for international brands entering India?', a: 'Yes — campaigns for Samsung and Epomaker are examples. We handle local creators, language and culture.' },
       { q: 'How do you measure campaign results?', a: 'With tracking links, promo codes and platform analytics — views, engagement, clicks, installs or sales — reported per creator so you know what to repeat.' },
       { q: 'Do we get rights to reuse creator content in ads?', a: 'Usage rights can be included in creator agreements. We agree the scope (platforms and duration) up front.' },
+      { q: 'How much does influencer marketing cost in India?', a: 'It depends on each creator’s audience size and niche, the number of videos or integrations, usage rights for ads and the timeline. We plan the campaign around your budget and shortlist creators who fit it; you approve the creators and the costs before anything goes live.' },
     ],
     related: ['ugc-content', 'social-media-marketing', 'ads-productions'],
     work: ['samsung-galaxy-creator-campaigns', 'epomaker-keyboard-creator-campaign'],
     popular: true,
     seo: {
-      title: 'Influencer Marketing Agency in India — Gaming & Tech',
-      description: `Creator campaigns with ${creatorCount} Indian YouTubers in gaming, tech, food and lifestyle — Samsung and Epomaker launches. Casting, scripts, launch and reporting.`,
-      keywords: ['influencer marketing agency in India', 'gaming influencer marketing', 'YouTube influencer marketing India', 'creator marketing agency'],
+      title: 'Influencer Marketing Agency in India — YouTube & Gaming',
+      description:
+        'Influencer marketing agency in India: YouTube promotions with gaming, tech and lifestyle creators — casting, scripts, launch and reporting, as for Samsung.',
+      keywords: ['influencer marketing agency in India', 'best influencer marketing agency in India', 'YouTube influencer marketing agency', 'YouTube promotion services', 'gaming influencer marketing', 'influencer marketing agency in Lucknow'],
     },
     illustration: 'influencer',
     updated: UPDATED,
@@ -740,8 +746,8 @@ export const services: Service[] = [
     seo: {
       title: 'Social Media Marketing Agency in India',
       description:
-        'Social media strategy, content, community management and paid campaigns for Instagram, YouTube and LinkedIn.',
-      keywords: ['social media marketing agency in India', 'social media management services', 'Instagram marketing agency', 'YouTube marketing agency'],
+        'Social media marketing agency in India, based in Lucknow: strategy, content, community management and paid campaigns for Instagram, YouTube and LinkedIn.',
+      keywords: ['social media marketing agency in India', 'social media management services', 'best social media marketing company in India', 'social media marketing agency in Lucknow', 'Instagram marketing agency'],
     },
     illustration: 'social',
     updated: UPDATED,
@@ -750,7 +756,7 @@ export const services: Service[] = [
     slug: 'organic-growth',
     category: 'marketing',
     name: 'Organic Social Growth',
-    h1: 'Organic social media growth — real followers, real engagement',
+    h1: 'Organic YouTube and Instagram growth — real followers, real engagement',
     tagline: 'Grow authentically, without bought followers or bots.',
     summary:
       'Grow your Instagram, YouTube and social following organically with content strategy, hooks, keyword and hashtag research, engagement routines and creator collaborations.',
@@ -795,10 +801,10 @@ export const services: Service[] = [
     related: ['social-media-marketing', 'gfx-thumbnail-design', 'vfx-video-editing'],
     work: ['creator-editing-and-growth'],
     seo: {
-      title: 'Organic Social Media Growth Services — No Bots',
+      title: 'YouTube & Instagram Growth Services — Organic, No Bots',
       description:
-        'Grow Instagram and YouTube organically — hooks, formats, keyword and hashtag research, engagement and creator collabs. No bots.',
-      keywords: ['organic social media growth service', 'grow YouTube channel organically', 'Instagram growth service', 'YouTube growth agency'],
+        'Organic YouTube and Instagram growth services in India: channel management, YouTube SEO, hooks, formats, hashtags and creator collabs. No bots, ever.',
+      keywords: ['Instagram growth service India', 'YouTube channel management services', 'YouTube channel growth service', 'YouTube SEO services', 'organic social media growth'],
     },
     illustration: 'growth',
     updated: UPDATED,
@@ -852,10 +858,10 @@ export const services: Service[] = [
     ],
     related: ['branding-design', 'influencer-marketing', 'social-media-marketing'],
     seo: {
-      title: 'PR & Brand Marketing Agency for Startups',
+      title: 'PR Agency for Startups in India — PR & Brand Marketing',
       description:
-        'Positioning, press releases, media relations, launch PR and reputation management for startups and growing brands in India and worldwide.',
-      keywords: ['PR agency for startups India', 'brand marketing agency', 'press release services', 'reputation management services'],
+        'PR agency for startups in India: positioning, press releases and distribution, media relations, launch PR and reputation management for growing brands.',
+      keywords: ['PR agency for startups in India', 'PR agency in India', 'press release distribution services', 'brand marketing agency', 'PR agency in Lucknow'],
     },
     illustration: 'pr',
     updated: UPDATED,
@@ -864,7 +870,7 @@ export const services: Service[] = [
     slug: 'ads-productions',
     category: 'marketing',
     name: 'Ad Productions',
-    h1: 'Ad production — video ads and creatives that stop the scroll',
+    h1: 'Ad film and video ad production that stops the scroll',
     tagline: 'Performance creatives for Meta, YouTube and short-form platforms.',
     summary:
       'Video ads, UGC-style ads, motion graphics and display creatives produced for Meta, YouTube, Google and short-form platforms — in every size, with variations for A/B testing.',
@@ -908,10 +914,10 @@ export const services: Service[] = [
     ],
     related: ['ugc-content', 'vfx-video-editing', 'social-media-marketing'],
     seo: {
-      title: 'Video Ad Production & Ad Creative Agency',
+      title: 'Ad Film & Video Ad Production Company in India',
       description:
-        'Video ads, UGC ads, motion graphics and display creatives for Meta, YouTube and Reels — with hook variations for A/B testing.',
-      keywords: ['video ad production agency', 'ad creative production', 'UGC ads agency', 'performance creative agency'],
+        'Ad film and video ad production company in India: video ads, UGC ads, motion graphics and display creatives for Meta, YouTube and Reels, ready to test.',
+      keywords: ['ad film production house', 'video ad production company', 'video production company in India', 'ad film production house in Lucknow', 'performance creative agency'],
     },
     illustration: 'ads',
     updated: UPDATED,
@@ -920,7 +926,7 @@ export const services: Service[] = [
     slug: 'branding-design',
     category: 'marketing',
     name: 'Branding & Design',
-    h1: 'Branding and design that make you impossible to ignore',
+    h1: 'Branding, logo and graphic design that make you impossible to ignore',
     tagline: 'Logos, identities and design systems with personality.',
     summary:
       'Logo design, visual identity, brand guidelines, social templates and marketing collateral — a complete, consistent brand system for startups, creators and businesses.',
@@ -961,13 +967,14 @@ export const services: Service[] = [
       { q: 'How long does branding take?', a: 'Typically 3–6 weeks from discovery to final files.' },
       { q: 'Will I own the logo and files?', a: 'Yes. You receive full ownership and all source files once the project is complete.' },
       { q: 'Can you refresh our existing brand?', a: 'Yes. We can evolve your current identity while keeping the recognition you have built.' },
+      { q: 'How much does logo and brand design cost?', a: 'It depends on the scope: a logo on its own, a logo with a visual identity, or a full brand system with guidelines and templates. Branding projects take 3–6 weeks. After a short call you get a written proposal with what is included and the price.' },
     ],
     related: ['pr-brand-marketing', 'web-development', 'gfx-thumbnail-design'],
     seo: {
-      title: 'Branding Agency in India — Logo & Brand Identity',
+      title: 'Branding, Logo & Graphic Design Company in India',
       description:
-        'Logo design, visual identity, brand guidelines and templates for startups, creators and businesses — from a branding agency in India.',
-      keywords: ['branding agency in India', 'logo design and brand identity', 'brand identity design services', 'logo designer India'],
+        'Branding and graphic design company in India: logo design, visual identity, brand guidelines and templates for startups, creators and businesses.',
+      keywords: ['graphic design company in India', 'logo design company', 'branding agency in India', 'logo designer in India', 'brand identity design agency', 'branding agency in Lucknow'],
     },
     illustration: 'branding',
     updated: UPDATED,
@@ -1020,15 +1027,16 @@ export const services: Service[] = [
       { q: 'What is your turnaround time?', a: 'It depends on length and complexity; regular creators get a fixed weekly schedule agreed in advance so uploads never slip.' },
       { q: 'How do I send footage?', a: 'Upload to Google Drive, Dropbox or WeTransfer. We return drafts as review links where you can comment on exact frames.' },
       { q: 'Can you make Shorts from my long videos?', a: 'Yes. We cut vertical Shorts and Reels from long-form content, with captions and hooks to grow reach.' },
+      { q: 'How much does video editing for YouTube cost?', a: 'It depends on video length, editing style (talking head, gaming, documentary), VFX and motion graphics, and how many videos you upload a month. Most channels work with us on a weekly schedule. Send a sample video and we will quote a per-video or monthly price.' },
     ],
     related: ['gfx-thumbnail-design', 'script-content-writing', 'ads-productions'],
     work: ['creator-editing-and-growth'],
     popular: true,
     seo: {
-      title: 'Video Editing Services for YouTubers & Brands',
+      title: 'Video Editing Services for YouTubers — Agency in India',
       description:
-        'Retention-focused video editing, VFX, motion graphics and sound design for YouTube, Shorts and Reels. Editors for top Indian gaming creators.',
-      keywords: ['video editing services for YouTubers', 'YouTube video editing agency', 'gaming video editor', 'VFX and motion graphics services', 'video editing services India'],
+        'Video editing agency in India for YouTubers and brands: retention-focused edits, VFX, motion graphics and sound for YouTube, Shorts and Reels.',
+      keywords: ['video editing services for YouTubers', 'video editing agency in India', 'hire video editor for YouTube', 'gaming video editor', 'VFX company in India', 'reels editing services'],
     },
     illustration: 'video',
     updated: UPDATED,
@@ -1078,13 +1086,14 @@ export const services: Service[] = [
       { q: 'Do you make A/B test variations?', a: 'Yes. We can deliver variants for YouTube’s built-in thumbnail testing.' },
       { q: 'What do you need from me?', a: 'The video topic or title, any face photos or screenshots, and examples of thumbnails you like.' },
       { q: 'Can you design for gaming channels?', a: 'Yes — gaming thumbnails are a core part of our work.' },
+      { q: 'How much does YouTube thumbnail design cost?', a: 'It depends on the style (photo-based, illustrated or 3D), how many variations you want for A/B tests and how many thumbnails you need each month. Each design takes 1–3 days. Send your channel link and we will quote a per-thumbnail or monthly price.' },
     ],
     related: ['vfx-video-editing', 'branding-design', 'organic-growth'],
     seo: {
-      title: 'YouTube Thumbnail Design Service',
+      title: 'YouTube Thumbnail Design Service in India',
       description:
-        'Click-worthy YouTube thumbnails, channel art and social graphics designed for CTR — for gaming, tech and brand channels.',
-      keywords: ['YouTube thumbnail design service', 'thumbnail designer for YouTube', 'gaming thumbnail design', 'social media graphics design'],
+        'YouTube thumbnail design service in India: click-worthy thumbnails, channel art and social graphics for gaming, tech and brand channels, with A/B tests.',
+      keywords: ['YouTube thumbnail design service', 'YouTube thumbnail designer in India', 'thumbnail design price in India', 'gaming thumbnail designer', 'YouTube channel art design'],
     },
     illustration: 'thumbnail',
     updated: UPDATED,
@@ -1137,10 +1146,10 @@ export const services: Service[] = [
     ],
     related: ['vfx-video-editing', 'gfx-thumbnail-design', 'social-media-marketing'],
     seo: {
-      title: 'YouTube Script & Content Writing Services',
+      title: 'Content Writing & YouTube Script Writing Services',
       description:
-        'YouTube scripts, storyboards, SEO blog articles and website copy — researched and written to hook, hold and convert.',
-      keywords: ['YouTube script writing services', 'content writing services India', 'SEO blog writing services', 'video script writer'],
+        'Content writing services in India: YouTube scripts and storyboards, SEO blog articles and website copy, researched and written to hook and convert.',
+      keywords: ['content writing services in India', 'YouTube script writing services', 'SEO content writing services', 'script writer for YouTube videos', 'website content writing services'],
     },
     illustration: 'script',
     updated: UPDATED,
@@ -1194,10 +1203,10 @@ export const services: Service[] = [
     ],
     related: ['influencer-marketing', 'ads-productions', 'social-media-marketing'],
     seo: {
-      title: 'UGC Content Creators & UGC Video Ads',
+      title: 'UGC Agency in India — UGC Content Creators & Video Ads',
       description:
-        'Authentic UGC videos from vetted creators — testimonials, unboxings and demos with usage rights for ads, product pages and social.',
-      keywords: ['UGC content creators India', 'UGC video ads', 'user generated content agency', 'UGC creators for brands'],
+        'UGC agency in India: authentic UGC videos from vetted creators — testimonials, unboxings and demos with usage rights for ads, product pages and social.',
+      keywords: ['UGC agency in India', 'UGC content creators India', 'UGC video ads', 'hire UGC creators', 'UGC agency for brands'],
     },
     illustration: 'ugc',
     updated: UPDATED,

@@ -772,3 +772,36 @@ If you want to change a decision, add a new entry that supersedes the old one.
 - Bing Webmaster Tools' robots.txt tester flagged `Host: https://arcadealliancenetwork.com` as an error: `Host` is a
   Yandex-only directive (and takes a bare host name), ignored by Google and Bing. `robots.ts` no longer sets `host`;
   the preferred domain is given by canonical tags and the sitemap. Bing verification: `public/BingSiteAuth.xml`.
+
+### D-079 · Keyword research from real searches, and on-page optimisation
+- Why: the owner asked for 10,000+ buyer search terms and for the site to be optimised for them.
+- Research: `scripts/keyword-research.mjs` expands the site's own topics (21 services, 89 solution and 14 industry
+  keywords, the location guides and 30+ Indian cities) through Google and Bing autocomplete (India, English), drops
+  job/course/free-tool/student phrases and off-market places, tags intent and city, and maps every phrase to the page
+  that should rank. Result: 11,384 phrases (9,592 buyer) in `docs/seo/keywords.csv`, top phrases per page in
+  `docs/seo/keyword-map.md`. Autocomplete gives real, popular phrases but no volumes — check those in Keyword Planner
+  and Search Console.
+- Findings: in India "website development company" beats "web development company"; "content creation companies",
+  "business process automation", "Instagram growth" and "YouTube channel management" beat the old page phrases;
+  "near me" and "cost/price" searches are among the largest for almost every service; Lucknow searches are led by
+  website development, digital marketing, software/IT and app development companies.
+- Changes: all 21 service/category pages get a title led by their top buyer phrase, a 140–160 character description
+  (most were under 140; Lucknow named where natural), keyword lists from the data, and an H1 with the keyword where
+  it was missing (web, app, automation, organic growth, ads, branding). Eight services with large cost searches get
+  a "How much does … cost?" FAQ — what drives the price, the timeline from the page, and that a written proposal with
+  scope and price follows a call (no prices invented, D-043). Six solution titles take the word buyers use
+  ("management", "automation", "for business"). The Lucknow page leads with "website" (its top local search).
+- Not done in code: "near me" rankings come from the Google Business Profile (categories, service areas, reviews)
+  and a full street address in the profile and schema — owner actions (docs/04-SEO.md §7, §11).
+
+### D-080 · Answer-engine (AI search) readiness
+- Checked live: GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and bingbot all get 200 (robots.txt
+  allows every crawler, D-024; Vercel does not challenge them); /llms.txt and /llms-full.txt are served; every page
+  carries Organization (ProfessionalService, founder), FAQPage, BreadcrumbList and Service/WebApplication schema.
+- Gaps fixed: /llms.txt now states the founder (with LinkedIn), the confirmed headline figures (780+ projects, 100+
+  clients, 1,740+ creators in touch, 100M+ subscribers), the creator-network wording that matches the site, and the
+  Google Business and social profiles. Service pages get a WebPage node with `dateModified` (+ `mainEntity` → the
+  Service) — solutions and posts already had dates; services' `updated` moves to 2026-11-03 (content changed, D-079).
+- Off-site matters most for AI answers ("best X company in Lucknow" answers cite directories, listicles, reviews and
+  forums): Google Business reviews, Clutch/GoodFirms, directory listings and Bing indexing (ChatGPT search and Copilot
+  use Bing; IndexNow, D-079 follow-up).
