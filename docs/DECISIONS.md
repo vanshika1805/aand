@@ -767,3 +767,8 @@ If you want to change a decision, add a new entry that supersedes the old one.
   sign stays in view) under "Our story", captioned with the founder's name; the founder card's avatar is a face crop
   of the same photo (`public/team/divy-agrawal.jpg`, 160×160). The Creators page photo now names the founder too, and
   the Organization schema's founder `image` points to it. D-075's event photo is no longer used and was removed.
+
+### D-078 · robots.txt: no `Host:` line
+- Bing Webmaster Tools' robots.txt tester flagged `Host: https://arcadealliancenetwork.com` as an error: `Host` is a
+  Yandex-only directive (and takes a bare host name), ignored by Google and Bing. `robots.ts` no longer sets `host`;
+  the preferred domain is given by canonical tags and the sitemap. Bing verification: `public/BingSiteAuth.xml`.

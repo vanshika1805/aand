@@ -596,3 +596,4 @@ waves with the whole catalogue listed now). D-051 … D-054. This round is **Pha
 - Founder photo (D-075): avatar + portrait from the owner's Instagram post on /about; checked at 1440 and 390 px.
 - Creator event photo (D-076) on /creators "For creators"; checked at 1440 and 390 px on a production build.
 - Founder image (D-077): Creator Collective photo on About (portrait + avatar) and named on /creators.
+- robots.txt (D-078): removed the Yandex-only Host line Bing flagged; Bing verification file added.
