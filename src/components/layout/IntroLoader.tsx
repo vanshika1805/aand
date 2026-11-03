@@ -118,11 +118,12 @@ const sparks = Array.from({ length: 16 }, (_, i) => {
 });
 
 /**
- * First-visit intro (D-034, D-069): the logo is a rocket. It assembles on a launch pad, ignites and lifts off;
+ * Intro (D-034, D-069, D-072): the logo is a rocket. It assembles on a launch pad, ignites and lifts off;
  * its exhaust throws the service cards and social icons out until they fill the screen, the brand badge lands
  * in the middle, then everything falls away under gravity as the backdrop lifts and the site appears. Pure CSS —
- * the page is fully rendered underneath (no effect on SEO/LCP). Shown on a first visit (inline script in the
- * layout adds `intro-seen` otherwise), skipped with any click or key, never shown with reduced motion.
+ * the page is fully rendered underneath (no effect on SEO/LCP). Shown on every load of the home page and on a
+ * first visit elsewhere (inline script in the layout adds `intro-seen` otherwise), skipped with any click or key,
+ * never shown with reduced motion.
  */
 export function IntroLoader() {
   return (

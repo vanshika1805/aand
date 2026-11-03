@@ -578,3 +578,21 @@ waves with the whole catalogue listed now). D-051 … D-054. This round is **Pha
 - `IntroLoader.tsx` rewritten (rocket, flame, trail, smoke, sparks, thrown pieces, badge); its CSS block in
   `globals.css` replaced (paper-fold rules removed). Checked frame by frame at 1440 and 390, the end and skip paths
   and the home hero hold; production build clean (447 pages).
+
+## 2026-11-03 — Announcement bar messages (D-071), intro on every home load (D-072)
+
+### 45. Bar and intro
+- `AnnouncementBar` renders `site.announcement.items` (Instagram added; WhatsApp Channel ready, needs its link);
+  `Marquee` takes a function child for linked content. `layout.tsx` intro script: always plays on `/`.
+- Checked on the dev server (port 3000): the home page plays the intro on the first load, on reloads and after other
+  pages; `/about` keeps the 30-day rule; the bar shows 2 linked messages (6 copies out of the tab order), 41 px tall,
+  no console errors. Typecheck and lint clean.
+- Production build not run: C: had 111 MB free (an OG image failed to render mid-build). Stopping 20 leftover
+  `next start` processes from earlier sessions freed some; the drive needs clearing before the next build.
+- Stats band (D-073): numbers capped to their columns, motif from 1720 px, top-aligned cells. Measured at 320–2560 px
+  on the home and About pages: every figure inside its cell.
+- Trust details (D-074): founder card on About, Google Business links (footer, contact, About), 780+/100+ figures,
+  contact@ everywhere. Checked on the dev server at 1440 and 390 px (card, links, schema, no console errors).
+- Founder photo (D-075): avatar + portrait from the owner's Instagram post on /about; checked at 1440 and 390 px.
+- Creator event photo (D-076) on /creators "For creators"; checked at 1440 and 390 px on a production build.
+- Founder image (D-077): Creator Collective photo on About (portrait + avatar) and named on /creators.

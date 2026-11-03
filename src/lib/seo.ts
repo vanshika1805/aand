@@ -113,6 +113,13 @@ export function organizationJsonLd(): Json {
     description: site.description,
     slogan: site.tagline,
     foundingDate: String(site.foundingYear),
+    founder: {
+      '@type': 'Person',
+      name: site.founder.name,
+      jobTitle: site.founder.role,
+      sameAs: [site.founder.linkedin],
+      ...(site.founder.portrait ? { image: absoluteUrl(site.founder.portrait.src) } : {}),
+    },
     email: site.email,
     telephone: site.phone.replace(/\s/g, ''),
     address: {
@@ -122,7 +129,7 @@ export function organizationJsonLd(): Json {
       addressCountry: site.address.countryCode,
     },
     areaServed,
-    sameAs: site.socials.map((s) => s.href),
+    sameAs: [...site.socials.map((s) => s.href), site.googleBusiness],
     contactPoint: [
       {
         '@type': 'ContactPoint',

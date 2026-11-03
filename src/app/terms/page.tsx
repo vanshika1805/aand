@@ -74,7 +74,7 @@ export default function TermsPage() {
 
       <h2>9. Contact us</h2>
       <p>
-        Email: <a href={`mailto:${site.businessEmail}`}>{site.businessEmail}</a>
+        Email: <a href={`mailto:${site.email}`}>{site.email}</a>
         <br />
         Phone / WhatsApp: <a href={site.phoneHref}>{site.phone}</a>
       </p>

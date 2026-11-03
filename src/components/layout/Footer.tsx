@@ -62,6 +62,17 @@ export function Footer() {
             <p>
               {site.address.locality}, {site.address.region}, {site.address.country}
             </p>
+            <p>
+              <a
+                href={site.googleBusiness}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline -my-1 inline-block bg-origin-content py-1 hover:text-fg"
+                data-track="google_business_click"
+              >
+                Find us on Google
+              </a>
+            </p>
           </div>
           <div className="mt-8 flex flex-wrap gap-2">
             <a

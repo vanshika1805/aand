@@ -709,3 +709,61 @@ If you want to change a decision, add a new entry that supersedes the old one.
 - Not changed: the web development and solutions catalogue pages are heavy by design (40 designs and 98 previews in
   the HTML, D-065/D-066; ~1.1 MB raw HTML) — the next step there would be rendering below-the-fold parts on demand.
   The mockups' tiny text is decorative (each frame is one labelled image) and does not affect the SEO score.
+
+### D-071 · Announcement bar: several messages, each with its own link
+- Why: the owner wanted more in the bar than the one AI message: "Follow us on Instagram" and "Follow us on
+  WhatsApp Channel".
+- What: `site.announcement.items` is a list (icon, text, CTA, link). The bar scrolls through them in a loop; each
+  message is its own link (external ones open in a new tab) instead of the whole bar being one link. Messages now:
+  the AI services line, Instagram (@arcadealliancenetwork) and "Join our WhatsApp Channel for updates" (the owner's
+  wording, linked to the Arcade Alliance Network channel). A message with an empty link is not shown.
+- How: `Marquee` accepts a function of the copy, so the loop's duplicate stays clickable (aria-hidden, its links out
+  of the tab order) instead of inert. The number of repeats keeps each copy ~2,700 px wide (no gap on 2560 px
+  screens) and the speed is the same as before (~60 px/s). The bar's height is unchanged (no layout shift).
+
+### D-072 · Intro: every load of the home page (amends D-041)
+- Why: the owner wants the rocket intro (D-069) every time someone loads or refreshes the home page.
+- What: the inline script in the layout always plays the intro on `/` (even with storage blocked). Other pages keep
+  D-041: first visit only, again after 30 days; a home page visit counts as that visit. `?intro` still replays it on
+  any page. Still skipped on any click or key, off with reduced motion and without JavaScript.
+- Trade-off: returning visitors who open the home page wait ~4 s each time unless they click or press a key.
+
+### D-073 · Stats band: numbers fit their columns
+- Problem: with the owner's figures (D-068) "1,740+" and "100M+" (~3.4em wide) ran 66–140 px into the next column
+  at every 4-column width (1024 px and up): the display size grows with the screen, the columns stop at 1440 px.
+  The plus motif also sat on top of "100M+".
+- Fix: `.stat-num` caps the size so the widest figure fits its cell (the `<dl>` is a size container): 80 px on large
+  screens (was up to 128), 69 px at 1280, 51 px at 1024, 40 px on phones; all four stay the same size. The motif shows
+  only from 1720 px, where it sits in the margin. On phones the numbers line up from the top, so a wrapped label
+  ("Combined subscribers") no longer pushes its number out of line.
+
+### D-074 · Trust details from the owner: founder, Google profile, confirmed figures, one email
+- Owner's facts (3 Nov 2026): 780+ projects delivered and 100+ clients worked with (replacing the conservative
+  500+ / 80+ flagged VERIFY); one business email, contact@arcadealliancenetwork.com (replacing support@ and sales@,
+  incl. Privacy and Terms); the founder, Divy Agrawal (LinkedIn linkedin.com/in/agrawaldivy); the Google Business
+  Profile (share link https://share.google/Uqsh5oYgc0V4EnUMN).
+- Where: `site.ts` (`email`, `stats`, `googleBusiness`, `founder`). About: "founded in 2020 by Divy Agrawal", a
+  founder card (initials until `founder.photo` is set; LinkedIn could not be fetched automatically) and "Find us on
+  Google"; footer and the contact page's Studio card link to the Google profile; Organization schema gets `founder`
+  (Person, sameAs LinkedIn) and the Google link in `sameAs`.
+
+### D-075 · Founder photo from the owner's Instagram
+- The owner offered their Instagram post (instagram.com/aggrawaldivy/p/DLNWyFXTI37) for the About page or anywhere.
+  Its first image (1080×1440; Instagram serves only the first image without a login) was cropped into
+  `public/team/divy-agrawal.jpg` (256×256 avatar for the founder card) and `public/team/divy-agrawal-portrait.jpg`
+  (640×800, waist-up, clear of the tilted photo's white corners).
+- About: the portrait sits under "Our story" (left column on desktop, 18rem wide on phones, captioned); the founder
+  card shows the avatar (alt empty: the name is beside it). The Organization schema's founder gets `image`.
+
+### D-076 · Creator event photo on the Creators page
+- The owner's photo from a YouTube Creator Collective event (627×401) → `public/team/creator-collective.jpg` (44 KB).
+- Placed beside "Grow with us" in the Creators page's "For creators" section (right of the heading on desktop, at most
+  26rem wide because of the source size; full width on phones), captioned "At YouTube Creator Collective". No name
+  in the caption or alt text: the owner did not say who is in the photo.
+
+### D-077 · Founder image: the YouTube Creator Collective photo (replaces D-075's photo)
+- The owner asked for the Creator Collective photo (D-076) as the founder image on About. `site.founder.portrait`
+  now holds it (src, size, caption "at YouTube Creator Collective"); About shows it whole (landscape, so the YouTube
+  sign stays in view) under "Our story", captioned with the founder's name; the founder card's avatar is a face crop
+  of the same photo (`public/team/divy-agrawal.jpg`, 160×160). The Creators page photo now names the founder too, and
+  the Organization schema's founder `image` points to it. D-075's event photo is no longer used and was removed.

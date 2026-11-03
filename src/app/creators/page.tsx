@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { site } from '@/content/site';
 import { creators, creatorCount, niches } from '@/content/creators';
 import { faqGroups } from '@/content/faqs';
@@ -104,7 +105,25 @@ export default async function CreatorsPage() {
 
       <section className="theme-accent section-y">
         <div className="wrap">
-          <SectionHeading label="For creators" title="Grow with *us.*" intro="Join the network and get the support of a full studio behind your channel." />
+          <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+            <SectionHeading label="For creators" title="Grow with *us.*" intro="Join the network and get the support of a full studio behind your channel." />
+            {/* The founder image (D-076, D-077); the source is 627 px wide, so it stays at most ~26rem */}
+            {site.founder.portrait && (
+              <figure className="reveal w-full max-w-md lg:w-[26rem]">
+                <Image
+                  src={site.founder.portrait.src}
+                  alt={`${site.founder.name}, our ${site.founder.role.toLowerCase()}, ${site.founder.portrait.caption}`}
+                  width={site.founder.portrait.width}
+                  height={site.founder.portrait.height}
+                  sizes="(min-width: 1024px) 26rem, (min-width: 640px) 28rem, 100vw"
+                  className="w-full rounded-[var(--radius-lg)]"
+                />
+                <figcaption className="mt-3 text-sm text-fg-2">
+                  {site.founder.name}, our {site.founder.role.toLowerCase()}, {site.founder.portrait.caption}
+                </figcaption>
+              </figure>
+            )}
+          </div>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {creatorBenefits.map((b, i) => (
               <li key={b.title} className="reveal rounded-[var(--radius-md)] border border-line p-7" style={{ ['--d' as string]: `${i * 90}ms` }}>

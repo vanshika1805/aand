@@ -6,6 +6,8 @@
  */
 import { SITE_URL } from '@/lib/utils';
 
+const instagramUrl = 'https://www.instagram.com/arcadealliancenetwork/';
+
 export const site = {
   name: 'Arcade Alliance Network',
   shortName: 'AAN',
@@ -18,9 +20,8 @@ export const site = {
   foundingYear: 2020,
   locale: 'en_IN',
 
-  // VERIFY: the old site used support@, business@ and contact@ in different places.
-  email: 'support@arcadealliancenetwork.com',
-  businessEmail: 'sales@arcadealliancenetwork.com',
+  /** The one business email, everywhere on the site (owner, 3 Nov 2026, D-074). */
+  email: 'contact@arcadealliancenetwork.com',
   phone: '+91 91610 98406',
   phoneHref: 'tel:+919161098406',
   whatsappNumber: '919161098406',
@@ -34,31 +35,59 @@ export const site = {
 
   // VERIFY: social URLs differed between the footer and the structured data on the old site.
   socials: [
-    { label: 'Instagram', href: 'https://www.instagram.com/arcadealliancenetwork/', icon: 'instagram' },
+    { label: 'Instagram', href: instagramUrl, icon: 'instagram' },
     { label: 'YouTube', href: 'https://www.youtube.com/@arcadealliancenetwork', icon: 'youtube' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/arcade-alliance', icon: 'linkedin' },
     { label: 'X (Twitter)', href: 'https://x.com/Arcadealliance_', icon: 'x' },
     { label: 'Discord', href: 'https://discord.gg/p7f7fgHBvb', icon: 'discord' },
   ] as const,
 
-  /** Thin promo bar above the header. Set enabled: false to hide it. */
+  /** Google Business Profile (the owner's share link, D-074): footer, contact page, About, Organization schema. */
+  googleBusiness: 'https://share.google/Uqsh5oYgc0V4EnUMN',
+
+  /** The founder, on /about, /creators and in the Organization schema (D-074). `photo`: square avatar for the
+   *  founder card (initials show without it); `portrait`: the founder image (D-077: at YouTube Creator Collective). */
+  founder: {
+    name: 'Divy Agrawal',
+    role: 'Founder',
+    linkedin: 'https://www.linkedin.com/in/agrawaldivy/',
+    photo: '/team/divy-agrawal.jpg' as string | null,
+    portrait: {
+      src: '/team/creator-collective.jpg',
+      width: 627,
+      height: 401,
+      caption: 'at YouTube Creator Collective',
+    } as { src: string; width: number; height: number; caption: string } | null,
+  },
+
+  /** Thin promo bar above the header: its messages scroll in a loop, each with its own link (D-071).
+   *  Set enabled: false to hide the bar; a message with an empty href is not shown. */
   announcement: {
     enabled: true,
-    text: 'New: AI agents, automations & AI-powered apps',
-    cta: 'Explore AI services',
-    href: '/services/ai-solutions',
+    items: [
+      {
+        icon: 'sparkles',
+        text: 'New: AI agents, automations & AI-powered apps',
+        cta: 'Explore AI services',
+        href: '/services/ai-solutions',
+      },
+      { icon: 'instagram', text: 'Follow us on Instagram', cta: '@arcadealliancenetwork', href: instagramUrl },
+      {
+        icon: 'whatsapp',
+        text: 'Join our WhatsApp Channel for updates',
+        cta: 'Join now',
+        href: 'https://whatsapp.com/channel/0029VbBkwhWCXC3Lo0A1zY44',
+      },
+    ],
   },
 
   /**
-   * Headline numbers. ⚠ VERIFY before launch.
-   * The old site showed 500+ / 5000+ / 150+ projects and 80+ / 150+ clients.
-   * We use the most conservative values. The listed-creator and brand counts are
-   * computed from real data elsewhere and need no editing; reach and creatorsInTouch
-   * are the owner's network-wide figures.
+   * Headline numbers, all the owner's figures: projects and clients confirmed on 3 Nov 2026 (D-074; the old site
+   * had shown 500–5000+ and 80–150+); reach and creatorsInTouch are the network-wide creator figures (D-068).
    */
   stats: {
-    projects: { value: 500, suffix: '+', label: 'Projects delivered' },
-    clients: { value: 80, suffix: '+', label: 'Clients served' },
+    projects: { value: 780, suffix: '+', label: 'Projects delivered' },
+    clients: { value: 100, suffix: '+', label: 'Clients worked with' },
     /** Owner's figures (2 Nov 2026, D-068): the whole creator network we work with, not only the creators
      *  listed on /creators — so they replace the live YouTube total and the listed count in headline stats. */
     reach: { value: 100_000_000, suffix: '+', label: 'Combined subscribers' },

@@ -56,8 +56,14 @@ export default function ContactPage() {
                 </span>
               </a>
             ))}
-            <div className="card reveal flex items-center gap-5 p-6">
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-surface-2 text-accent-text">
+            <a
+              href={site.googleBusiness}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="google_business_click"
+              className="spotlight card reveal group flex items-center gap-5 p-6 transition-colors hover:border-accent"
+            >
+              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-surface-2 text-accent-text transition-colors group-hover:bg-accent group-hover:text-[#001018]">
                 <MapPin size={20} />
               </span>
               <span>
@@ -65,9 +71,9 @@ export default function ContactPage() {
                 <span className="mt-1 block text-lg font-semibold">
                   {site.address.locality}, {site.address.region}
                 </span>
-                <span className="block text-sm text-fg-3">Working with clients in India and worldwide</span>
+                <span className="block text-sm text-fg-3">Find us on Google →</span>
               </span>
-            </div>
+            </a>
             <div className="reveal flex flex-wrap gap-2 pt-2">
               {site.socials.map((s) => (
                 <a

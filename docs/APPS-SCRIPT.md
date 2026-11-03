@@ -26,7 +26,7 @@ known columns, new fields are ignored — use the script below to capture everyt
  * Missing column headers are created automatically, so new form fields never get lost.
  * Optional: set NOTIFY_EMAIL to receive an email for every submission.
  */
-const NOTIFY_EMAIL = ''; // e.g. 'support@arcadealliancenetwork.com'
+const NOTIFY_EMAIL = ''; // e.g. 'contact@arcadealliancenetwork.com'
 
 function doPost(e) {
   const lock = LockService.getScriptLock();

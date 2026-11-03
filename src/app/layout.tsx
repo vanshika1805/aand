@@ -66,11 +66,12 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// The intro plays on a visitor's first visit only — not on refresh or other pages — and again
-// after 30 days (D-041). `?intro` in the URL replays it (for previews). Runs before first paint
-// so it never flashes; if storage is blocked, or without JavaScript (noscript), it is skipped.
+// The intro plays every time the home page is loaded or refreshed (D-072). Elsewhere it plays on a
+// visitor's first visit only — not on refresh or other pages — and again after 30 days (D-041).
+// `?intro` in the URL replays it on any page (for previews). Runs before first paint so it never
+// flashes; without JavaScript (noscript), or off the home page with storage blocked, it is skipped.
 const introScript =
-  "try{var s=localStorage,k='aan-intro',t=+s.getItem(k)||0;if(/[?&]intro\\b/.test(location.search)||Date.now()-t>2592e6)s.setItem(k,String(Date.now()));else document.documentElement.classList.add('intro-seen')}catch(e){document.documentElement.classList.add('intro-seen')}";
+  "var h=location.pathname==='/';try{var s=localStorage,k='aan-intro',t=+s.getItem(k)||0;if(h||/[?&]intro\\b/.test(location.search)||Date.now()-t>2592e6)s.setItem(k,String(Date.now()));else document.documentElement.classList.add('intro-seen')}catch(e){h||document.documentElement.classList.add('intro-seen')}";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   // suppressHydrationWarning: the intro script, RevealObserver (and some browser extensions) add classes to <html>.

@@ -1617,6 +1617,18 @@ html.js .draw:not([data-in]) path {
   }
 }
 
+/* Stats band numbers (StatsSection): the t-display size, capped so the widest figure ("1,740+", "100M+", ~3.4em)
+   fits its cell. The <dl> is the size container; cells lose up to 40px to padding in 2 columns, 56px in 4 (lg).
+   Uncapped they ran up to 140px into the next column at every 4-column width. */
+.stat-num {
+  font-size: min(clamp(2.75rem, 7.6vw, 8rem), calc(14.3cqi - 11.5px));
+}
+@media (width >= 64rem) {
+  .stat-num {
+    font-size: min(clamp(2.75rem, 7.6vw, 8rem), calc(7.15cqi - 16px));
+  }
+}
+
 /* Review videos fanned out like a hand of cards (ReviewsWall layout="fan"). The spread scales with the screen up
    to 1280 px, so the seven tilted cards stay on screen at 1024 px (fixed 7.2rem steps ran ~36 px past each edge). */
 .fan {
@@ -1681,8 +1693,8 @@ html:not(.js) .fan-card,
 /* ─── Intro loader (D-034, D-069) ──────────────────────────────────────
    The logo is a rocket: it assembles on a launch pad, ignites (flame, rumble, smoke) and lifts off at 1 s; its
    exhaust throws the service cards and social icons out until they fill the screen, the brand badge lands in the
-   middle, then everything falls under gravity while the backdrop lifts (≈ 4.1 s). CSS only; first visit only
-   (html.intro-seen); skipped on click/key (IntroSkip). Transform + opacity only. */
+   middle, then everything falls under gravity while the backdrop lifts (≈ 4.1 s). CSS only; every home page load,
+   first visit elsewhere (html.intro-seen); skipped on click/key (IntroSkip). Transform + opacity only. */
 .intro {
   /* The rocket fills about half the screen: its width, the pad line it stands on and where its flame starts
      (vh numbers, used by the throw maths; the flame is at 68% of the logo, which is 0.853 x its width tall) */

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { site } from '@/content/site';
 import { creatorCount } from '@/content/creators';
 import { categories } from '@/content/services';
@@ -8,6 +9,7 @@ import { Page } from '@/components/layout/Page';
 import { PageHero } from '@/components/pages/PageHero';
 import { SectionHeading } from '@/components/ui/Section';
 import { Button } from '@/components/ui/Button';
+import { SocialIcon } from '@/components/ui/SocialIcon';
 import { ScrubText } from '@/components/motion/ScrubText';
 import { StatsSection } from '@/components/sections/StatsSection';
 import { CtaBand } from '@/components/sections/CtaBand';
@@ -39,6 +41,12 @@ const phases = [
   { phase: 'Scale & growth', text: 'Double down on what works — creators, content, features and new markets.', deliverables: ['Growth plan', 'Roadmap', 'Retainers'] },
 ];
 
+const { founder } = site;
+const initials = founder.name
+  .split(' ')
+  .map((word) => word[0])
+  .join('');
+
 export default function AboutPage() {
   return (
     <Page>
@@ -59,10 +67,27 @@ export default function AboutPage() {
 
       <section className="theme-white section-y">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_2fr]">
-          <p className="t-label reveal text-fg-3">Our story</p>
+          <div className="space-y-8">
+            <p className="t-label reveal text-fg-3">Our story</p>
+            {founder.portrait && (
+              <figure className="reveal w-full max-w-md">
+                <Image
+                  src={founder.portrait.src}
+                  alt={`${founder.name}, ${founder.role} of ${site.name}, ${founder.portrait.caption}`}
+                  width={founder.portrait.width}
+                  height={founder.portrait.height}
+                  sizes="(min-width: 1024px) 28rem, 100vw"
+                  className="w-full rounded-[var(--radius-lg)]"
+                />
+                <figcaption className="mt-3 text-sm text-fg-3">
+                  {founder.name}, {founder.role}, {founder.portrait.caption}
+                </figcaption>
+              </figure>
+            )}
+          </div>
           <div className="space-y-6 text-lg leading-relaxed text-fg-2">
             <p className="reveal">
-              Arcade Alliance Network was founded in {site.foundingYear} with a simple idea: bridge the gap between
+              Arcade Alliance Network was founded in {site.foundingYear} by {founder.name} with a simple idea: bridge the gap between
               creativity and technology. What started as a small team of passionate digital creators has grown into a
               studio that brands and creators trust with their products, their content and their growth.
             </p>
@@ -77,6 +102,28 @@ export default function AboutPage() {
               one. We are an {site.legalNote}, based in {site.address.locality}, {site.address.region}, and we work with
               clients across India and around the world.
             </p>
+            {/* The founder (D-074): initials until site.founder.photo is set */}
+            <figure className="reveal flex flex-wrap items-center gap-5 rounded-[var(--radius-lg)] border border-line p-5 md:p-6">
+              {founder.photo ? (
+                <Image src={founder.photo} alt="" width={128} height={128} className="size-16 shrink-0 rounded-full object-cover" />
+              ) : (
+                <span className="inline-flex size-16 shrink-0 items-center justify-center rounded-full bg-accent text-xl font-bold text-[#001018]" aria-hidden="true">
+                  {initials}
+                </span>
+              )}
+              {/* min width: on phones the LinkedIn button moves to its own line instead of squeezing the name */}
+              <figcaption className="min-w-48 flex-1 text-base leading-snug">
+                <span className="block text-lg font-semibold text-fg">{founder.name}</span>
+                <span className="block text-fg-3">
+                  {founder.role}, {site.name}
+                </span>
+              </figcaption>
+              <Button href={founder.linkedin} variant="secondary" size="sm" track="founder_linkedin_click" ariaLabel={`${founder.name} on LinkedIn`}>
+                <span className="inline-flex items-center gap-2">
+                  <SocialIcon name="linkedin" size={16} /> LinkedIn
+                </span>
+              </Button>
+            </figure>
           </div>
         </div>
       </section>
@@ -141,6 +188,11 @@ export default function AboutPage() {
               title={`${site.address.locality} → *the world.*`}
               intro="Our studio is in Lucknow, Uttar Pradesh. We work remotely with clients everywhere — calls in your working hours, written updates you can read asynchronously, and shared boards so you always see progress."
             />
+            <div className="mt-8">
+              <Button href={site.googleBusiness} variant="secondary" track="google_business_click">
+                Find us on Google
+              </Button>
+            </div>
           </div>
           <div className="relative mx-auto aspect-square w-full max-w-md" aria-hidden="true">
             <svg viewBox="0 0 400 400" className="ill size-full" fill="none" stroke="currentColor" strokeWidth="1.2">
