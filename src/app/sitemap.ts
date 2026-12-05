@@ -4,6 +4,8 @@ import { caseStudies } from '@/content/work';
 import { solutions } from '@/content/solutions';
 import { industries } from '@/content/industries';
 import { countries, countryHref, placeHref, places } from '@/content/locations';
+import { toolGroups, tools } from '@/content/tools';
+import { SAC_SUB, chapterSub, hsnSubHref, liveChapters } from '@/content/tools/hsn';
 import { getAllPosts } from '@/lib/blog';
 import { absoluteUrl } from '@/lib/utils';
 
@@ -27,6 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Solutions (D-051): live pages only — on-request entries live on the hub, not as pages
     page('/solutions', '2026-10-29', 0.9, 'weekly'),
     ...solutions.map((s) => page(`/solutions/${s.slug}`, s.updated, 0.8)),
+    // Free tools (D-081): the hub, five group hubs and every live tool
+    page('/tools', '2026-11-19', 0.9, 'weekly'),
+    ...toolGroups.map((g) => page(`/tools/${g.slug}`, '2026-11-19', 0.8)),
+    ...tools.map((t) => page(`/tools/${t.slug}`, t.updated, 0.8)),
+    // HSN chapter pages and the SAC list (D-084)
+    ...liveChapters().map((c) => page(hsnSubHref(chapterSub(c.code)), '2026-11-18', 0.5)),
+    page(hsnSubHref(SAC_SUB), '2026-11-18', 0.6),
     page('/industries', '2026-10-29', 0.7),
     ...industries.map((i) => page(`/industries/${i.slug}`, i.updated, 0.7)),
     // Locations (D-059): India by state, local guides and country pages

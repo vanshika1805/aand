@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { countries, countryHref, getCountry, solutionsFor } from '@/content/locations';
 import { toneColors } from '@/content/solutions';
+import { toolHref, toolsForLocation } from '@/content/tools';
 import { countryArea, locationServiceJsonLd, pageMetadata } from '@/lib/seo';
 import { formatDate } from '@/lib/utils';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -59,6 +60,7 @@ export default async function CountryPage({ params }: Props) {
     '--brand-ink': toneColors(c.tone).accentInk,
   } as CSSProperties;
   const others = countries.filter((o) => o.slug !== c.slug);
+  const freeTools = toolsForLocation(countryHref(c)).slice(0, 10);
 
   return (
     <Page>
@@ -144,6 +146,20 @@ export default async function CountryPage({ params }: Props) {
 
       <section className="theme-sand py-16 md:py-20">
         <div className="wrap">
+          {freeTools.length > 0 && (
+            <>
+              <h2 className="t-label text-fg-3">Free tools for {c.the}</h2>
+              <ul className="mb-10 mt-5 flex flex-wrap gap-2">
+                {freeTools.map((t) => (
+                  <li key={t.slug}>
+                    <Link href={toolHref(t.slug)} prefetch={false} className="chip bg-surface hover:border-[var(--line-strong)] hover:text-fg">
+                      {t.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           <h2 className="t-label text-fg-3">Other markets</h2>
           <ul className="mt-5 flex flex-wrap gap-2">
             <li>

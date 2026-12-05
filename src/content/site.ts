@@ -103,6 +103,7 @@ export type SocialIcon = (typeof site.socials)[number]['icon'];
 export const mainNav = [
   { label: 'Services', href: '/services' },
   { label: 'Solutions', href: '/solutions' },
+  { label: 'Free tools', href: '/tools' },
   { label: 'Work', href: '/portfolio' },
   { label: 'Creators', href: '/creators' },
   { label: 'About', href: '/about' },

@@ -4434,3 +4434,130 @@ html.intro-seen .intro,
     transform: none;
   }
 }
+
+/* ─── Free tools (D-081) ──────────────────────────────────────────────
+   Tools render inside .proto (fixed light tokens). Print layouts: documents print as .inv-paper (above);
+   label sheets and standees print through #print-root[data-mode='sheet']. */
+.tele-stage:fullscreen {
+  border-radius: 0;
+}
+.tele-stage:fullscreen .tele-scroll {
+  height: 100vh;
+}
+.tool-label-sheet {
+  display: grid;
+  grid-template-columns: repeat(4, 47.5mm);
+  grid-auto-rows: 27.7mm;
+  justify-content: center;
+}
+.tool-label-sheet > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.tool-label-sheet svg {
+  max-width: 44mm;
+  max-height: 25mm;
+  width: auto;
+  height: auto;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  html[data-print] #print-root[data-mode='sheet'] .tool-print-sheet,
+  html[data-print] #print-root[data-mode='sheet'] .tool-label-sheet {
+    margin: 0 auto;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+.tele-stage:fullscreen .tele-scroll > div {
+  padding-top: 38vh;
+  padding-bottom: 60vh;
+}
+
+/* ─── Document tools (D-082) ──────────────────────────────────────────
+   Letters, slips and receipts size their text in em from .doc-scale, so print can set one size for the page.
+   .doc-a4 keeps a page at least A4 tall; certificates and ID cards use mm-sized wrappers (cqi text inside). */
+.doc-a4 {
+  aspect-ratio: 210 / 297;
+}
+.cert-page {
+  aspect-ratio: 297 / 210;
+}
+@media print {
+  html[data-print] #print-root .doc-scale {
+    font-size: 10pt;
+  }
+  html[data-print] #print-root .doc-scale.doc-compact {
+    font-size: 9.5pt;
+  }
+  html[data-print] #print-root .tt-table {
+    font-size: 0.9em;
+  }
+  html[data-print] #print-root .doc-a4 {
+    aspect-ratio: auto;
+    min-height: 268mm;
+  }
+  html[data-print] #print-root .lh-band {
+    position: static;
+    margin-bottom: 1em;
+  }
+  html[data-print] #print-root .doc-break {
+    break-after: page;
+  }
+  html[data-print] #print-root .doc-keep {
+    break-inside: avoid;
+  }
+  html[data-print] #print-root .cert-sheet {
+    width: 296mm;
+  }
+  html[data-print] #print-root .cert-sheet .cert-page {
+    width: 296mm;
+    height: 208mm;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+    break-after: page;
+  }
+  html[data-print] #print-root .print-only {
+    display: block !important;
+  }
+}
+@media print {
+  html[data-print] #print-root .cert-sheet > :last-child .cert-page {
+    break-after: auto;
+  }
+}
+
+/* HSN chapter and SAC lists (D-084): lean markup — see CodeList in app/tools/[slug]/[sub]/page.tsx */
+.hsn-dl {
+  display: grid;
+  grid-template-columns: 7.25rem minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.hsn-dl > dt,
+.hsn-dl > dd {
+  border-bottom: 1px solid var(--line);
+  padding: 0.45rem 1.25rem 0.45rem 0;
+  color: var(--fg-2);
+}
+.hsn-dl > dt {
+  padding-left: 2.25rem;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.hsn-dl > .s {
+  color: var(--fg);
+  font-weight: 600;
+}
+.hsn-dl > dt.s {
+  padding-left: 1.25rem;
+}
+.hsn-dl > :nth-last-child(-n + 2) {
+  border-bottom: 0;
+}

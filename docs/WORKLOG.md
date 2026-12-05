@@ -599,3 +599,123 @@ waves with the whole catalogue listed now). D-051 … D-054. This round is **Pha
 - robots.txt (D-078): removed the Yandex-only Host line Bing flagged; Bing verification file added.
 - Keyword research (D-079): 11,384 phrases; 21 service pages, 6 solution titles and the Lucknow page optimised.
 - AI search (D-080): llms.txt gains founder, figures and profiles; service pages get dateModified.
+
+## 2026-11-17 — Free tools platform and first 28 tool pages (D-081)
+
+### 46. Research and plan
+- docs/seo/free-tools-report.html (64 tools in 5 groups, demand from Ahrefs and Google Trends) and
+  docs/seo/free-tools-roadmap.html (features, international SEO, markets, resources).
+
+### 47. Built
+- `/tools` hub, 5 group hubs and 28 tool pages from 19 engines: GST calculator, GSTIN validator, MSME checker,
+  gratuity, EPF & ESI; GST invoice, quotation, proforma, delivery challan, purchase order, credit/debit note, cash
+  memo, invoice (US), estimate/quote, receipt; UPI QR, barcode & labels, discount, profit margin & markup, hourly ↔
+  salary; WhatsApp link, UTM builder, colour contrast, Google review link; YouTube thumbnail downloader & preview,
+  words to minutes, character counter, teleprompter.
+- Checked: typecheck and lint clean; GS1 check digits against five published barcodes; WCAG contrast against the
+  reference values (21:1, 4.48:1, 4.54:1).
+- Browser QA (headless Chrome, 1440 px and 390 px, production build): all 34 tool URLs load with no console errors,
+  no failed requests and no horizontal overflow. Fixed during QA: ₹/% adornments overlapping input text and textarea
+  heights (unlayered `.ui-input` beat Tailwind utilities — now `!pl-6` / `!min-h-*`), the teleprompter script starting
+  off-screen (percentage padding), "Due date" wrapping in the document toolbar, UPI links keeping "@" unencoded as
+  in NPCI's examples, and the thumbnail sample (portfolio Short WG2sA6-lWBw is no longer on YouTube — the portfolio
+  still links it; owner to replace or remove).
+
+## 2026-11-18 — Free tools batch 2: 26 more tool pages (D-082)
+
+### 48. Built
+- 26 pages from 19 new engines (54 tools in all): rent receipt, salary slip, offer / experience / relieving letters,
+  payment reminder, letterhead, fee receipt, certificate, ID card, report card, timetable; menu card, price list, food
+  cost, reorder point & EOQ, fuel cost; favicon, schema markup, robots.txt, llms.txt; YouTube monetization checker,
+  YouTube banner size, Reels safe zones, Instagram grid planner, creator media kit.
+- Group descriptions, the `/tools` hub description and `/llms.txt` updated for the new tools.
+- Checked: typecheck, lint and production build clean (59 tool URLs: 54 tools + 5 hubs); content checks (titles ≤ 60,
+  descriptions ≤ 160, answer 40–70 words, related tools exist) pass for all 54 records.
+- Browser QA (headless Chrome, 1440 px and 390 px, production build): all 26 new pages and the 6 hubs load with no
+  console errors, no failed requests and no horizontal overflow.
+- Print QA (Chrome print-to-PDF of each tool's print button): certificates 1 per A4 landscape page; ID cards fronts
+  then mirrored backs; 12 rent receipts on 4 pages; 3 salary slips on 3 pages; fee receipt (two copies), offer
+  letter, report card, letterhead, payment reminder, price list, menu, media kit and timetable on 1 page each.
+- Fixed during QA: doubled full stop after names ending "Ltd."; a letter footer spilling onto an empty page and
+  two-copy fee receipts not fitting one sheet (print text 10pt / 9.5pt); ID-card cut lines bleeding onto the
+  previous sheet; ID-card back layout and photo frame colour; reorder-chart label overlapping the stock line;
+  timetable subject names crowding cells in the preview.
+
+## 2026-11-18 — Free tools batch 3: tax and compliance (D-083)
+
+### 49. Built
+- 10 pages from 10 engines (64 tools in all): income tax calculator 2026-27, HRA calculator, CTC to in-hand, TDS
+  rate finder, GST late fee & interest, GST due-date calendar, e-invoice applicability (India); paycheck,
+  self-employment tax and sales tax calculators (US).
+- Checked: tax engines against hand-worked cases (₹12 lakh → nil; ₹12.1 lakh → ₹10,400 with marginal relief;
+  ₹50.1 lakh → ₹11,33,600 with surcharge relief; old regime ₹10 lakh → ₹1,17,000; US single $60,000 → $5,020).
+  The figures shown on each page match its worked example (₹1,59,120 tax; ₹93,795 in-hand; ₹2,04,000 HRA;
+  $10,314.57 SE tax; $270.50 sales-tax total). Typecheck, lint, content checks (64 records) and build clean.
+- Browser QA (1440 px and 390 px, production build): the 10 pages and the group hub load with no console errors,
+  no failed requests and no horizontal overflow.
+
+## 2026-11-18 — HSN & SAC code finder and 98 chapter pages (D-084)
+
+### 50. Built
+- `/tools/hsn-code-finder` (65 tools in all) plus 97 HSN chapter pages and the SAC list, all in the sitemap.
+- Checked: typecheck, lint, content checks and build clean; browser QA (1440 px and 390 px) of the finder, the
+  group hub and chapters 04, 84, 98 and SAC — no errors, no overflow (the chapter list overflowed on phones until
+  its grid got an explicit shrinkable column); sample searches return the expected codes in the top three
+  (ghee 04059020, paneer 0406, LED bulb 8539, mobile phone 8517, goods transport 9965, consulting 9983…).
+
+## 2026-11-18 — YouTube tools and website speed checker (D-085)
+
+### 51. Built
+- `/tools/youtube-tag-extractor`, `/tools/youtube-channel-id-finder`, `/tools/youtube-comment-picker`,
+  `/tools/website-speed-seo-checker` (69 tools in all); `/api/tools/youtube` and `/api/tools/pagespeed`.
+- Checked live against YouTube with the real key: tags (13 for the sample video), handle and old /c/ links resolve
+  to channel IDs, 55 comments load and a winner is drawn (channel's own comments excluded); bad links get a clear
+  error; cross-site calls are refused. Link parser unit-tested on watch, youtu.be, Shorts, live, mobile, /channel,
+  /c, /user and bare-handle inputs. PageSpeed: route errors checked live (no key → 429 message, local URLs refused);
+  the results view checked with a PageSpeed-shaped response. A real PageSpeed run needs `PAGESPEED_API_KEY`.
+- Browser QA (1440 px and 390 px): the four pages load with no errors and no overflow. Fixed: channel stats now use
+  short forms (46.7M) so they fit on phones; YouTube's 1970 creation date for old channels is hidden.
+
+## 2026-11-19 — Palette, MSME interest, construction cost and YouTube earnings (D-086)
+
+### 52. Built
+- 4 pages (73 tools in all). Checked: content checks, typecheck, lint and build clean; browser QA at 1440 px and
+  390 px with no errors or overflow; each page's headline figure matches its worked example (MSME interest ₹8,941
+  on ₹2,50,000 paid 75 days late; ₹44,00,000 with 800 bags of cement and 8,000 kg of steel for 2,000 sq ft;
+  blended long-form RPM $0.51–2.70 for the 10/80/10 audience mix).
+
+## 2026-11-19 — Country tools and international SEO (D-087)
+
+### 53. Built
+- 10 country pages (83 tools in all), localised global tools, country linking on /tools, tool pages, location
+  pages and the footer; schema currency and areaServed per market.
+- Checked: content checks (83 records), typecheck, lint and build clean. Browser QA at 1440 px and 390 px of the
+  10 new pages, /tools, /locations/uk, the fuel cost calculator and the invoice generator: no console errors, no
+  failed requests, no horizontal overflow. Each headline figure matches its worked example: UK £40,000 salary
+  £30,719.60 a year after a 5% pension; UAE gratuity AED 55,000 for 7 years on AED 10,000 basic (fixed: leap days
+  had added AED 54.79); Quebec invoice $3,305 + $165.25 GST + $329.67 QST = $3,799.92; Ontario $3,734.65 with 13%
+  HST. Province switching (QC, BC, AB) and the 0% title change were tested in the browser. All cited source links
+  checked: the gov.uk links return 200, and ATO and CRA URLs were confirmed by search (both block automated
+  requests).
+
+## 2026-11-19 — Security review, Next.js 16.4.6, tools directory and search research (D-088)
+
+### 54. Built and checked
+- Next.js 16.3.8 → 16.4.6 (and eslint-config-next): `pnpm audit --prod` clean (was 2 critical, 1 high, 2 moderate).
+  The registry kept resetting connections, so the two large packages were downloaded with resume, checked against the
+  registry's SHA-512 integrity, added to the pnpm store and installed from it.
+- Rate limits on `/api/tools/youtube` and `/api/tools/pagespeed`, optional `YOUTUBE_TOOLS_API_KEY`, CSP (non-breaking
+  rules), HSTS, COOP and a wider Permissions-Policy; the solutions-page hash crash and the fake `generate_lead`
+  events fixed; deployment guide and .env example updated.
+- Checked on the 16.4.6 production build: typecheck, lint, content checks and build clean; all seven security headers
+  sent; cross-site API calls refused (403); the PageSpeed route returns 429 with `Retry-After` once the limit is
+  reached; a live YouTube lookup works through the limiter; the contact form's server action runs and returns its
+  validation message (invalid data, so nothing was delivered). Crawl of all 391 sitemap URLs: every page 200, no
+  missing, long or duplicate titles and descriptions, canonicals match, one H1 per page, JSON-LD parses, no images
+  without alt text, no broken or redirected internal links.
+- `docs/seo/tools-directory.html`: 83 tools with direct links (local, live or a custom address), details, demand
+  for 75 of them, CSV export; per-country rankings for the US, UK, Canada, UAE, Australia and India; 14 buildable
+  gaps. Checked at 1440 px and 390 px, light and dark; links, search, country filter and link switch tested.
+- Browser sweep on 16.4.6 (1440 px and 390 px): home, /tools, the 5 group hubs, all 83 tools, an HSN chapter,
+  /contact, /locations/uk, a malformed /solutions# link and /thank-you?type=constructor — 190 checks, no console
+  errors, no failed requests, no horizontal overflow.

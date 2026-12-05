@@ -12,13 +12,24 @@ const company = [
   { label: 'Solutions', href: '/solutions' },
   { label: 'Industries', href: '/industries' },
   { label: 'Locations', href: '/locations' },
-  { label: 'Free GST bill maker', href: '/solutions/gst-billing-software' },
   { label: 'Creators', href: '/creators' },
   { label: 'Blog', href: '/blog' },
   { label: 'FAQ', href: '/faq' },
   { label: 'Contact', href: '/contact' },
   { label: 'Careers', href: '/apply-freelancer' },
   { label: 'Join as creator', href: '/join-creator' },
+];
+
+/** The most-searched free tools, one per big market (D-087) — linked from every page. */
+const freeTools = [
+  { label: 'VAT calculator', href: '/tools/vat-calculator' },
+  { label: 'UK salary calculator', href: '/tools/uk-salary-calculator' },
+  { label: 'Paycheck calculator', href: '/tools/paycheck-calculator' },
+  { label: 'Canada sales tax', href: '/tools/canada-sales-tax-calculator' },
+  { label: 'UAE gratuity calculator', href: '/tools/uae-gratuity-calculator' },
+  { label: 'Invoice generator', href: '/tools/invoice-generator' },
+  { label: 'GST invoice maker', href: '/tools/gst-invoice-generator' },
+  { label: 'All free tools', href: '/tools' },
 ];
 
 /** Footer: giant CTA marquee, every service link (internal linking for SEO), contact, wordmark. */
@@ -123,6 +134,23 @@ export function Footer() {
             <h2 className="t-label text-fg-3">Company</h2>
             <ul className="mt-4 space-y-2.5 text-[0.95rem] text-fg-2">
               {company.map((c) => (
+                <li key={c.href}>
+                  <Link prefetch={false} href={c.href} className="-my-1 inline-block py-1 hover:text-fg">
+                    {c.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {/* Free tools run full width under the columns, so the service columns keep their room */}
+          <div className="col-span-full border-t border-line pt-8">
+            <h2 className="t-label text-fg-3">
+              <Link prefetch={false} href="/tools" className="-my-2 inline-block py-2 hover:text-accent-text">
+                Free tools
+              </Link>
+            </h2>
+            <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[0.95rem] text-fg-2">
+              {freeTools.map((c) => (
                 <li key={c.href}>
                   <Link prefetch={false} href={c.href} className="-my-1 inline-block py-1 hover:text-fg">
                     {c.label}

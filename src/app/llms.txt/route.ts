@@ -6,6 +6,7 @@ import { industries } from '@/content/industries';
 import { countries, countryHref, gapTo, india, placeHref, places } from '@/content/locations';
 import { creatorCount } from '@/content/creators';
 import { getAllPosts } from '@/lib/blog';
+import { toolGroups, tools, toolsIn, toolHref } from '@/content/tools';
 import { absoluteUrl } from '@/lib/utils';
 
 /** /llms.txt — a plain-text map of the site for AI assistants and answer engines (D-024, D-080). */
@@ -60,6 +61,12 @@ export function GET() {
   lines.push(`- [India, state by state](${absoluteUrl('/locations/india')}): ${india.answer}`);
   for (const p of places) lines.push(`- [${p.name}](${absoluteUrl(placeHref(p))}): ${p.answer}`);
   for (const c of countries) lines.push(`- [${c.name}](${absoluteUrl(countryHref(c))}) (India is ${gapTo(c.zone.offset, c.zone.city)}): ${c.answer}`);
+  lines.push('', '## Free tools (run in the browser, no sign-up)', '');
+  lines.push(`- [All free tools](${absoluteUrl('/tools')}): ${tools.length} calculators, document makers and generators for businesses and creators.`);
+  for (const g of toolGroups) {
+    lines.push('', `### ${g.name}`, '');
+    for (const t of toolsIn(g.slug)) lines.push(`- [${t.name}](${absoluteUrl(toolHref(t.slug))}): ${t.description}`);
+  }
   lines.push('', '## Guides', '');
   for (const p of getAllPosts()) lines.push(`- [${p.title}](${absoluteUrl(`/blog/${p.slug}`)}): ${p.description}`);
   lines.push('', '## Company', '');

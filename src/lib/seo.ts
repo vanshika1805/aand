@@ -11,6 +11,7 @@ import type { CaseStudy } from '@/content/work';
 import { solutionCategories, solutions, type Solution } from '@/content/solutions';
 import { countries, type Country, type Place } from '@/content/locations';
 import type { Creator } from '@/content/creators';
+import type { Tool } from '@/content/tools/types';
 import { channelUrl } from '@/content/creators';
 import { absoluteUrl, SITE_URL } from './utils';
 
@@ -460,5 +461,50 @@ export function webPageJsonLd(
     about: { '@id': ORG_ID },
     ...(extra.dateModified ? { dateModified: extra.dateModified } : {}),
     ...(extra.mainEntity ? { mainEntity: { '@id': extra.mainEntity } } : {}),
+  };
+}
+
+/** A free tool page (D-081): a WebApplication anyone can use for free, published by us. */
+const toolCategory: Record<Tool['group'], string> = {
+  'gst-tax-payroll': 'FinanceApplication',
+  'invoices-documents': 'BusinessApplication',
+  'business-operations': 'BusinessApplication',
+  'website-marketing': 'DeveloperApplication',
+  creators: 'MultimediaApplication',
+};
+
+/** Each tool market's currency and the country it serves (D-087). Global tools serve everyone, so no areaServed. */
+const toolMarket: Record<Tool['market'], { currency: string; country?: string }> = {
+  IN: { currency: 'INR', country: 'India' },
+  US: { currency: 'USD', country: 'United States' },
+  UK: { currency: 'GBP', country: 'United Kingdom' },
+  CA: { currency: 'CAD', country: 'Canada' },
+  AE: { currency: 'AED', country: 'United Arab Emirates' },
+  AU: { currency: 'AUD', country: 'Australia' },
+  Global: { currency: 'USD' },
+};
+
+export function toolJsonLd(t: Tool): Json {
+  const url = absoluteUrl(`/tools/${t.slug}`);
+  const m = toolMarket[t.market];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': `${url}#app`,
+    name: t.name,
+    description: t.description,
+    url,
+    applicationCategory: toolCategory[t.group],
+    operatingSystem: 'Any (web browser)',
+    browserRequirements: 'Requires JavaScript',
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    keywords: t.keywords.join(', '),
+    dateModified: t.updated,
+    offers: { '@type': 'Offer', price: 0, priceCurrency: m.currency },
+    ...(m.country ? { areaServed: { '@type': 'Country', name: m.country } } : {}),
+    featureList: t.steps.join(' '),
+    publisher: { '@id': ORG_ID },
+    isPartOf: { '@id': WEBSITE_ID },
   };
 }

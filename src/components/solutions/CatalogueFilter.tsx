@@ -107,7 +107,12 @@ export function CatalogueFilter({
 
   // A link to /solutions#slug opens that entry in its category.
   useEffect(() => {
-    const hash = decodeURIComponent(window.location.hash.slice(1));
+    let hash = '';
+    try {
+      hash = decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+      return; // a malformed link (#%E0%A4) must not crash the page (D-088)
+    }
     const entry = hash ? document.getElementById(hash) : null;
     if (!entry?.dataset.cat) return;
     setFilters({ type: entry.dataset.cat, q: '' });

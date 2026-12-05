@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AAN Tools Roadmap</title>
+<meta name="description" content="Build roadmap for 64 free tools: shared platform, features per tool, international SEO, market plan for India, the US, UK, Gulf, Europe, Japan and Russia, and every resource needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@1&display=swap">
+<style>
+/* Layout: one reading column (≈68ch prose, 1040px for tables/charts) on warm white; sand bands mark data sections. AAN brand tokens. */
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --sand: #F3F1EB;
+  --fg: #0E0E12;
+  --fg-2: #4A4A52;
+  --fg-3: #63636B;
+  --line: rgba(14, 14, 18, 0.10);
+  --line-2: rgba(14, 14, 18, 0.20);
+  --accent: #00AEEF;
+  --accent-ink: #006A94;
+  --mark: #006A94;
+  --mark-wash: rgba(0, 106, 148, 0.10);
+  --pill: rgba(0, 174, 239, 0.13);
+  --tip-bg: #0E0E12;
+  --tip-fg: #F5F5F2;
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --measure: 68ch;
+  --wide: 1040px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #08080B; --surface: #0D0D11; --sand: #111116; --fg: #F5F5F2; --fg-2: #B3B3BB; --fg-3: #8A8A94;
+    --line: rgba(255, 255, 255, 0.10); --line-2: rgba(255, 255, 255, 0.20); --accent: #00AEEF; --accent-ink: #4CC6F4;
+    --mark: #119FD9; --mark-wash: rgba(17, 159, 217, 0.13); --pill: rgba(0, 174, 239, 0.18); --tip-bg: #F5F5F2; --tip-fg: #0E0E12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #08080B; --surface: #0D0D11; --sand: #111116; --fg: #F5F5F2; --fg-2: #B3B3BB; --fg-3: #8A8A94;
+  --line: rgba(255, 255, 255, 0.10); --line-2: rgba(255, 255, 255, 0.20); --accent: #00AEEF; --accent-ink: #4CC6F4;
+  --mark: #119FD9; --mark-wash: rgba(17, 159, 217, 0.13); --pill: rgba(0, 174, 239, 0.18); --tip-bg: #F5F5F2; --tip-fg: #0E0E12;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.band { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: clamp(40px, 6vw, 72px); border-top: 1px solid var(--line); }
+.band.sand { background: var(--sand); }
+.wrap { max-width: var(--wide); margin-inline: auto; display: flex; flex-direction: column; gap: 20px; }
+.prose { max-width: var(--measure); }
+.prose p, .prose ul, .prose ol { margin: 0; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+
+.label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); font-stretch: 80%; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 6.4vw, 4.6rem); line-height: 0.95; letter-spacing: -0.045em; font-weight: 800; font-stretch: 108%; }
+h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; font-stretch: normal; color: var(--accent-ink); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1; letter-spacing: -0.04em; font-weight: 750; }
+h3 { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 650; }
+.lead { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--fg-2); max-width: 60ch; margin: 0; }
+.muted { color: var(--fg-3); }
+.small { font-size: 0.9rem; line-height: 1.55; }
+
+/* Hero */
+.hero { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: clamp(36px, 6vw, 80px) clamp(28px, 4vw, 48px); }
+.hero .wrap { gap: 22px; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tile .v { font-size: clamp(2rem, 3.4vw, 2.7rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+.tile .k { font-size: 0.9rem; line-height: 1.45; color: var(--fg-2); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.toc a { font-size: 0.85rem; text-decoration: none; color: var(--fg-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 5px 12px; }
+.toc a:hover { color: var(--fg); border-color: var(--fg-3); }
+
+/* Lists */
+.findings { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0; counter-reset: f; }
+.findings li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); counter-increment: f; }
+.findings li:last-child { border-bottom: 1px solid var(--line); }
+.findings li::before { content: counter(f); font-weight: 700; color: var(--accent-ink); font-size: 1.05rem; padding-top: 1px; }
+.findings b { font-weight: 650; }
+ul.plain { padding-left: 1.1rem; display: flex; flex-direction: column; gap: 6px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; line-height: 1.45; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--fg-3); white-space: nowrap; background: var(--surface); }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.nowrap { white-space: nowrap; }
+td b { font-weight: 650; }
+tfoot td { font-weight: 650; border-top: 1px solid var(--line-2); border-bottom: 0; }
+.caption { font-size: 0.85rem; color: var(--fg-3); line-height: 1.5; max-width: 80ch; }
+
+.pill { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 1px 8px; vertical-align: 1px; white-space: nowrap; }
+.pill.m { background: var(--pill); color: var(--accent-ink); }
+.pill.e { border: 1px solid var(--line-2); color: var(--fg-2); }
+.pill.b { border: 1px dashed var(--line-2); color: var(--fg-3); }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { font-size: 0.82rem; line-height: 1.3; padding: 4px 10px; border-radius: 999px; background: var(--sand); border: 1px solid var(--line); }
+.group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.group-head .meta { font-size: 0.85rem; color: var(--fg-3); }
+.card.wide { grid-column: 1 / -1; }
+table.ideas { min-width: 820px; }
+table.ideas td:first-child, table.ideas th:first-child { width: 2.6rem; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+table.ideas td:nth-child(2) { min-width: 190px; }
+table.ideas td:nth-child(3) { min-width: 200px; }
+table.ideas td:last-child { min-width: 240px; color: var(--fg-2); }
+.wave { display: inline-block; font-size: 0.75rem; font-weight: 650; border-radius: 6px; padding: 1px 7px; background: var(--sand); border: 1px solid var(--line); white-space: nowrap; }
+
+/* Market facts */
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fact .v { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.fact p { margin: 0; font-size: 0.93rem; line-height: 1.5; color: var(--fg-2); }
+.fact .src { font-size: 0.8rem; color: var(--fg-3); margin-top: auto; }
+
+/* Bar chart */
+.chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 2.5vw, 26px); display: flex; flex-direction: column; gap: 14px; }
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; align-items: baseline; }
+.chart-head h3 { font-size: 1.1rem; }
+.bars { display: flex; flex-direction: column; gap: 6px; position: relative; }
+.bar-row { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); gap: 14px; align-items: center; min-height: 30px; border-radius: 6px; outline-offset: 2px; }
+.bar-row .name { font-size: 0.9rem; line-height: 1.25; color: var(--fg); }
+.track { position: relative; height: 30px; }
+.grid-line { position: absolute; top: -4px; bottom: -4px; width: 1px; background: var(--line); }
+.bar { position: absolute; left: 0; top: 7px; height: 16px; background: var(--mark); border-radius: 0 4px 4px 0; transition: filter 0.15s ease; }
+.bar-val { position: absolute; top: 4px; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--fg-2); white-space: nowrap; padding-left: 8px; }
+.bar-row:hover .bar, .bar-row:focus-visible .bar { filter: brightness(1.18); }
+.axis { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); gap: 14px; }
+.axis .ticks { position: relative; height: 18px; font-size: 0.75rem; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.axis .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.axis .ticks span:first-child { transform: none; }
+
+/* Line chart */
+.line-chart { width: 100%; position: relative; }
+.line-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.line-chart text { font-family: var(--font-sans); }
+
+.tooltip { position: fixed; z-index: 20; pointer-events: none; background: var(--tip-bg); color: var(--tip-fg); border-radius: 8px; padding: 8px 11px; font-size: 0.82rem; line-height: 1.4; max-width: 260px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); }
+.tooltip strong { display: block; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.tooltip .t2 { opacity: 0.75; }
+
+/* Tool notes */
+.waves { display: flex; flex-direction: column; gap: 28px; }
+.wave-block { display: flex; flex-direction: column; gap: 12px; }
+.wave-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.wave-head .meta { font-size: 0.9rem; color: var(--fg-3); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card h3 { font-size: 1.12rem; }
+.card .demand { font-size: 0.9rem; color: var(--fg-2); line-height: 1.5; }
+.card dl { margin: 0; display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 6px 12px; font-size: 0.9rem; line-height: 1.5; }
+.card dt { color: var(--fg-3); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; padding-top: 3px; }
+.card dd { margin: 0; color: var(--fg); }
+
+.two { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+details { border-top: 1px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; font-size: 0.9rem; color: var(--fg-2); }
+details .table-wrap { margin-top: 10px; max-height: 320px; overflow: auto; }
+
+.callout { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; color: var(--fg-2); max-width: var(--measure); }
+.callout p { margin: 0; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.steps li { display: grid; grid-template-columns: minmax(130px, 190px) minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps .when { font-weight: 650; }
+.steps .when span { display: block; font-weight: 400; font-size: 0.85rem; color: var(--fg-3); }
+
+.sources { columns: 2; column-gap: 32px; font-size: 0.88rem; line-height: 1.5; padding-left: 1.1rem; margin: 0; }
+.sources li { break-inside: avoid; margin-bottom: 8px; }
+
+footer.band { padding-block: 28px 40px; }
+
+@media (max-width: 900px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .cards, .facts { grid-template-columns: minmax(0, 1fr); }
+  .bar-row, .axis { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .axis .spacer { display: none; }
+  .bar-row { padding-top: 4px; }
+  .steps li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .sources { columns: 1; }
+  .card dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .card dd { margin-bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+td.hi { background: var(--pill); font-weight: 650; }
+table.wide { min-width: 720px; }
+table.markets { min-width: 1180px; }
+table.features { min-width: 1120px; }
+table.features td:nth-child(3), table.features td:nth-child(4) { min-width: 210px; }
+table.features td:nth-child(5) { min-width: 150px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="label">Arcade Alliance Network · Build roadmap · 17 November 2026 · companion to the free tools report</div>
+    <h1>The free tools <em>roadmap</em>: features, SEO and markets</h1>
+    <p class="lead">How to build all 64 tools on one shared platform, make each one rank in India and abroad, and everything you need to do it. Country data pulled on 17 November 2026 from Ahrefs, Google Trends, StatCounter and official sources.</p>
+    <div class="tiles">
+      <div class="tile"><div class="v">1 platform</div><div class="k">Shared systems every tool gets: export, sharing, country rules, languages, SEO and analytics. About 15 developer-days, built once.</div></div>
+      <div class="tile"><div class="v">10 languages</div><div class="k">English and Hindi first, then Arabic, German, French, Spanish, Japanese, Russian, Portuguese and Indonesian.</div></div>
+      <div class="tile"><div class="v">70% · 32%</div><div class="k">Yandex's share of search in Russia and Bing's in Japan (StatCounter, Oct 2026). Google alone does not cover every market.</div></div>
+      <div class="tile"><div class="v">~308 days</div><div class="k">Developer time for all seven phases: about 15 months for one developer, 8 for two.</div></div>
+    </div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#decisions">Decisions</a><a href="#platform">A · Platform</a><a href="#seo">B · SEO system</a><a href="#markets">C · Markets</a><a href="#demand">Country demand</a><a href="#features">D · Tool features</a><a href="#phases">E · Phases</a><a href="#resources">F · Resources</a><a href="#sources">Sources</a><a href="free-tools-report.html">← Back to the report</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="decisions">
+  <div class="wrap">
+    <div class="label">Decisions this roadmap makes</div>
+    <h2>Six choices that shape everything else</h2>
+    <ol class="findings prose" style="max-width: 80ch">
+      <li><div><b>Build a shared tool platform before adding more tools.</b> Every tool then gets export, share links, saved details, country rules, translations, schema and analytics without extra work. Build each platform piece the first time a wave-1 tool needs it, so nothing waits.</div></li>
+      <li><div><b>Translate where a tool works the same everywhere; rebuild where rules differ.</b> Creator Studio and Website &amp; Marketing tools work worldwide once translated. Tax, payroll and invoice tools need a country rule pack, a local name and content written for that market.</div></li>
+      <li><div><b>Lead abroad with the three tools every country searches for:</b> a take-home pay calculator, a VAT or sales-tax calculator and an invoice generator. Measured examples: "brutto netto rechner" 1.5M a month (Germany), "salary calculator" 386K (UK), "salaire brut net" 359K (France), "pay calculator" 293K (Australia), "invoice template" 133K (US).</div></li>
+      <li><div><b>End-of-service calculators open the Gulf and Brazil.</b> "Gratuity calculator" gets ≈36K searches a month in the UAE and "calculadora rescisão" ≈119K in Brazil. Both reuse the engine of your Indian gratuity calculator.</div></li>
+      <li><div><b>Register with every search engine your markets use.</b> Yandex has 70% of Russia and 24% of Turkey; Bing has 32% of Japan and about 10% of the US, Canada and Mexico; Naver has 42% of South Korea. Your IndexNow script already pings Bing and Yandex.</div></li>
+      <li><div><b>Roll out in seven phases over about 15 months:</b> platform, India, English-speaking markets, the Gulf, Europe, Japan and Russia, then growth markets. Each phase starts only when the previous one is indexed and measured.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band sand" id="platform">
+  <div class="wrap">
+    <div class="label">Part A · The tool platform</div>
+    <h2>Systems every tool gets</h2>
+    <p class="prose">Built once, used by all 64 tools and every language. P0 is the platform phase; later phases are marked where a system is only needed then. About 15 developer-days for P0, plus 6 days of language engineering in Phase 2 and 4 days of right-to-left and font work in Phase 3.</p>
+
+    <div class="stack">
+      <h3>Core experience</h3>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>System</th><th>What it does</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td><b>Tool page template</b></td><td>One layout for every tool: the tool first, a 40–60 word answer box, how it works, the formula, a worked example, FAQs, related tools, sources and an "updated" date. The tool's default state is rendered on the server so Google sees a real result, not an empty form.</td><td>P0</td></tr>
+          <tr><td><b>Input kit</b></td><td>Number, money, percent, date, country, tax-number, file and list inputs with validation (zod, already in the project). Typing follows the visitor's locale: 1,00,000 in India, 100.000 in Germany.</td><td>P0</td></tr>
+          <tr><td><b>Results &amp; export</b></td><td>Copy, PDF, PNG, CSV and print for every result; a single ZIP for bulk outputs (certificates, ID cards, labels, salary slips). Everything is made in the browser.</td><td>P0</td></tr>
+          <tr><td><b>Share links</b></td><td>The inputs are stored in the URL, so a result can be shared or bookmarked. Shared URLs point their canonical at the clean tool page and are kept out of the index.</td><td>P0</td></tr>
+          <tr><td><b>Saved business profile</b></td><td>Name, address, tax number, logo, signature, bank and UPI details saved in the visitor's browser and reused by every document tool. Nothing is stored on your server.</td><td>P0</td></tr>
+          <tr><td><b>Mobile &amp; offline</b></td><td>Every tool works one-handed at 360 px. Document tools become installable and work offline in Phase 3.</td><td>P0 · P3</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="stack">
+      <h3>Data &amp; rules</h3>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>System</th><th>What it does</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td><b>Country rule packs</b></td><td>Rates, thresholds and formulas per country as versioned JSON, each with an effective date, the official source link and a "last verified" date. Tools read rules and never hard-code them. GST 2.0, Russia's 22% VAT (1 January 2026) and India's Section 393 TDS (1 April 2026) show how often rules change.</td><td>P0</td></tr>
+          <tr><td><b>Money maths</b></td><td>Decimal arithmetic with each country's rounding rules, so totals match accounting software to the paisa or cent.</td><td>P0</td></tr>
+          <tr><td><b>Golden tests</b></td><td>Every rule pack ships with worked examples taken from the official source. The build fails if any result changes.</td><td>P0</td></tr>
+          <tr><td><b>API gateway</b></td><td>Server routes for the YouTube Data API, PageSpeed Insights and the EU's VIES VAT check, with keys kept on the server, a 24-hour cache and per-visitor rate limits (Upstash, already set up).</td><td>P0 · P4</td></tr>
+          <tr><td><b>Exchange rates</b></td><td>Daily ECB reference rates for invoices and creator tools in other currencies, fetched once a day.</td><td>P2</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="stack">
+      <h3>Languages &amp; regions</h3>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>System</th><th>What it does</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td><b>Language routing</b></td><td>English stays at today's URLs. Other languages live at <code>/hi/</code>, <code>/ar/</code>, <code>/de/</code>, <code>/fr/</code>, <code>/es/</code>, <code>/ja/</code>, <code>/ru/</code>, <code>/pt-br/</code> and <code>/id/</code>, using the <code>app/[lang]</code> folder and server-only dictionaries described in this Next.js version's own internationalization guide. No automatic redirect by browser language; a banner suggests the visitor's language instead.</td><td>P2</td></tr>
+          <tr><td><b>Formatting</b></td><td>Numbers, currency, dates and plurals through the browser's built-in Intl APIs: lakh and crore grouping for India, no decimals for yen, Arabic or Western digits by preference.</td><td>P0</td></tr>
+          <tr><td><b>Right-to-left</b></td><td>Arabic pages switch to <code>dir="rtl"</code>. Components use logical CSS (<code>margin-inline</code>, <code>padding-inline</code>) from day one, so layouts mirror without rewrites.</td><td>P0 · P3</td></tr>
+          <tr><td><b>Fonts per script</b></td><td>Your brand font, Archivo, covers only Latin and Vietnamese. Arabic, Japanese and Russian pages need Noto Sans Arabic, Noto Sans JP (subset) and a Cyrillic face, and PDFs must embed the same fonts.</td><td>P3–P5</td></tr>
+          <tr><td><b>Translation workflow</b></td><td>Interface text in one JSON file per language; page copy in one Markdown file per language and tool. An AI draft is then reviewed by a native speaker, using a fixed glossary per language (GST, TDS, VAT, ZATCA, RPM).</td><td>P2</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="stack">
+      <h3>SEO engine</h3>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>System</th><th>What it does</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td><b>Metadata</b></td><td>Title, description, H1, slug and Open Graph image per language, generated from each tool's content file (an extension of <code>lib/seo.ts</code>).</td><td>P0</td></tr>
+          <tr><td><b>hreflang &amp; sitemaps</b></td><td>Each translated page lists its alternates plus <code>x-default</code>. One sitemap per language carries the alternates, and every release pings IndexNow (the script already exists).</td><td>P0 · P2</td></tr>
+          <tr><td><b>Structured data</b></td><td><code>WebApplication</code> with a free offer, <code>inLanguage</code> and <code>areaServed</code>; <code>BreadcrumbList</code>; <code>FAQPage</code>; <code>Dataset</code> for the Creator Rate Card and rate tables.</td><td>P0</td></tr>
+          <tr><td><b>Internal links</b></td><td>Every tool links to related tools in its group, the group hub, the matching service and solution pages, and the guide that explains its topic.</td><td>P0</td></tr>
+          <tr><td><b>Answer-engine layer</b></td><td>Answer boxes, rate tables, sources and dates written so Google AI Overviews, ChatGPT search, Copilot and Perplexity can quote them. <code>llms.txt</code> lists every tool in every language.</td><td>P1</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="stack">
+      <h3>Growth, quality &amp; operations</h3>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>System</th><th>What it does</th><th>Phase</th></tr></thead>
+        <tbody>
+          <tr><td><b>Analytics</b></td><td>GA4 events <code>tool_view</code>, <code>tool_used</code>, <code>export</code>, <code>share</code>, <code>cta_click</code> and <code>generate_lead</code>, each tagged with tool, group and language. Search Console and Bing reports filtered per language folder.</td><td>P0</td></tr>
+          <tr><td><b>Lead capture</b></td><td>Optional "Email or WhatsApp me the PDF", "Send me the fix list" and "Use this inside your own software" steps, sent through your existing forms pipeline with consent text per region. The tool itself is never behind a form.</td><td>P1</td></tr>
+          <tr><td><b>Feedback</b></td><td>"Was this right?" and "Report a rate change" on every tool, sent to the same sheet.</td><td>P1</td></tr>
+          <tr><td><b>Embed widget</b></td><td>Embed code for bloggers and accountants' sites, with a credit link marked nofollow (Google's guidance for widget links). The value is brand reach and referral visits.</td><td>P2</td></tr>
+          <tr><td><b>AI assist (optional)</b></td><td>"Explain my result", title and caption drafts. On Claude Haiku 5.5 this costs about $0.0003–0.001 per use, capped per visitor and per day.</td><td>P3</td></tr>
+          <tr><td><b>Performance budget</b></td><td>Each tool adds at most 100 KB of JavaScript. Heavy libraries (PDF, barcode, ZIP) load only when used. Automatic link prefetching is off on tool pages (it made 25 of 65 requests in a measured visit). Core Web Vitals stay in the "good" band: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1.</td><td>P0</td></tr>
+          <tr><td><b>Accessibility</b></td><td>Labels, keyboard use, visible focus and contrast to WCAG 2.2 AA, matching the 100 Lighthouse accessibility score the site has today.</td><td>P0</td></tr>
+          <tr><td><b>Privacy &amp; security</b></td><td>No uploads to your server for document tools, no personal data stored, rate limits on every API route, and consent per region (EU and UK cookie consent already exists).</td><td>P0</td></tr>
+          <tr><td><b>Rule-change watch</b></td><td>A monthly check of each country's official sources, plus a check on every announcement. Update the rule pack, change the "last verified" date and re-run the golden tests.</td><td>Ongoing</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="seo">
+  <div class="wrap">
+    <div class="label">Part B · SEO system</div>
+    <h2>Ranking in every target market</h2>
+
+    <div class="stack">
+      <h3>Search engines by market</h3>
+      <p class="prose small muted">Share of searches, all devices, October 2026 (StatCounter). Highlighted figures (about 10% or more) need their own webmaster account and checks.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Market</th><th class="num">Google</th><th class="num">Bing</th><th>Others</th><th>Set up</th></tr></thead>
+        <tbody>
+          <tr><td>India</td><td class="num">98.1%</td><td class="num">1.1%</td><td>Yahoo 0.4%</td><td>Search Console</td></tr>
+          <tr><td>United States</td><td class="num">85.5%</td><td class="num hi">9.8%</td><td>Yahoo 2.5%, DuckDuckGo 1.8%</td><td>Search Console, Bing Webmaster</td></tr>
+          <tr><td>United Kingdom</td><td class="num">90.6%</td><td class="num">6.7%</td><td>Yahoo 1.4%</td><td>Search Console, Bing Webmaster</td></tr>
+          <tr><td>Canada</td><td class="num">85.0%</td><td class="num hi">10.4%</td><td>Yahoo 2.5%</td><td>Search Console, Bing Webmaster</td></tr>
+          <tr><td>Australia</td><td class="num">87.7%</td><td class="num">9.3%</td><td>Yahoo 1.6%</td><td>Search Console, Bing Webmaster</td></tr>
+          <tr><td>UAE</td><td class="num">95.5%</td><td class="num">2.7%</td><td>Yandex 1.3%</td><td>Search Console</td></tr>
+          <tr><td>Saudi Arabia</td><td class="num">96.1%</td><td class="num">2.7%</td><td>Yandex 0.7%</td><td>Search Console</td></tr>
+          <tr><td>Germany</td><td class="num">88.5%</td><td class="num">6.4%</td><td>Yahoo 1.6%, Yandex 1.4%</td><td>Search Console, Bing Webmaster</td></tr>
+          <tr><td>France</td><td class="num">89.3%</td><td class="num">5.1%</td><td>Yahoo 2.3%, Ecosia 1.2%</td><td>Search Console, Bing Webmaster</td></tr>
+          <tr><td>Spain · Italy</td><td class="num">93.3% · 88.1%</td><td class="num">3.9% · 5.8%</td><td>Yahoo 2.0% · 4.6%</td><td>Search Console</td></tr>
+          <tr><td>Netherlands · Poland</td><td class="num">89.6% · 89.4%</td><td class="num">4.6% · 7.6%</td><td>Yandex 2.4% · 1.4%</td><td>Search Console</td></tr>
+          <tr><td>Japan</td><td class="num">59.6%</td><td class="num hi">32.3%</td><td>Yahoo! Japan 6.6% (shows Google's results)</td><td>Search Console, <b>Bing Webmaster</b></td></tr>
+          <tr><td>Russia</td><td class="num">28.4%</td><td class="num">0.8%</td><td class="hi"><b>Yandex 70.2%</b>, Mail.ru 0.3%</td><td><b>Yandex Webmaster</b>, Search Console</td></tr>
+          <tr><td>Turkey</td><td class="num">74.8%</td><td class="num">0.8%</td><td class="hi"><b>Yandex 23.7%</b></td><td>Search Console, Yandex Webmaster</td></tr>
+          <tr><td>South Korea</td><td class="num">48.6%</td><td class="num">4.9%</td><td class="hi"><b>Naver 42.1%</b></td><td>Naver Search Advisor (only if you target Korea)</td></tr>
+          <tr><td>Mexico</td><td class="num">86.6%</td><td class="num hi">10.6%</td><td>Yahoo 2.1%</td><td>Search Console, Bing Webmaster</td></tr>
+          <tr><td>Brazil</td><td class="num">92.0%</td><td class="num">6.6%</td><td>Yahoo 1.1%</td><td>Search Console</td></tr>
+          <tr><td>Indonesia · Philippines</td><td class="num">91.4% · 90.9%</td><td class="num">3.4% · 6.1%</td><td>DuckDuckGo 2.3% · Yahoo 2.5%</td><td>Search Console</td></tr>
+          <tr><td>Vietnam</td><td class="num">93.4%</td><td class="num">0.6%</td><td>Cốc Cốc 5.6%</td><td>Search Console</td></tr>
+          <tr><td>Nigeria · Egypt</td><td class="num">98.8% · 96.2%</td><td class="num">1.0% · 2.4%</td><td>Yandex 0.9% (Egypt)</td><td>Search Console</td></tr>
+          <tr><td>Pakistan · Bangladesh</td><td class="num">94.8% · 98.5%</td><td class="num">4.3% · 1.0%</td><td>—</td><td>Search Console</td></tr>
+          <tr><td>Singapore</td><td class="num">92.4%</td><td class="num">4.3%</td><td>DuckDuckGo 1.1%</td><td>Search Console</td></tr>
+        </tbody>
+      </table></div>
+      <p class="caption">Bing also feeds Microsoft Copilot, so Bing Webmaster Tools is worth setting up everywhere. IndexNow notifies Bing, Yandex, Naver and Seznam in one call.</p>
+    </div>
+
+    <div class="two">
+      <div class="stack prose">
+        <h3>URL and language structure</h3>
+        <ul class="plain">
+          <li><b>Same tool, another language:</b> <code>/{lang}/tools/{slug}</code>, linked with hreflang. Example: <code>/tools/youtube-thumbnail-downloader</code> and <code>/es/tools/descargar-miniatura-youtube</code>. Use localized Latin slugs for German, French, Spanish, Portuguese and Indonesian; keep English slugs for Arabic, Japanese and Russian so links stay readable when shared.</li>
+          <li><b>Same language, different country rules:</b> separate tools, not hreflang alternates. <code>/tools/vat-calculator-uae</code> and <code>/tools/vat-calculator-uk</code> answer different searches with different rates.</li>
+          <li><b>Country hubs:</b> <code>/tools/countries/{country}</code> lists the tools that apply there and links to their rule sources.</li>
+          <li>Everything stays on <code>arcadealliancenetwork.com</code>, so every page builds the authority of one domain.</li>
+        </ul>
+      </div>
+      <div class="stack prose">
+        <h3>Checklist for every tool, in every language</h3>
+        <ul class="plain">
+          <li>One primary keyword, taken from local research, in the title, H1, slug and first 100 words.</li>
+          <li>A worked example with local numbers, currency and place names.</li>
+          <li>FAQs from that country's autocomplete and "People also ask" results, not translated from English.</li>
+          <li>Official sources, a "rates verified on" date and a named reviewer for tax, payroll and legal tools.</li>
+          <li><code>WebApplication</code>, <code>BreadcrumbList</code> and <code>FAQPage</code> schema in the page's language.</li>
+          <li>hreflang alternates and <code>x-default</code>, a self-canonical, and inclusion in that language's sitemap.</li>
+          <li>Core Web Vitals in the good band on a mid-range Android phone.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="stack prose">
+        <h3>Keyword research per market</h3>
+        <ul class="plain">
+          <li>Extend <code>scripts/keyword-research.mjs</code> with a country and language per run (Google's <code>gl</code>/<code>hl</code>, Bing's market) and add Yandex suggestions for Russian.</li>
+          <li>Check volumes per country in Google Keyword Planner, then pick one primary keyword per page.</li>
+          <li>Look at who ranks: government sites and big brands mean you aim for long-tail variants first.</li>
+          <li>Re-run every six months and after every rule change.</li>
+        </ul>
+      </div>
+      <div class="stack prose">
+        <h3>Links and authority per market</h3>
+        <ul class="plain">
+          <li>Product Hunt and tool directories for the global launch of Creator Studio and Website &amp; Marketing.</li>
+          <li>Accountants' blogs and forums per country for tax and invoice tools; offer the embed widget.</li>
+          <li>Creator communities: your 1,740+ creators in India, then Reddit and Discord groups per language.</li>
+          <li>Data stories for the press: the India Creator Rate Card, then a Gulf and an English-market edition.</li>
+          <li>Clutch, GoodFirms and LinkedIn profiles that list each country you serve.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout"><p><b>What not to do:</b> publish machine translations without review (Google's scaled content abuse policy covers mass low-value pages however they are made); redirect visitors by IP address (Googlebot mostly crawls from the US); make one page per city or country that only swaps the name; or put a tool behind a sign-up form.</p></div>
+  </div>
+</section>
+
+<section class="band sand" id="markets">
+  <div class="wrap">
+    <div class="label">Part C · Markets</div>
+    <h2>Where each tool group goes, and when</h2>
+    <p class="prose">Phases match Part E. "Rule packs" are the country data each market needs before its tax, payroll or invoice tools can launch. Demand figures are monthly searches in that country; see the next section for the full table.</p>
+    <div class="table-wrap"><table class="wide markets">
+      <thead><tr><th>Market</th><th>Phase</th><th>Languages</th><th>Groups to launch</th><th>Rule packs</th><th>Local demand</th><th>Privacy law &amp; notes</th></tr></thead>
+      <tbody>
+        <tr><td><b>India</b></td><td><span class="wave">1</span></td><td>English, Hindi</td><td>All five</td><td>GST 2.0, HSN/SAC, TDS under the Income-tax Act 2025, EPF, ESI, gratuity, MSME limits, e-invoice, UPI</td><td>gst calculator ≈246K; hsn code 167K (m); gratuity calculator 151K (m)</td><td>DPDP Act, 2023</td></tr>
+        <tr><td><b>United States</b></td><td><span class="wave">2</span></td><td>English</td><td>Creator Studio, Website &amp; Marketing, Invoices &amp; Documents</td><td>Sales tax by state (45 states plus DC), paycheck (federal plus top states)</td><td>invoice template 133K (m); paycheck calculator ≈711K; sales tax calculator ≈159K</td><td>State privacy laws such as California's CCPA</td></tr>
+        <tr><td><b>United Kingdom</b></td><td><span class="wave">2</span></td><td>English</td><td>Invoices, Website, Creator, salary and VAT tools</td><td>VAT 20/5/0%, PAYE income tax and National Insurance, late-payment interest</td><td>salary calculator 386K (m); take home pay calculator 201K (m); vat calculator ≈123K</td><td>UK GDPR; cookie consent</td></tr>
+        <tr><td><b>Canada</b></td><td><span class="wave">2</span></td><td>English, French (Québec)</td><td>Invoices, Website, Creator, sales-tax tools</td><td>GST, HST by province, Québec QST, payroll deductions</td><td>calcul taxes 38K (m, Québec); tax calculator 30K (m)</td><td>PIPEDA; Québec Law 25</td></tr>
+        <tr><td><b>Australia</b></td><td><span class="wave">2</span></td><td>English</td><td>Invoices, Website, Creator, pay and GST tools</td><td>GST 10%, PAYG withholding, ABN check digit</td><td>pay calculator 293K (m); gst calculator 32K (m); invoice template ≈23K</td><td>Privacy Act 1988</td></tr>
+        <tr><td><b>Singapore · Philippines · Nigeria · Pakistan</b></td><td><span class="wave">2</span></td><td>English</td><td>Creator Studio, Website &amp; Marketing</td><td>Only when Search Console shows demand</td><td>Not measured</td><td>Local data protection laws (PDPA in Singapore)</td></tr>
+        <tr><td><b>UAE</b></td><td><span class="wave">3</span></td><td>English, Arabic</td><td>Invoices, GST/Tax &amp; Payroll (VAT, gratuity), Website, Creator</td><td>VAT 5%, TRN format, end-of-service gratuity (UAE Labour Law), e-invoicing (pilot from 1 July 2026; revenue ≥ AED 50M from 1 January 2027)</td><td>gratuity calculator ≈36K; vat calculator ≈7.9K; trn verification 6K (m)</td><td>UAE PDPL</td></tr>
+        <tr><td><b>Saudi Arabia, Oman, Bahrain, Qatar, Kuwait</b></td><td><span class="wave">3</span></td><td>Arabic, English</td><td>Invoices (ZATCA QR and e-invoice), end-of-service, VAT</td><td>VAT 15% (Saudi), 5% (Oman), 10% (Bahrain); ZATCA e-invoicing QR; end-of-service rules</td><td>الرقم الضريبي 8.4K (m); حساب نهاية الخدمة ≈4.9K</td><td>Saudi PDPL</td></tr>
+        <tr><td><b>Germany</b></td><td><span class="wave">4</span></td><td>German</td><td>Salary, VAT, invoices, e-invoice checker, Creator</td><td>VAT 19/7%, wage tax and social contributions, e-invoicing (receive since 2025; issue from 2027 above €800K turnover)</td><td>brutto netto rechner 1.5M (m); mehrwertsteuer rechner ≈49K</td><td>GDPR; an Impressum page is expected</td></tr>
+        <tr><td><b>France</b></td><td><span class="wave">4</span></td><td>French</td><td>Gross-to-net salary, TVA, invoices, severance, Creator</td><td>TVA 20/10/5.5/2.1%, e-invoicing reform from September 2026, severance pay</td><td>salaire brut net 359K (m); calcul tva ≈23K</td><td>GDPR; CNIL cookie rules</td></tr>
+        <tr><td><b>Spain, Italy, Netherlands, Poland</b></td><td><span class="wave">4</span></td><td>Spanish (also serves Latin America); English for the rest</td><td>VAT, invoices, EU VAT number check, e-invoicing mandate checker</td><td>VAT 21% (ES), 22% (IT), 21% (NL), 23% (PL); Poland's KSeF and Belgium's Peppol mandates</td><td>Not measured</td><td>GDPR</td></tr>
+        <tr><td><b>Japan</b></td><td><span class="wave">5</span></td><td>Japanese</td><td>Invoices (qualified invoice system), consumption tax, take-home pay, Creator</td><td>Consumption tax 10/8%, invoice registration number (T plus 13 digits)</td><td>インボイス制度 363K (m); 消費税計算 ≈661K; 手取り 計算 ≈458K</td><td>APPI; Bing has 32% of search</td></tr>
+        <tr><td><b>Russia</b></td><td><span class="wave">5</span></td><td>Russian</td><td>VAT calculator, payment invoice, salary, Creator</td><td>VAT 22/10/0% from 1 January 2026 (Federal Law 425-FZ), INN check digits</td><td>калькулятор ндс ≈104K; счет на оплату ≈23K</td><td>152-FZ requires Russian users' personal data to be stored in Russia, so keep Russian pages free of forms. Yandex has 70% of search. Check your hosting and API providers' terms for the region.</td></tr>
+        <tr><td><b>Brazil</b></td><td><span class="wave">6</span></td><td>Portuguese</td><td>Creator, net salary, severance, Pix QR</td><td>INSS and IRRF tables, severance (rescisão), Pix QR code standard</td><td>calculadora rescisão ≈119K; gerador de qr code ≈84K; calculadora de porcentagem 114K (m)</td><td>LGPD</td></tr>
+        <tr><td><b>Mexico &amp; Latin America</b></td><td><span class="wave">6</span></td><td>Spanish</td><td>Creator, Website, invoices</td><td>Only when Search Console shows demand</td><td>Not measured</td><td>Bing has 10.6% in Mexico</td></tr>
+        <tr><td><b>Indonesia · Turkey · Vietnam · Egypt · Bangladesh</b></td><td><span class="wave">6</span></td><td>Indonesian, Turkish, Vietnamese, Arabic, English</td><td>Creator Studio first</td><td>Only when Search Console shows demand</td><td>Not measured</td><td>Turkey: Yandex has 24%. Vietnam: Cốc Cốc has 5.6%.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption">(m) = measured by Ahrefs, October 2026. Other figures are Google Trends estimates. Check exact rates and dates against each country's official source before launch; rates listed here were current on 17 November 2026.</p>
+  </div>
+</section>
+
+<section class="band" id="demand">
+  <div class="wrap">
+    <div class="label">Country demand</div>
+    <h2>What people search for abroad</h2>
+    <p class="prose">Measured figures come from Ahrefs pages for local tool sites (October 2026). Estimates come from Google Trends in each country, scaled against a local keyword with a measured volume. Inside-country checks came out at 0.4–1.5× of the measured figures (Australia's "pay calculator", Germany's "brutto netto rechner", the US "receipt maker"), so treat estimates as within about 2×.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Country</th><th>Search (meaning)</th><th class="num">Searches / month</th><th>Source</th><th>Matching tool</th></tr></thead>
+      <tbody>
+        <tr><td>Germany</td><td>brutto netto rechner (gross-to-net salary)</td><td class="num">1.5M</td><td><span class="pill m">Measured</span></td><td>#26 take-home pay</td></tr>
+        <tr><td>United States</td><td>paycheck calculator</td><td class="num">≈711K</td><td><span class="pill e">Est.</span></td><td>#26 take-home pay</td></tr>
+        <tr><td>Japan</td><td>消費税計算 (consumption tax calculation)</td><td class="num">≈661K</td><td><span class="pill e">Est.</span></td><td>#1 tax calculator</td></tr>
+        <tr><td>Japan</td><td>手取り 計算 (take-home pay)</td><td class="num">≈458K</td><td><span class="pill e">Est.</span></td><td>#26 take-home pay</td></tr>
+        <tr><td>United Kingdom</td><td>salary calculator</td><td class="num">386K</td><td><span class="pill m">Measured</span></td><td>#26 take-home pay</td></tr>
+        <tr><td>Japan</td><td>インボイス制度 (qualified invoice system)</td><td class="num">363K</td><td><span class="pill m">Measured</span></td><td>#2 invoice maker, #22 applicability</td></tr>
+        <tr><td>France</td><td>salaire brut net (gross-to-net salary)</td><td class="num">359K</td><td><span class="pill m">Measured</span></td><td>#26 take-home pay</td></tr>
+        <tr><td>Australia</td><td>pay calculator</td><td class="num">293K</td><td><span class="pill m">Measured</span></td><td>#26 take-home pay</td></tr>
+        <tr><td>Japan</td><td>請求書 テンプレート (invoice template)</td><td class="num">≈174K</td><td><span class="pill e">Est.</span></td><td>#2 invoice maker</td></tr>
+        <tr><td>United States</td><td>sales tax calculator</td><td class="num">≈159K</td><td><span class="pill e">Est.</span></td><td>#1 tax calculator</td></tr>
+        <tr><td>United States</td><td>invoice template</td><td class="num">133K</td><td><span class="pill m">Measured</span></td><td>#2 invoice maker</td></tr>
+        <tr><td>United Kingdom</td><td>vat calculator</td><td class="num">≈123K</td><td><span class="pill e">Est.</span></td><td>#1 tax calculator</td></tr>
+        <tr><td>Brazil</td><td>calculadora rescisão (severance)</td><td class="num">≈119K</td><td><span class="pill e">Est.</span></td><td>#24 end-of-service</td></tr>
+        <tr><td>Russia</td><td>калькулятор ндс (VAT calculator)</td><td class="num">≈104K</td><td><span class="pill e">Est.</span></td><td>#1 tax calculator</td></tr>
+        <tr><td>Brazil</td><td>gerador de qr code (QR generator)</td><td class="num">≈84K</td><td><span class="pill e">Est.</span></td><td>#6 payment QR (Pix)</td></tr>
+        <tr><td>United States</td><td>invoice generator</td><td class="num">58K</td><td><span class="pill m">Measured</span></td><td>#2 invoice maker</td></tr>
+        <tr><td>United Kingdom</td><td>invoice template</td><td class="num">≈51K</td><td><span class="pill e">Est.</span></td><td>#2 invoice maker</td></tr>
+        <tr><td>Germany</td><td>mehrwertsteuer rechner (VAT calculator)</td><td class="num">≈49K</td><td><span class="pill e">Est.</span></td><td>#1 tax calculator</td></tr>
+        <tr><td>Canada</td><td>calcul taxes (Québec sales tax)</td><td class="num">38K</td><td><span class="pill m">Measured</span></td><td>#1 tax calculator</td></tr>
+        <tr><td>UAE</td><td>gratuity calculator</td><td class="num">≈36K</td><td><span class="pill e">Est.</span></td><td>#24 end-of-service</td></tr>
+        <tr><td>Australia</td><td>gst calculator</td><td class="num">32K</td><td><span class="pill m">Measured</span></td><td>#1 tax calculator</td></tr>
+        <tr><td>France</td><td>calcul tva (VAT calculation)</td><td class="num">≈23K</td><td><span class="pill e">Est.</span></td><td>#1 tax calculator</td></tr>
+        <tr><td>Russia</td><td>счет на оплату (payment invoice)</td><td class="num">≈23K</td><td><span class="pill e">Est.</span></td><td>#2 invoice maker</td></tr>
+        <tr><td>Australia</td><td>invoice template</td><td class="num">≈23K</td><td><span class="pill e">Est.</span></td><td>#2 invoice maker</td></tr>
+        <tr><td>Brazil</td><td>calculadora salário líquido (net salary)</td><td class="num">≈15K</td><td><span class="pill e">Est.</span></td><td>#26 take-home pay</td></tr>
+        <tr><td>United States</td><td>youtube thumbnail download</td><td class="num">≈10K</td><td><span class="pill e">Est.</span></td><td>#3 thumbnail tool</td></tr>
+        <tr><td>Saudi Arabia</td><td>الرقم الضريبي (tax number)</td><td class="num">8.4K</td><td><span class="pill m">Measured</span></td><td>#20 tax-number validator</td></tr>
+        <tr><td>UAE</td><td>vat calculator</td><td class="num">≈7.9K</td><td><span class="pill e">Est.</span></td><td>#1 tax calculator</td></tr>
+        <tr><td>France</td><td>calcul indemnité licenciement (severance)</td><td class="num">≈6.1K</td><td><span class="pill e">Est.</span></td><td>#24 end-of-service</td></tr>
+        <tr><td>UAE</td><td>trn verification</td><td class="num">6K</td><td><span class="pill m">Measured</span></td><td>#20 tax-number validator</td></tr>
+        <tr><td>Saudi Arabia</td><td>حساب نهاية الخدمة (end-of-service)</td><td class="num">≈4.9K</td><td><span class="pill e">Est.</span></td><td>#24 end-of-service</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption">Big measured searches for other calculators show how much each market searches for tools: "prozentrechner" 232K (Germany), "calculadora de porcentagem" 114K and "gerador de cpf" 133K (Brazil), "ипотечный калькулятор" 103K (Russia), "法人番号検索" (corporate number search) 178K (Japan).</p>
+  </div>
+</section>
+
+<section class="band sand" id="features">
+  <div class="wrap">
+    <div class="label">Part D · Tool features</div>
+    <h2>What each of the 64 tools does, version by version</h2>
+    <p class="prose">V1 is what ships first. V2 follows once the tool has traffic. Add-ons are extras that bring leads or links. The last column lists the country versions each tool needs; "translate" means the same tool in other languages.</p>
+
+    <div class="stack">
+      <div class="wave-head"><h3>GST, Tax &amp; Payroll</h3><span class="meta">14 tools · every tool shows its formula, a worked example, the official source and a "rates verified on" date</span></div>
+      <div class="table-wrap"><table class="ideas features">
+        <thead><tr><th>#</th><th>Tool</th><th>V1</th><th>V2</th><th>Add-ons</th><th>Country versions</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>GST calculator</b></td><td>Add or remove GST at 0, 3, 5, 18 and 40%; CGST and SGST or IGST split; several items</td><td>Old vs new rate for items changed on 22 Sep 2025; CSV of items; inline HSN lookup</td><td>GST summary PDF; "send to invoice maker"; embed widget</td><td>VAT and sales-tax calculators: UK, UAE, Saudi, Oman, Bahrain, Germany, France, Spain, Japan, Russia, Australia GST, Canada GST/HST/QST, US sales tax by state</td></tr>
+          <tr><td>14</td><td><b>HSN/SAC &amp; GST rate finder</b></td><td>Search by code or product; one page per chapter; GST 2.0 rate; CBIC source</td><td>Rate history with dates; bulk lookup for an item list; Hindi product names</td><td>Chapter download as CSV</td><td>Global 6-digit HS code finder for exporters (the WCO system is shared worldwide)</td></tr>
+          <tr><td>15</td><td><b>TDS rate chart &amp; section finder</b></td><td>Old section (194C, 194J…) to Section 393 of the Income-tax Act 2025, with rates, thresholds and a calculator</td><td>Due dates; rate without PAN; deposit and return references</td><td>Printable chart PDF</td><td>India only</td></tr>
+          <tr><td>16</td><td><b>GST due-date calendar</b></td><td>Monthly and quarterly return dates; add-to-calendar file</td><td>State-wise extensions; opt-in email reminders</td><td>Google Calendar link</td><td>VAT return calendars: UAE, Saudi, UK, Australia (BAS)</td></tr>
+          <tr><td>17</td><td><b>Income tax calculator</b></td><td>Old vs new regime for the current year: slabs, rebate, standard deduction</td><td>HRA and deduction inputs; monthly TDS estimate</td><td>Comparison PDF</td><td>Becomes the take-home pay calculator abroad (see #26)</td></tr>
+          <tr><td>18</td><td><b>HRA calculator</b></td><td>Exemption for metro and non-metro cities</td><td>Monthly breakdown; link to rent receipts</td><td>—</td><td>India only</td></tr>
+          <tr><td>19</td><td><b>GST late fee &amp; interest</b></td><td>Late fee per return and interest by days late</td><td>Nil-return fee; caps by turnover</td><td>"Never miss a date" reminder sign-up</td><td>VAT penalty estimators: UAE, Saudi</td></tr>
+          <tr><td>20</td><td><b>GSTIN validator</b></td><td>Checksum, state, PAN and entity type; batch paste</td><td>Link to the official search; CSV of results</td><td>—</td><td>UAE TRN and Saudi VAT number format checks; EU VAT number check through VIES; UK VAT and Australian ABN check digits; Russian INN check digits</td></tr>
+          <tr><td>21</td><td><b>MSME classification checker</b></td><td>Investment and turnover to micro, small or medium (limits from 1 April 2025)</td><td>Udyam benefits; link to the 45-day rule</td><td>—</td><td>India only</td></tr>
+          <tr><td>22</td><td><b>E-invoice applicability checker</b></td><td>Turnover threshold, exemptions and reporting time limits for India</td><td>Readiness checklist PDF</td><td>"Get e-invoicing set up" lead form</td><td>UAE (dates by revenue), Saudi (ZATCA waves), Belgium, Poland, France and Germany mandates</td></tr>
+          <tr><td>23</td><td><b>MSME 45-day payment &amp; interest</b></td><td>Due date from the invoice or acceptance date; interest at three times the RBI bank rate</td><td>Year-end check across an invoice list (CSV)</td><td>Reminder templates (#33)</td><td>UK statutory late-payment interest (8% above base rate); EU late-payment rules</td></tr>
+          <tr><td>24</td><td><b>Gratuity &amp; leave encashment</b></td><td>Gratuity formula with the ₹20 lakh cap and service rounding; leave encashment</td><td>Fixed-term and part-year cases; PDF statement</td><td>HR software CTA</td><td>End-of-service: UAE, Saudi; severance: Brazil (rescisão), France (indemnité de licenciement)</td></tr>
+          <tr><td>25</td><td><b>EPF &amp; ESI calculator</b></td><td>Employee and employer shares, EPS split, wage ceiling, ESI eligibility</td><td>EPF balance projection at the declared interest rate</td><td>—</td><td>Social-security parts of #26 abroad (UK NI, US FICA, German social contributions)</td></tr>
+          <tr><td>26</td><td><b>CTC to in-hand salary</b></td><td>CTC breakup to monthly in-hand pay (PF, professional tax by state, tax regime)</td><td>Compare two offers; PDF</td><td>Salary slip from the result (#5)</td><td>Take-home pay: UK, US (federal plus top states), Australia, Canada, Germany, France, Japan, Brazil, Russia; UAE and Saudi salary breakdowns</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="stack">
+      <div class="wave-head"><h3>Invoices &amp; Documents</h3><span class="meta">11 tools · one document engine: templates, line items, taxes, amount in words in many languages, logo, signature, stamp, notes, terms, bank and payment QR, numbering, 3–5 designs, PDF/PNG/print</span></div>
+      <div class="table-wrap"><table class="ideas features">
+        <thead><tr><th>#</th><th>Tool</th><th>V1</th><th>V2</th><th>Add-ons</th><th>Country versions</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td><b>Invoice, quotation, proforma, challan &amp; PO</b></td><td>GST invoice (B2B, B2C), quotation, proforma, delivery challan, purchase order; HSN summary; UPI QR on the invoice</td><td>Convert a quote to an invoice; customer and item lists in the browser; CSV import; numbering series</td><td>Share the PDF on WhatsApp; e-invoice JSON export for the IRP; "billing software" CTA</td><td>UK and EU VAT invoices (reverse charge); UAE tax invoice (TRN); Saudi simplified invoice with ZATCA QR; Japan qualified invoice (T number, tax by rate); Russia payment invoice; German Rechnung; US, Australian and Canadian invoices</td></tr>
+          <tr><td>4</td><td><b>Rent receipt generator</b></td><td>Monthly receipts for a date range; landlord PAN; PDF</td><td>Revenue-stamp space; rent summary</td><td>—</td><td>India only for now</td></tr>
+          <tr><td>5</td><td><b>Salary slip generator</b></td><td>Earnings and deductions, PF, ESI, professional tax, net pay in words</td><td>Bulk slips from CSV as a ZIP; year-to-date figures</td><td>HRMS CTA</td><td>Payslip templates: UK, Australia, UAE</td></tr>
+          <tr><td>27</td><td><b>Offer letter generator</b></td><td>Template fields, CTC annexure from #26, PDF and editable Word file</td><td>Intern, full-time and contract templates</td><td>—</td><td>UK and UAE offer letters</td></tr>
+          <tr><td>28</td><td><b>Experience &amp; relieving letter</b></td><td>Templates, PDF and Word</td><td>Bulk for several employees</td><td>—</td><td>UAE and Saudi experience certificates</td></tr>
+          <tr><td>29</td><td><b>Price list maker</b></td><td>Items, rate or MRP with GST, logo; PDF plus a WhatsApp-ready image</td><td>CSV import; categories; QR to a catalogue</td><td>Distributor software CTA</td><td>Translate; local tax</td></tr>
+          <tr><td>30</td><td><b>Letterhead maker</b></td><td>Header and footer layouts with GSTIN, CIN and Udyam number; PDF and Word</td><td>Brand colours taken from the logo</td><td>Branding service CTA</td><td>Country fields: TRN, VAT number, ABN, Japanese registration number</td></tr>
+          <tr><td>31</td><td><b>Credit &amp; debit notes</b></td><td>Reference to the original invoice, reason, tax reversal</td><td>Create from a saved invoice</td><td>—</td><td>VAT credit notes</td></tr>
+          <tr><td>32</td><td><b>Cash memo &amp; receipt maker</b></td><td>Receipt, cash memo and payment receipt</td><td>58 mm and 80 mm thermal-printer layouts</td><td>POS CTA</td><td>Receipt maker (US: 13K searches, measured)</td></tr>
+          <tr><td>33</td><td><b>Payment reminder templates</b></td><td>Polite, firm and final messages for WhatsApp, SMS and email; send through a <code>wa.me</code> link</td><td>Reminder sequence for day 0, 7 and 14</td><td>Payment reminder software CTA</td><td>Translate</td></tr>
+          <tr><td>45</td><td><b>Fee receipt generator</b></td><td>Student, fee heads, PDF</td><td>Bulk receipts for a class</td><td>School software CTA</td><td>India first</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="stack">
+      <div class="wave-head"><h3>Shop, School &amp; Site Tools</h3><span class="meta">12 tools · printable A4 sheets and label layouts, bulk from CSV, work offline once loaded</span></div>
+      <div class="table-wrap"><table class="ideas features">
+        <thead><tr><th>#</th><th>Tool</th><th>V1</th><th>V2</th><th>Add-ons</th><th>Country versions</th></tr></thead>
+        <tbody>
+          <tr><td>6</td><td><b>UPI QR code generator</b></td><td>UPI ID, name, amount and note to a QR; counter standee PDF</td><td>One QR per product with a fixed amount (bulk)</td><td>POS CTA</td><td>Payment QR standards: Brazil Pix, Singapore PayNow</td></tr>
+          <tr><td>34</td><td><b>Barcode generator &amp; labels</b></td><td>EAN-13, UPC-A, Code 128 and QR; A4 label sheets (24, 40 and 65 per sheet); PNG, SVG and PDF</td><td>Bulk from CSV; GS1 check-digit calculator; 50×25 mm thermal labels</td><td>Inventory software CTA</td><td>Translate (the formats are global)</td></tr>
+          <tr><td>35</td><td><b>Discount &amp; selling price</b></td><td>Discount, final price, GST-inclusive MRP, margin after discount</td><td>Buy-X-get-Y and tiered offers</td><td>—</td><td>Translate; local tax</td></tr>
+          <tr><td>36</td><td><b>Menu QR &amp; table tent</b></td><td>QR for a menu link (PDF or Drive); table tent PDF with table number</td><td>One QR per table in bulk; Wi-Fi QR</td><td>QR ordering CTA</td><td>Translate</td></tr>
+          <tr><td>37</td><td><b>Food cost &amp; menu price</b></td><td>Recipe ingredients to plate cost and menu price at a target food-cost percentage</td><td>Menu analysis from a sales CSV</td><td>Restaurant POS CTA</td><td>Translate; currency</td></tr>
+          <tr><td>38</td><td><b>Reorder level, safety stock &amp; EOQ</b></td><td>Formulas with a worked example</td><td>Bulk for an item list; ABC classification</td><td>Inventory CTA</td><td>Translate</td></tr>
+          <tr><td>39</td><td><b>Bulk certificate generator</b></td><td>Templates; names from CSV to one PDF each (ZIP); QR code on each certificate</td><td>Upload your own design and place fields</td><td>Hosted verification page (paid add-on)</td><td>Translate</td></tr>
+          <tr><td>40</td><td><b>ID card maker</b></td><td>Standard card size, photo, fields, QR; A4 sheets of 10; bulk from CSV and a ZIP of photos</td><td>Double-sided cards; barcode</td><td>School ERP and visitor-management CTA</td><td>Translate</td></tr>
+          <tr><td>41</td><td><b>Construction cost &amp; materials</b></td><td>Area × rate by city tier and finish; cement, steel, bricks, sand and labour</td><td>Floor-wise estimate; bill of quantities export</td><td>Construction ERP CTA</td><td>UAE and Saudi versions later</td></tr>
+          <tr><td>42</td><td><b>Report card generator</b></td><td>Marks to grades (CBSE, ICSE or state scales); class CSV to PDFs</td><td>Co-scholastic areas; remarks bank</td><td>School ERP CTA</td><td>India first</td></tr>
+          <tr><td>43</td><td><b>Fuel &amp; trip cost</b></td><td>Distance, mileage and fuel price to cost per trip and per month; several vehicles</td><td>Fleet CSV; CO₂ estimate</td><td>Fleet software CTA</td><td>Miles per gallon or litres per 100 km; currency</td></tr>
+          <tr><td>44</td><td><b>School timetable generator</b></td><td>Classes, teachers, periods and constraints to a timetable (solver in a Web Worker); PDF per class and teacher</td><td>Substitution planner</td><td>School ERP CTA</td><td>Translate</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="stack">
+      <div class="wave-head"><h3>Website &amp; Marketing</h3><span class="meta">10 tools · URL checks run through the rate-limited server gateway; every result can become a PDF fix list</span></div>
+      <div class="table-wrap"><table class="ideas features">
+        <thead><tr><th>#</th><th>Tool</th><th>V1</th><th>V2</th><th>Add-ons</th><th>Country versions</th></tr></thead>
+        <tbody>
+          <tr><td>7</td><td><b>WhatsApp link generator</b></td><td>Number with country code and message to a <code>wa.me</code> link and QR</td><td>Website chat-button code</td><td>WhatsApp AI agent CTA</td><td>Global; translate</td></tr>
+          <tr><td>12</td><td><b>Website speed &amp; SEO checker</b></td><td>PageSpeed scores and field data for mobile and desktop; title, meta, H1, canonical, hreflang, schema, robots, sitemap and llms.txt checks</td><td>Up to 20 pages; compare two sites; monthly re-check by email</td><td>"Send me the fix list" lead step</td><td>Translate; the hreflang check draws international site owners</td></tr>
+          <tr><td>13</td><td><b>Website &amp; app cost estimator</b></td><td>Type, pages and features to a price range in rupees</td><td>Ranges in USD, AED and GBP for overseas buyers</td><td>Estimate PDF plus "book a call"</td><td>The lead magnet for outsourcing buyers in the US, UK and UAE</td></tr>
+          <tr><td>46</td><td><b>Google review link &amp; QR</b></td><td>Place ID (from Google's free Place ID finder) to a review link and QR</td><td>Printable cards and stickers in three sizes</td><td>Local SEO CTA</td><td>Global; translate</td></tr>
+          <tr><td>47</td><td><b>UTM link builder</b></td><td>Fields with presets for WhatsApp, Instagram and creator campaigns</td><td>Bulk from CSV; saved naming rules</td><td>—</td><td>Translate</td></tr>
+          <tr><td>48</td><td><b>Favicon generator</b></td><td>Image, text or emoji to ICO and PNG sizes, Apple touch icon, manifest and HTML tags</td><td>SVG favicon with a dark-mode variant</td><td>—</td><td>Translate</td></tr>
+          <tr><td>49</td><td><b>Schema markup generator</b></td><td>LocalBusiness, Organization, FAQPage, Product, Article and BreadcrumbList; copy the JSON-LD</td><td>Fields in several languages; link to Google's Rich Results Test</td><td>SEO service CTA</td><td>Translate</td></tr>
+          <tr><td>50</td><td><b>Privacy policy generator</b></td><td>Questionnaire to a policy under India's DPDP Act, 2023</td><td>GDPR, UK GDPR, UAE and Saudi PDPL versions, each reviewed by a lawyer</td><td>Cookie-banner snippet</td><td>Per region as reviewed</td></tr>
+          <tr><td>51</td><td><b>Colour palette &amp; contrast</b></td><td>Palette from a colour or image; WCAG contrast check; CSS and Tailwind tokens</td><td>Brand kit PDF</td><td>Branding CTA</td><td>Translate</td></tr>
+          <tr><td>52</td><td><b>llms.txt &amp; robots.txt</b></td><td>Form to files, with switches for AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended)</td><td>Fetch and check a live site's files</td><td>—</td><td>Translate</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="stack">
+      <div class="wave-head"><h3>Creator Studio</h3><span class="meta">17 tools · channel or handle input, YouTube API through the cached gateway, Hindi first, shareable result cards (PNG) and a "join our creator network" step</span></div>
+      <div class="table-wrap"><table class="ideas features">
+        <thead><tr><th>#</th><th>Tool</th><th>V1</th><th>V2</th><th>Add-ons</th><th>Country versions</th></tr></thead>
+        <tbody>
+          <tr><td>3</td><td><b>Thumbnail downloader &amp; preview</b></td><td>Every size from a link; preview in home feed, search, mobile and TV, light and dark, with title truncation</td><td>A/B preview of 2–3 thumbnails; grid of 5 competitor videos</td><td>"Get a pro thumbnail" CTA</td><td>Translate: Hindi, Spanish, Portuguese, Indonesian, Arabic, Japanese, Russian</td></tr>
+          <tr><td>8</td><td><b>Tag generator &amp; extractor</b></td><td>Extract a video's tags (API); generate from the title and niche sets; 500-character counter</td><td>Compare the tags of the top five videos for a search</td><td>Editing CTA</td><td>Niche sets per language</td></tr>
+          <tr><td>9</td><td><b>Hashtag generator</b></td><td>Sets by niche, city and language with a copy button</td><td>Monthly refresh from the network; a checker for restricted hashtags</td><td>Social media CTA</td><td>Country and language sets (UAE, UK, US, Brazil, Indonesia)</td></tr>
+          <tr><td>10</td><td><b>YouTube earnings calculator</b></td><td>Views to an earnings range by niche, using Indian RPM data from your network</td><td>Channel link fills recent views; Shorts vs long-form</td><td>Join-network CTA</td><td>RPM ranges by country as data allows</td></tr>
+          <tr><td>11</td><td><b>Influencer cost &amp; engagement</b></td><td>Platform, niche, tier and deliverables to a price range; engagement-rate calculator</td><td>Campaign CPM and ROI; brief generator</td><td>Yearly Creator Rate Card PDF; "get a creator shortlist" lead step</td><td>USD and AED ranges once you have data abroad</td></tr>
+          <tr><td>53</td><td><b>Banner, thumbnail &amp; Shorts sizes</b></td><td>Templates with safe areas: channel banner 2560×1440 (safe area 1546×423), thumbnail 1280×720, Shorts 1080×1920, Instagram sizes</td><td>Upload a banner and preview it on each device</td><td>Branding CTA</td><td>Translate</td></tr>
+          <tr><td>54</td><td><b>Online teleprompter</b></td><td>Paste a script; speed, font size, mirror mode, countdown, keyboard control, full screen</td><td>Scrolling that follows your voice (Web Speech API, where the browser supports it)</td><td>Script-writing CTA</td><td>Right-to-left and Japanese text support</td></tr>
+          <tr><td>55</td><td><b>Best time to post in India</b></td><td>Heatmap by niche, day and hour from network data</td><td>By city</td><td>Social media CTA</td><td>Other countries once you have their data</td></tr>
+          <tr><td>56</td><td><b>Monetization tracker</b></td><td>Progress to 1,000 subscribers and 4,000 watch hours (or 10M Shorts views); daily pace and finish date</td><td>Channel link fills subscribers (watch hours stay manual)</td><td>Growth CTA</td><td>Translate</td></tr>
+          <tr><td>57</td><td><b>Channel ID finder</b></td><td>Handle or URL to channel ID, uploads playlist ID and RSS feed URL</td><td>Bulk lookup</td><td>—</td><td>Translate</td></tr>
+          <tr><td>58</td><td><b>Instagram grid planner</b></td><td>Drag 9–30 images into a three-column preview using Instagram's current grid crop</td><td>Caption drafts per post</td><td>Social media CTA</td><td>Translate</td></tr>
+          <tr><td>59</td><td><b>Creator media kit</b></td><td>Stats, audience, rates and past brands to a PDF in three designs</td><td>Stats filled from the YouTube API</td><td>"List me in your network" step</td><td>Translate; currency</td></tr>
+          <tr><td>60</td><td><b>Words-to-minutes timer</b></td><td>Words to minutes at speaking pace; target-length planner</td><td>Script structure template</td><td>—</td><td>Speaking pace per language</td></tr>
+          <tr><td>61</td><td><b>Character counter</b></td><td>Live counts against each platform's limit: YouTube titles 100, descriptions 5,000; Instagram captions 2,200; X 280; LinkedIn 3,000</td><td>Feed preview showing where text gets cut</td><td>—</td><td>Translate; counts wide characters correctly</td></tr>
+          <tr><td>62</td><td><b>Reels &amp; Shorts safe zones</b></td><td>Upload a frame and see Reels, Shorts, TikTok and Stories overlays</td><td>Scrub through a video file in the browser</td><td>Editing CTA</td><td>Translate</td></tr>
+          <tr><td>63</td><td><b>Comment picker</b></td><td>Video link to comments (API); filters for duplicates and keywords; random winner with a shareable result card</td><td>Several videos at once</td><td>Brand campaign CTA</td><td>Translate</td></tr>
+          <tr><td>64</td><td><b>Creator invoice</b></td><td>Brand-deal invoice with GST and TDS fields, on the invoice engine</td><td>Saved brand list</td><td>—</td><td>UAE and UK creator invoices with VAT</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="phases">
+  <div class="wrap">
+    <div class="label">Part E · Phases</div>
+    <h2>Seven phases, about 15 months</h2>
+    <ol class="steps">
+      <li><div class="when">Phase 0 · Platform<span>Nov–Dec 2026 · ≈15 days</span></div><div>Tool template, input kit, export, share links, saved profile, rule packs, golden tests, API gateway, SEO engine and analytics. Built alongside wave 1 of the report, one piece at a time.</div></li>
+      <li><div class="when">Phase 1 · India<span>Dec 2026 – Mar 2027 · ≈97 days</span></div><div>All 64 tools in English (89 days, the four waves of the report), plus Hindi versions of Creator Studio and the top GST tools (≈8 days). Search Console, Bing Webmaster and IndexNow for every release.</div></li>
+      <li><div class="when">Phase 2 · English markets<span>Apr – Jun 2027 · ≈46 days</span></div><div>Language routing and the translation workflow (6 days). Country packs for the US, UK, Canada and Australia: take-home pay, VAT or sales tax, invoices (about 10 days each). Creator Studio and Website &amp; Marketing become country-neutral with currency and RPM by country.</div></li>
+      <li><div class="when">Phase 3 · Gulf<span>Jul – Aug 2027 · ≈25 days</span></div><div>Arabic, right-to-left layouts and Arabic fonts. UAE: VAT, gratuity, TRN check, invoices, e-invoicing readiness. Saudi Arabia: VAT, ZATCA QR invoice, end-of-service, VAT number check. VAT packs for Oman and Bahrain.</div></li>
+      <li><div class="when">Phase 4 · Europe<span>Sep – Nov 2027 · ≈35 days</span></div><div>German, French and Spanish. Germany: gross-to-net, VAT, invoices, e-invoice checker. France: gross-to-net, TVA, invoices, severance. Spain's VAT, the EU VAT number check (VIES) and an EU e-invoicing mandate checker. Creator and Website groups in all three languages.</div></li>
+      <li><div class="when">Phase 5 · Japan &amp; Russia<span>Dec 2027 – Feb 2028 · ≈30 days</span></div><div>Japanese: consumption tax, qualified invoices, take-home pay, Creator Studio; Bing Webmaster focus. Russian: VAT at 22%, payment invoice, salary, Creator Studio; Yandex Webmaster, no forms on Russian pages.</div></li>
+      <li><div class="when">Phase 6 · Growth markets<span>From Mar 2028 · ≈60 days, rolling</span></div><div>Brazil (net salary, severance, Pix QR), Mexico and Latin America, Indonesia, Turkey, Vietnam, Egypt, Bangladesh, Pakistan, Nigeria and the Philippines. Creator Studio first; tax packs only where Search Console shows demand. About 6 days per market.</div></li>
+    </ol>
+    <p class="caption">Total ≈308 developer-days. Each phase starts after the previous one is indexed and its Search Console data reviewed. After Phase 3, plan 3–5 days a month for rule updates, content refreshes and SEO checks across all markets.</p>
+  </div>
+</section>
+
+<section class="band sand" id="resources">
+  <div class="wrap">
+    <div class="label">Part F · Resources</div>
+    <h2>Everything you need to build it</h2>
+
+    <div class="stack">
+      <h3>People and skills</h3>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>Role</th><th>What they do</th><th>When</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td><b>Lead developer</b> (Next.js, TypeScript)</td><td>Platform, tools, language routing, rule packs, tests</td><td>All phases</td><td>≈308 days in total</td></tr>
+          <tr><td><b>Second developer</b> (optional)</td><td>Builds tools in parallel</td><td>Phases 1–6</td><td>Cuts the calendar from ≈15 to ≈8 months</td></tr>
+          <tr><td><b>SEO and content lead</b></td><td>Keyword research per market, page copy, FAQs, internal links, link building</td><td>All phases</td><td>≈30 days for the English base content, then ≈3–5 days per market</td></tr>
+          <tr><td><b>Tax and payroll reviewers</b></td><td>Check each rule pack and sign off with name and credentials on the page: a CA in India, tax advisers in the UAE and Saudi Arabia, accountants in the UK, EU, Japan and Russia</td><td>Before each pack launches</td><td>≈0.5–1 day per pack, ≈25 packs</td></tr>
+          <tr><td><b>Lawyer</b></td><td>Privacy policy generator templates (DPDP, GDPR, PDPL), tool disclaimers and terms</td><td>Phases 1, 3, 4</td><td>≈1–2 days per region</td></tr>
+          <tr><td><b>Native reviewers</b></td><td>Edit AI-drafted translations: Hindi, Arabic, German, French, Spanish, Japanese, Russian, Portuguese, Indonesian, later Turkish and Vietnamese</td><td>Phases 1–6</td><td>≈6–8 days per language</td></tr>
+          <tr><td><b>Designer</b></td><td>About 60 document and image templates (invoices, slips, letters, certificates, ID cards, media kits, letterheads, cards, size templates)</td><td>Phases 1–2</td><td>≈12–15 days</td></tr>
+          <tr><td><b>QA tester</b></td><td>Checks every release in every language on phones and desktops</td><td>Every release</td><td>≈0.5 day per release</td></tr>
+          <tr><td><b>Creator data owner</b></td><td>Surveys the network (with consent) for RPM, rates and posting times; anonymises and updates the data</td><td>Phase 1, then yearly</td><td>≈5 days a year</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="stack">
+      <h3>Accounts and services</h3>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>Service</th><th>Used for</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td><b>Vercel Pro</b></td><td>Hosting. Includes 1M CDN requests and 1 TB a month, about 15K typical visits at the measured 65 requests per visit; the 10M-request tier covers about 154K visits</td><td>$20 a month per seat; $20 more for the 10M tier</td></tr>
+          <tr><td><b>Google Search Console</b></td><td>Indexing and queries; add a URL-prefix property per language folder for clean reports</td><td>Free</td></tr>
+          <tr><td><b>Bing Webmaster Tools</b></td><td>Bing and Copilot; vital for Japan (32%) and useful for the US, Canada and Mexico (about 10%)</td><td>Free</td></tr>
+          <tr><td><b>Yandex Webmaster</b></td><td>Russia (70%) and Turkey (24%)</td><td>Free</td></tr>
+          <tr><td><b>Naver Search Advisor</b></td><td>South Korea, only if you target it</td><td>Free</td></tr>
+          <tr><td><b>IndexNow</b></td><td>Instant notice to Bing, Yandex, Naver and Seznam; your script already exists</td><td>Free</td></tr>
+          <tr><td><b>Google Cloud project</b></td><td>YouTube Data API (10,000 units a day) and PageSpeed Insights API (25,000 checks a day)</td><td>Free within those quotas</td></tr>
+          <tr><td><b>Google Ads account</b></td><td>Keyword Planner volumes per country</td><td>Free to open; exact volumes may need some ad spend</td></tr>
+          <tr><td><b>Ahrefs Webmaster Tools</b></td><td>Your own site's authority, backlinks and keywords</td><td>Free for verified owners; a paid suite is optional for rank tracking abroad</td></tr>
+          <tr><td><b>Upstash Redis</b></td><td>API cache and rate limits (already set up)</td><td>Existing account</td></tr>
+          <tr><td><b>GA4</b></td><td>Events per tool, group and language (already set up)</td><td>Free</td></tr>
+          <tr><td><b>EU VIES</b></td><td>EU VAT number checks</td><td>Free public service</td></tr>
+          <tr><td><b>ECB reference rates</b></td><td>Daily exchange rates</td><td>Free</td></tr>
+          <tr><td><b>Claude API</b> (optional)</td><td>Translation drafts (Sonnet 5.5, $2 / $10 per million tokens: under $5 per language for all page copy) and AI features (Haiku 5.5, $0.10 / $0.50: about $3–10 per 10,000 uses)</td><td>Pay per use</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="stack">
+      <h3>Code libraries</h3>
+      <p class="prose small muted">All open source under the MIT licence. Load the heavy ones only when a visitor uses the feature.</p>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>Library</th><th>Used for</th><th>Tools</th></tr></thead>
+        <tbody>
+          <tr><td><code>decimal.js</code></td><td>Exact money maths and rounding</td><td>All tax, payroll and document tools</td></tr>
+          <tr><td><code>pdf-lib</code></td><td>PDFs built in the browser for Latin-script documents</td><td>Invoices, slips, certificates, ID cards, labels</td></tr>
+          <tr><td>Browser print to PDF</td><td>Arabic, Japanese and Cyrillic PDFs with correct text shaping, from the HTML layout</td><td>Document tools in Phases 3–5</td></tr>
+          <tr><td><code>docx</code></td><td>Editable Word files</td><td>Offer and experience letters, letterheads</td></tr>
+          <tr><td><code>qrcode</code></td><td>QR codes</td><td>UPI, Pix, ZATCA, menu, WhatsApp, review links, certificates</td></tr>
+          <tr><td><code>bwip-js</code></td><td>Barcodes: EAN-13, UPC, Code 128, GS1</td><td>Barcode generator, ID cards</td></tr>
+          <tr><td><code>papaparse</code></td><td>CSV import</td><td>Every bulk tool</td></tr>
+          <tr><td><code>fflate</code></td><td>ZIP files of many PDFs or images</td><td>Bulk certificates, ID cards, slips, labels</td></tr>
+          <tr><td><code>minisearch</code></td><td>Fast search in the browser</td><td>HSN/SAC and HS code finders, tool search</td></tr>
+          <tr><td><code>libphonenumber-js</code></td><td>Phone numbers for every country</td><td>WhatsApp links, review cards</td></tr>
+          <tr><td><code>culori</code></td><td>Colour palettes and WCAG contrast</td><td>Colour tool, brand kits</td></tr>
+          <tr><td><code>html-to-image</code></td><td>PNG exports and shareable result cards</td><td>Creator tools, price lists, cards</td></tr>
+          <tr><td><code>date-fns</code></td><td>Due dates, intervals and calendars</td><td>Due-date calendar, 45-day rule, monetization tracker</td></tr>
+          <tr><td><code>@formatjs/intl-localematcher</code>, <code>negotiator</code></td><td>Suggesting the visitor's language (as in the Next.js guide)</td><td>Language banner</td></tr>
+          <tr><td>Built into the browser</td><td>Intl (numbers, currency, dates, plurals), Web Workers (timetable solver), Canvas (favicons, safe zones), Web Speech API (teleprompter V2)</td><td>Many</td></tr>
+          <tr><td>Already in the project</td><td><code>zod</code>, <code>@upstash/ratelimit</code>, <code>@upstash/redis</code>, <code>next/og</code>, <code>lucide-react</code></td><td>Validation, rate limits, images, icons</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="stack">
+      <h3>Official data sources</h3>
+      <div class="table-wrap"><table class="wide">
+        <thead><tr><th>Country</th><th>Data</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><b>India</b></td><td>GST rates, HSN/SAC; TDS and income tax; EPF; ESI; MSME limits; e-invoice; UPI QR format; gratuity</td><td>CBIC GST portal and GST Council; Income Tax Department (Income-tax Act 2025); EPFO; ESIC; Ministry of MSME; e-invoice portal (IRP); NPCI UPI specifications; Payment of Gratuity Act</td></tr>
+          <tr><td><b>United States</b></td><td>Sales tax; paycheck withholding</td><td>Each state's revenue department, with the Tax Foundation's yearly table as a cross-check; IRS Publication 15-T</td></tr>
+          <tr><td><b>United Kingdom</b></td><td>VAT; income tax and National Insurance; late payment</td><td>GOV.UK and HMRC rates pages; Late Payment of Commercial Debts Act</td></tr>
+          <tr><td><b>Canada</b></td><td>GST/HST; QST; payroll deductions</td><td>Canada Revenue Agency; Revenu Québec</td></tr>
+          <tr><td><b>Australia</b></td><td>GST; PAYG withholding; ABN</td><td>Australian Taxation Office; ABN Lookup</td></tr>
+          <tr><td><b>UAE</b></td><td>VAT and TRN; gratuity; e-invoicing dates</td><td>Federal Tax Authority; Ministry of Human Resources and Emiratisation and the UAE Labour Law; Ministry of Finance decisions</td></tr>
+          <tr><td><b>Saudi Arabia</b></td><td>VAT; e-invoicing QR format; end-of-service</td><td>ZATCA (FATOORA technical specifications); Ministry of Human Resources and the Labor Law</td></tr>
+          <tr><td><b>European Union</b></td><td>VAT rates; VAT number checks; e-invoicing mandates</td><td>European Commission (Taxes in Europe Database, VIES); national tax authorities (DGFiP in France, KSeF in Poland, BMF in Germany)</td></tr>
+          <tr><td><b>Germany</b></td><td>Wage tax</td><td>BMF's yearly official wage-tax calculation flowchart (Programmablaufplan)</td></tr>
+          <tr><td><b>France</b></td><td>Social contributions; TVA; severance</td><td>URSSAF; impots.gouv.fr; service-public.fr</td></tr>
+          <tr><td><b>Japan</b></td><td>Consumption tax; qualified invoice issuers</td><td>National Tax Agency, including its invoice-issuer publication site</td></tr>
+          <tr><td><b>Russia</b></td><td>VAT; INN; bank codes</td><td>Federal Tax Service (nalog.gov.ru); Tax Code article 164 as amended by Federal Law 425-FZ; Bank of Russia BIC directory</td></tr>
+          <tr><td><b>Brazil</b></td><td>CPF/CNPJ check digits; INSS and IRRF; Pix QR</td><td>Receita Federal; Banco Central do Brasil (Pix specification)</td></tr>
+          <tr><td><b>Global</b></td><td>YouTube data; search guidelines; HS codes; currencies and formats</td><td>YouTube Data API documentation and Developer Policies; Google Search Central, Bing Webmaster and Yandex Webmaster guidelines; World Customs Organization; ISO 3166 and 4217 and CLDR through the browser's Intl APIs</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="two">
+      <div class="stack prose">
+        <h3>Content and creative materials</h3>
+        <ul class="plain">
+          <li><b>Page copy:</b> about 900 words per tool (answer box, how it works, formula, worked example, FAQs), about 57,600 words for 64 tools in English.</li>
+          <li><b>FAQs:</b> 6–10 per tool, about 500 in total, from real autocomplete questions in each market.</li>
+          <li><b>Worked examples:</b> 2–3 per tool with real numbers; rewritten, not translated, for each country.</li>
+          <li><b>Glossary:</b> about 150 fixed terms per language.</li>
+          <li><b>Interface text:</b> about 3,000 words shared by all tools, per language.</li>
+          <li><b>Templates:</b> about 60 designs, made once and reused across languages.</li>
+          <li><b>Sample data:</b> clearly fictional sample businesses per country with valid-format tax numbers.</li>
+          <li><b>Creator data:</b> RPM, rates and posting times from your network, with consent, anonymised.</li>
+          <li><b>Reviewer profiles:</b> name, photo, credentials and LinkedIn link for each expert reviewer.</li>
+        </ul>
+      </div>
+      <div class="stack prose">
+        <h3>Legal and trust</h3>
+        <ul class="plain">
+          <li>A disclaimer on tax, payroll and legal tools: results are estimates, check with a professional.</li>
+          <li>Terms of use for the tools and an updated privacy policy covering browser storage and analytics.</li>
+          <li>Cookie consent for the EU and UK (your consent banner exists); an Impressum for German pages.</li>
+          <li>No personal data collected on Russian pages unless it is stored in Russia (152-FZ).</li>
+          <li>Consent text on lead forms for the UAE and Saudi PDPL, GDPR and India's DPDP Act.</li>
+          <li>YouTube API Services terms: show attribution and refresh or delete cached API data within the policy's limits (your 24-hour cache fits).</li>
+          <li>Use "YouTube", "UPI" and other brand names only to describe what a tool does; no logos that suggest endorsement.</li>
+          <li>An accessibility statement for the tools section.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h3>Translation volume by language</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Language</th><th>Phase</th><th class="num">Tools translated</th><th class="num">Words (≈900 per tool + 3,000 interface)</th></tr></thead>
+        <tbody>
+          <tr><td>Hindi</td><td>1</td><td class="num">27</td><td class="num">≈27,300</td></tr>
+          <tr><td>Arabic</td><td>3</td><td class="num">35</td><td class="num">≈34,500</td></tr>
+          <tr><td>German</td><td>4</td><td class="num">33</td><td class="num">≈32,700</td></tr>
+          <tr><td>French</td><td>4</td><td class="num">33</td><td class="num">≈32,700</td></tr>
+          <tr><td>Spanish</td><td>4</td><td class="num">35</td><td class="num">≈34,500</td></tr>
+          <tr><td>Japanese</td><td>5</td><td class="num">30</td><td class="num">≈30,000</td></tr>
+          <tr><td>Russian</td><td>5</td><td class="num">30</td><td class="num">≈30,000</td></tr>
+          <tr><td>Portuguese (Brazil)</td><td>6</td><td class="num">30</td><td class="num">≈30,000</td></tr>
+          <tr><td>Indonesian</td><td>6</td><td class="num">27</td><td class="num">≈27,300</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td></td><td class="num">280</td><td class="num">≈279,000</td></tr></tfoot>
+      </table></div>
+      <p class="caption">Hindi covers Creator Studio (17) and ten GST tools. Every other language covers Creator Studio (17) and Website &amp; Marketing (10), plus that market's country tools. Country rule-pack pages are written fresh for each market, not translated.</p>
+    </div>
+
+    <div class="stack">
+      <h3>Budget and time at a glance</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+        <tbody>
+          <tr><td>Developer time</td><td>≈308 days: ≈15 months for one developer, ≈8 for two</td></tr>
+          <tr><td>English content</td><td>≈30 days</td></tr>
+          <tr><td>Native review</td><td>≈6–8 days per language, nine languages</td></tr>
+          <tr><td>Expert review</td><td>≈12–25 days in total across ≈25 rule packs</td></tr>
+          <tr><td>Design</td><td>≈12–15 days</td></tr>
+          <tr><td>Running cost</td><td>Vercel Pro $20 a month, plus $20 for the 10M-request tier once traffic passes ≈15K visits a month; APIs free within quota; optional AI ≈$3–10 per 10,000 uses; translation drafts under $5 per language</td></tr>
+          <tr><td>Maintenance</td><td>≈3–5 days a month once three or more markets are live</td></tr>
+        </tbody>
+      </table></div>
+      <p class="caption">People's rates vary by city and seniority, so costs are given in days. Multiply by your own day rates to get a budget.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sources">
+  <div class="wrap">
+    <div class="label">Sources &amp; method</div>
+    <h2>Where the numbers come from</h2>
+    <div class="two">
+      <div class="stack prose small">
+        <p><b>Search engine shares:</b> StatCounter, all platforms, October 2026, downloaded for 29 countries on 17 November 2026.</p>
+        <p><b>Measured volumes:</b> Ahrefs estimates from its public AhrefsTop pages (October 2026) for local tool and government sites in each country.</p>
+        <p><b>Estimated volumes:</b> Google Trends per country, 12 months to November 2026, scaled against a local keyword with a measured volume. Checks inside Australia, Germany and the US came out at 0.4–1.5× of measured figures.</p>
+        <p><b>Rules and dates:</b> checked against news and official-source summaries on 17 November 2026. Recheck every rate and date against the official source before a rule pack goes live.</p>
+        <p><b>Effort:</b> estimates for a developer who knows this codebase, including page content.</p>
+      </div>
+      <ol class="sources">
+        <li><a href="https://gs.statcounter.com/search-engine-market-share">StatCounter: search engine market share</a></li>
+        <li><a href="https://ahrefstop.com/websites">AhrefsTop: domain traffic and keywords</a></li>
+        <li><a href="https://trends.google.com/trends/">Google Trends</a></li>
+        <li><a href="https://sovos.com/regulatory-updates/vat/russia-vat-rate-raised-to-22/">Sovos: Russia VAT rate raised to 22%</a></li>
+        <li><a href="https://meduza.io/en/slides/what-s-changing-in-russia-in-2026">Meduza: what's changing in Russia in 2026</a></li>
+        <li><a href="https://www.grantthornton.ae/insights/articles2/e-invoicing-in-the-uae-legal-foundations-phased-rollout-and-strategic-implications/">Grant Thornton UAE: e-invoicing rollout</a></li>
+        <li><a href="https://www.fonoa.com/resources/blog/uae-national-electronic-invoicing-system-rollout">Fonoa: UAE national e-invoicing system</a></li>
+        <li><a href="https://www.spscommerce.com/community/articles/e-invoicing-mandates-in-europe-the-2026-business-guide">SPS Commerce: e-invoicing mandates in Europe, 2026</a></li>
+        <li><a href="https://www.taxually.com/blog/e-invoicing-mandates-by-country-2026">Taxually: e-invoicing mandates by country</a></li>
+        <li><a href="https://www.zoho.com/in/books/academy/taxes-and-compliance/income-tax-act-tds-tcs-updates-india.html">Zoho: TDS and TCS under the Income-tax Act, 2025</a></li>
+        <li><a href="https://newsonair.gov.in/govt-notifies-revised-criteria-for-classifying-msmes">News on AIR: revised MSME criteria</a></li>
+        <li><a href="https://datareportal.com/reports/digital-2026-global-overview-report">DataReportal: Digital 2026 global overview</a></li>
+        <li><a href="https://developers.google.com/search/docs/specialty/international/localized-versions">Google Search Central: localized versions and hreflang</a></li>
+        <li><a href="https://developers.google.com/search/docs/essentials/spam-policies">Google Search Central: spam policies</a></li>
+        <li><a href="https://www.indexnow.org/">IndexNow</a></li>
+        <li><a href="https://developers.google.com/youtube/v3/determine_quota_cost">YouTube Data API quota costs</a></li>
+        <li><a href="https://vercel.com/docs/plans/hobby">Vercel plans and limits</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap"><p class="small muted" style="margin:0">Prepared for Arcade Alliance Network, Lucknow · 17 November 2026 · Companion to <a href="free-tools-report.html">the free tools report</a>. Figures marked "Est." are estimates; "(m)" and "Measured" are Ahrefs figures.</p></div>
+</footer>
+</body>
+</html>

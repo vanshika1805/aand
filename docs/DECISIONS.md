@@ -805,3 +805,162 @@ If you want to change a decision, add a new entry that supersedes the old one.
 - Off-site matters most for AI answers ("best X company in Lucknow" answers cite directories, listicles, reviews and
   forums): Google Business reviews, Clutch/GoodFirms, directory listings and Bing indexing (ChatGPT search and Copilot
   use Bing; IndexNow, D-079 follow-up).
+
+### D-081 · Free tools platform (/tools)
+- Why: tools keep their clicks when AI Overviews answer informational searches, rank on young domains, and lead to
+  paid work (docs/seo/free-tools-report.html, free-tools-roadmap.html). No AI API keys: every tool works without one.
+- Structure: one page per tool at `/tools/{slug}`; five group hubs share the same route (`/tools/gst-tax-payroll`,
+  `/invoices-documents`, `/business-operations`, `/website-marketing`, `/creators`); `/tools` lists everything. Flat
+  tool URLs let a tool move groups without a redirect. Only built tools are listed — no "coming soon" pages.
+- Content: `src/content/tools/` (one record per page: title ≤ 60, description ≤ 160 — the build fails otherwise —
+  answer box, steps, formula, FAQs, related tools, CTA to the matching service or solution, sources, updated date).
+- Engines: `src/components/tools/impl/*`, loaded one chunk per page by `ToolLoader` (next/dynamic in a client
+  component, as the bundled lazy-loading guide requires). Calculators are server-rendered in a sample state; tools
+  that restore saved work from this device (document maker, teleprompter) render client-only with reserved height.
+- Document maker: one engine powers 10 pages — GST tax invoice, quotation, proforma, delivery challan, purchase
+  order, credit/debit note and cash memo (India, `gst.ts` rules) and invoice, estimate/quote and receipt (US and 8
+  other currencies, tax label by currency). Business profile + logo saved per market in localStorage; print/PDF via
+  `#print-root`.
+- Libraries added: `qrcode` (QR codes) and `jsbarcode` (barcodes), both MIT, loaded only on their tools.
+- Schema: `WebApplication` with a free offer per tool (`toolJsonLd`), FAQPage, BreadcrumbList; CollectionPage +
+  ItemList on hubs. Sitemap lists the hub, groups and tools; "Free tools" joins the header and footer.
+- Facts used and their sources are on each page (GST 2.0 slabs from 22 Sep 2025; MSME limits from 1 Apr 2025; EPF
+  8.25% for 2025-26; gratuity under the Payment of Gratuity Act and the Code on Social Security in force 21 Nov 2025).
+
+### D-082 · Free tools, batch 2 (26 pages, 19 engines)
+- Scope: everything on the roadmap that needs no API key and no figures we have not verified. Built: rent receipt,
+  salary slip, offer / experience / relieving letters, payment reminder (letter + email + WhatsApp), letterhead, fee
+  receipt, certificate (bulk), ID card (photo, QR, back side), report card, timetable; menu card and price list
+  (QR code), food cost, reorder point & EOQ, fuel cost (petrol/diesel, CNG, EV); favicon set (ICO/PNG/manifest ZIP),
+  schema markup (9 types), robots.txt (per-crawler AI controls) and llms.txt; YouTube monetization checker (current
+  YPP tiers + the doubled thresholds for new applicants from 1 Feb 2027), YouTube banner safe area, Reels/Shorts/
+  TikTok safe zones (transparent overlay PNG), Instagram grid planner & splitter (3:4 grid), creator media kit.
+- Shared document layer `src/components/tools/doc.tsx`: one organisation profile on this device (`aan-tools-org`)
+  reused by every document, three letterhead designs, `DocShell` (toolbar + editor + live preview), `Paper`.
+  Documents size text in em from `.doc-scale`, so print sets one size (10pt; 9.5pt for two-copy receipts).
+  Certificates and ID cards size text in container units (`cqi`) inside mm-sized wrappers, so the preview and the
+  printed page match; `printNode(node, mode, page)` adds a one-off `@page` rule (A4 landscape for certificates and
+  timetables). ID card backs print mirrored per row for long-edge duplex.
+- No new dependencies: ZIP (stored) and ICO writers are ~100 lines in `src/components/tools/zip.ts`; photos are
+  shrunk to small JPEGs before they are saved, so several fit in localStorage.
+- Facts and their sources: landlord PAN for HRA when rent exceeds ₹1 lakh a year; ₹1 revenue stamp on cash receipts
+  above ₹5,000; Code on Wages 2019 — wages within two working days of resignation; MSMED Act ss. 15–16 (45 days,
+  3× bank rate); Companies Act s. 12 (letterhead particulars); PF 12% with the ₹15,000 ceiling, ESI 0.75% up to
+  ₹21,000; YPP thresholds (YouTube, Aug 2026 announcement); YouTube banner 2560 × 1440 / safe 1546 × 423; Instagram
+  3:4 grid. Organic Reels/Shorts/TikTok margins are measured approximations and labelled as such; Meta's ad margins
+  (14 / 35 / 6%) are Meta's own.
+- `/llms.txt` now lists every free tool by group.
+
+### D-083 · Free tools, batch 3: tax and compliance (10 pages)
+- Built: income tax 2026-27 (new vs old regime), HRA exemption, CTC to in-hand, TDS rate finder (Income-tax Act,
+  2025), GST late fee & interest, GST due-date calendar (.ics export), e-invoice applicability (India); paycheck,
+  self-employment (1099) tax and sales tax by state (US). All sit in the "GST, Tax & Payroll" group.
+- Shared engines, unit-tested against hand-worked cases: `src/components/tools/tax/india.ts` (slabs, rebate and
+  marginal relief, surcharge with marginal relief, cess, HRA rule), `tax/gst-dates.ts` (due dates by scheme and
+  state), `tax/us.ts` (2026 brackets, standard deductions, FICA, QBI threshold) and `tax/us-states.ts` (sales tax).
+- Figures and sources (checked 18 Nov 2026): Budget 2026 kept the 2026-27 slabs (new regime 4/8/12/16/20/24 lakh;
+  ₹60,000 rebate to ₹12 lakh; ₹75,000 standard deduction); Income-tax Rules, 2026 (notified 20 Mar 2026) make
+  Bengaluru, Hyderabad, Pune and Ahmedabad 50% HRA cities alongside the four metros; TDS from 1 Apr 2026 under
+  ss. 392/393 — rates compiled from three published 2026-27 charts where they agree (disputed rows left out of the
+  new-reference detail); GST late fees per Notifications 19/2021, 20/2021, 07/2023; e-invoice ₹5 crore (Notification
+  10/2023) and the 30-day IRP limit at ₹10 crore from 1 Apr 2025; US 2026 brackets and standard deductions (IRS
+  IR-2025-103 / Rev. Proc. 2025-32 via Tax Foundation), Social Security wage base $184,500 (SSA, Oct 2025), QBI
+  threshold $201,775 / $403,500, sales tax rates as of 1 Jan 2026 (Tax Foundation).
+- Not built yet: HSN/SAC finder (needs the official HSN master and GST 2.0 rate schedule as data), PageSpeed and
+  YouTube API tools (need keys), and tools that need the owner's own rates.
+
+### D-084 · HSN & SAC code finder and chapter pages
+- Data: the GST portal's HSN/SAC master (tutorial.gst.gov.in/downloads/HSN_SAC.xlsx, downloaded 18 Nov 2026) —
+  21,928 HSN codes and 681 SAC codes — cleaned by scripts kept outside the repo (leading zeros restored on 5- and
+  7-digit codes, Excel line-break artefacts and "~" hierarchy paths removed, all-capitals text in sentence case).
+  Stored in `src/content/tools/data/hsn-sac.json` (1.5 MB) plus a small chapter index `hsn-chapters.ts`.
+- The JSON is read from disk at build time (`src/content/tools/hsn.ts`), never imported, so it stays out of client
+  bundles and the type checker. `/data/hsn-sac.json` is a static route (≈250 KB gzipped, `noindex`) that the
+  finder downloads when it opens; search runs in the browser with everyday synonyms (mobile → cellular, laptop →
+  portable data processing machines, LED bulb → LED lamps…), digits search and parent-path context.
+- SEO pages: `/tools/hsn-code-finder/chapter-NN` for the 97 live chapters (77 is reserved) and
+  `/tools/hsn-code-finder/sac-codes`, via `app/tools/[slug]/[sub]` (static params only for this tool). Code lists
+  are rendered as one escaped HTML string per heading: as React elements every row was sent twice with its element
+  structure, which made chapter 84 1.44 MB; now 829 KB (114 KB gzipped).
+- No GST rates are shown per code: the list has none, and rates since GST 2.0 depend on exact descriptions. The
+  finder links to CBIC's rate list and the GST calculator instead.
+
+### D-085 · Free tools backed by Google APIs (4 pages)
+- YouTube tag extractor, channel ID finder and comment picker use the existing `YOUTUBE_API_KEY` through
+  `/api/tools/youtube` (`src/lib/youtube-tools.ts`, server-only like D-009). Inputs are parsed and validated first
+  (`src/lib/youtube-url.ts`), cross-site browser calls are refused, fetches are cached (1 h; comments 5 min) and the
+  route sets CDN `s-maxage`. Quota: 1 unit per video or channel lookup, up to 30 units for 3,000 comments — the
+  tag and channel pages auto-load one cached sample; the comment picker never auto-loads. Winners are drawn with
+  `crypto.getRandomValues` in the browser.
+- Website speed & SEO checker runs Google PageSpeed Insights through `/api/tools/pagespeed` (maxDuration 60 s,
+  report trimmed from ~1–2 MB to what the page shows, CDN-cached 30 min per URL). The YouTube key is not enabled
+  for PageSpeed (403) and the keyless quota was exhausted when tested (429), so the tool needs `PAGESPEED_API_KEY`
+  (documented in .env.example) to work reliably; without it, it shows a clear "limit used up" message.
+
+### D-086 · Free tools: palette, MSME interest, construction cost, YouTube earnings (4 pages)
+- Colour palette generator: 50–950 scale built in OKLCH (gamut-clamped to sRGB), OKLCH harmonies, random palette
+  with locks; HEX/RGB/HSL/OKLCH, WCAG contrast on white and black; CSS, Tailwind v4 `@theme`, SCSS, JSON export.
+- MSME delayed-payment interest: MSMED Act ss. 15–16 (45-day cap, 15 days without a written agreement), compound
+  interest with monthly rests at 3 × the RBI bank rate — 5.75% since the RBI's 7 Oct 2026 policy, so 17.25%;
+  editable for future changes. Client-only (starts from today's date).
+- House construction cost (India): area × rate per sq ft by quality (editable 2026 defaults) plus thumb-rule
+  material quantities (per sq ft: cement 0.4 bag, steel 4 kg, sand 0.816 cft, aggregate 0.608 cft, bricks 8) at the
+  visitor's rates. Labelled as planning estimates, not a structural design.
+- YouTube earnings: views × RPM, from the creator's own RPM or an audience mix with editable, commonly reported RPM
+  ranges (creator- and industry-reported, wide variance, stated as such); official shares: 55% long-form, 45% Shorts.
+- Not built, by design: the website/app cost estimator — service prices are deliberately hidden (D-043), so it
+  waits for the owner's prices. Influencer-rate and privacy-policy tools also wait for owner data and legal review.
+
+### D-087 · Free tools for the US, UK, Canada, UAE and Australia (10 pages) and international SEO
+- Goal: rank the tools in high-spending markets, not only India. Ten country pages target each market's biggest
+  search for its job: VAT calculator (UK default, 17 countries), UAE VAT, Australian GST (also NZ and Singapore),
+  Canadian sales tax (GST/HST/PST/QST by province), UAE end-of-service gratuity (Federal Decree-Law 33/2021),
+  UK take-home pay 2026/27 (England, Wales and NI — Scotland's bands differ and are not modelled), and local
+  invoice pages for the UK, UAE ("TAX INVOICE", TRN), Canada and Australia ("TAX INVOICE", ABN). Records live in
+  `src/content/tools/list-intl.ts`; engines in `VatCalculator`, `CanadaSalesTax`, `UaeGratuity`, `UkSalary`.
+- The invoice pages reuse the document maker with a `locale` (currency, tax rate, sample business and title; each
+  keeps its own saved draft). Canadian invoices pick the customer's province and add PST, RST or QST as a second
+  tax line on the pre-tax amount. "TAX INVOICE" changes to "INVOICE" at a 0% rate, for unregistered sellers.
+- Figures checked against official or primary sources on 19 Nov 2026 and cited on each page, including three
+  recent changes: Germany's 7% restaurant-food rate (1 Jan 2026), Ireland's 9% food-and-catering rate (1 Jul 2026)
+  and UAE e-invoicing (mandatory from 1 Jan 2027 for revenue of AED 50 million or more, 1 Jul 2027 for the rest).
+- `ToolMarket` gains UK, CA, AE and AU. The WebApplication schema now takes its currency and `areaServed` from the
+  market (worldwide tools have no `areaServed`) and lists the steps as `featureList`. The worldwide invoice,
+  estimate, receipt and hourly-pay tools move from US to Global so they don't claim to serve only the US.
+- Global tools are localised: they render in USD with US units for crawlers and first paint, then switch to the
+  visitor's currency, units or sample (timezone-based `guessLocale()` in kit.tsx, one animation frame after load —
+  discount, margin, hourly pay, food cost, reorder, fuel cost, YouTube earnings). Their worked examples now lead
+  with dollars and miles.
+- Internal linking: a "Tools by country" section on /tools; a "More free tools for …" row on country tool pages;
+  free tools listed on each /locations country page; a full-width "Free tools" row in the sitewide footer (the
+  two tool links moved out of Company). The tax group is renamed "Tax & Payroll" since it is no longer India-only.
+
+### D-088 · Security review and fixes; tools directory and per-country search research
+- Next.js 16.3.8 had five published advisories (two critical RCEs — image optimisation with SVG, `use cache` typed
+  arrays; a high-severity Server Actions DoS, which this site's forms are exposed to; two moderate cache leaks). All
+  are fixed in 16.4.5+, so the project moves to `next` and `eslint-config-next` 16.4.6. `pnpm audit --prod` is now
+  clean. One moderate advisory remains in dev-only lint tooling (minimatch under typescript-eslint); it never ships
+  to the site, and forcing minimatch 11 under a package that asks for 10 could break linting — revisit when
+  typescript-eslint updates.
+- The free tools' API routes now limit each visitor (`src/lib/tool-rate-limit.ts`): 60 YouTube lookups, 8 comment
+  draws and 10 PageSpeed tests per 10 minutes, with `429` + `Retry-After`. Upstash Redis when configured (shared by
+  all instances), otherwise an in-memory window per instance. CDN-cached responses never count. Without this, a
+  script could empty the YouTube quota (which also feeds the creator stats) or keep 60-second PageSpeed functions busy.
+- Optional `YOUTUBE_TOOLS_API_KEY` gives the tools their own quota; falls back to `YOUTUBE_API_KEY`.
+- Headers: added a CSP with only non-breaking rules (`frame-ancestors 'self'; object-src 'none'; base-uri 'self';
+  form-action 'self'` — scripts and styles are untouched because the pages use inline JSON-LD and Next's inline
+  bootstrap), HSTS (2 years, no `includeSubDomains`/`preload` so no subdomain is locked to HTTPS by surprise),
+  `Cross-Origin-Opener-Policy: same-origin`, and `payment=()`/`usb=()` in Permissions-Policy.
+- Bugs fixed: a malformed `/solutions#…` link threw inside an effect and could crash the page; `/thank-you?type=…`
+  fired a GA `generate_lead` for any value and on every refresh (fake conversions), and `type=constructor` matched an
+  object property. Docs: the form rate limit is 5 per 10 minutes (the .env example said per minute);
+  `INDEXNOW_KEY`, `PAGESPEED_API_KEY` and `YOUTUBE_TOOLS_API_KEY` added to the deployment guide.
+- Reviewed and found sound: form validation (Zod), honeypot and timing check, escaped email HTML, Discord mentions
+  off and Markdown escaped, server-only secrets, no secret in `NEXT_PUBLIC_*`, JSON-LD `<` escaping, QR SVGs without
+  visitor text, tool links limited to fixed https destinations, guarded localStorage parsing.
+- Still open, needs the owner: Upstash variables in production (forms have no rate limit without them) and
+  `PAGESPEED_API_KEY` (the keyless quota is exhausted, so the speed checker fails).
+- `docs/seo/tools-directory.html`: every tool with a direct link (local or live), its details and search demand,
+  plus the most-searched tools per country and the biggest buildable gaps. Generated from the tool records; demand
+  is Ahrefs-measured where available, otherwise Google Trends scaled to a measured keyword in the same country and
+  cross-checked against a second one (US, UK, Canada and UAE checks within 15–25%; Australia within 1.5×).

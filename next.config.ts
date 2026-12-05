@@ -17,11 +17,19 @@ const redirects = [
   { source: '/blog/website-development-trends-2025', destination: '/blog/website-development-trends' },
 ];
 
+/**
+ * Security headers (D-088). The CSP sets only the rules that can't break the site — no framing by other sites, no
+ * plugins, no <base> hijacking, forms post only to this site. Scripts and styles are left to the defaults because
+ * the pages use inline JSON-LD and Next's inline bootstrap; HSTS is browser-ignored on http://localhost.
+ */
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()' },
+  { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000' },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()' },
 ];
 
 const nextConfig: NextConfig = {

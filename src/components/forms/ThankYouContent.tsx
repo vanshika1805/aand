@@ -13,12 +13,19 @@ const copy: Record<string, { title: string; text: string }> = {
 
 /** Type-specific message + GA4 `generate_lead` conversion event. */
 export function ThankYouContent() {
-  const type = useSearchParams().get('type') ?? 'contact';
-  const content = copy[type] ?? copy.contact!;
+  const raw = useSearchParams().get('type') ?? 'contact';
+  const known = Object.hasOwn(copy, raw);
+  const type = known ? raw : 'contact';
+  const content = copy[type]!;
 
+  // D-088: count a lead only for a real form type, and not again when the visitor refreshes the page —
+  // otherwise /thank-you?type=anything (or a reload) adds fake conversions to Analytics.
   useEffect(() => {
+    if (!known) return;
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (nav?.type === 'reload') return;
     trackEvent('generate_lead', { form_type: type });
-  }, [type]);
+  }, [known, type]);
 
   return (
     <>

@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AAN Free Tools Plan</title>
+<meta name="description" content="Fourteen free tools for arcadealliancenetwork.com, ranked by India search demand, competition, build effort and running cost, with a four-wave roadmap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@1&display=swap">
+<style>
+/* Layout: one reading column (≈68ch prose, 1040px for tables/charts) on warm white; sand bands mark data sections. AAN brand tokens. */
+:root {
+  --bg: #FAF9F6;
+  --surface: #FFFFFF;
+  --sand: #F3F1EB;
+  --fg: #0E0E12;
+  --fg-2: #4A4A52;
+  --fg-3: #63636B;
+  --line: rgba(14, 14, 18, 0.10);
+  --line-2: rgba(14, 14, 18, 0.20);
+  --accent: #00AEEF;
+  --accent-ink: #006A94;
+  --mark: #006A94;
+  --mark-wash: rgba(0, 106, 148, 0.10);
+  --pill: rgba(0, 174, 239, 0.13);
+  --tip-bg: #0E0E12;
+  --tip-fg: #F5F5F2;
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --measure: 68ch;
+  --wide: 1040px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #08080B; --surface: #0D0D11; --sand: #111116; --fg: #F5F5F2; --fg-2: #B3B3BB; --fg-3: #8A8A94;
+    --line: rgba(255, 255, 255, 0.10); --line-2: rgba(255, 255, 255, 0.20); --accent: #00AEEF; --accent-ink: #4CC6F4;
+    --mark: #119FD9; --mark-wash: rgba(17, 159, 217, 0.13); --pill: rgba(0, 174, 239, 0.18); --tip-bg: #F5F5F2; --tip-fg: #0E0E12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #08080B; --surface: #0D0D11; --sand: #111116; --fg: #F5F5F2; --fg-2: #B3B3BB; --fg-3: #8A8A94;
+  --line: rgba(255, 255, 255, 0.10); --line-2: rgba(255, 255, 255, 0.20); --accent: #00AEEF; --accent-ink: #4CC6F4;
+  --mark: #119FD9; --mark-wash: rgba(17, 159, 217, 0.13); --pill: rgba(0, 174, 239, 0.18); --tip-bg: #F5F5F2; --tip-fg: #0E0E12;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.band { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: clamp(40px, 6vw, 72px); border-top: 1px solid var(--line); }
+.band.sand { background: var(--sand); }
+.wrap { max-width: var(--wide); margin-inline: auto; display: flex; flex-direction: column; gap: 20px; }
+.prose { max-width: var(--measure); }
+.prose p, .prose ul, .prose ol { margin: 0; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+
+.label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); font-stretch: 80%; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 6.4vw, 4.6rem); line-height: 0.95; letter-spacing: -0.045em; font-weight: 800; font-stretch: 108%; }
+h1 em, h2 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; font-stretch: normal; color: var(--accent-ink); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1; letter-spacing: -0.04em; font-weight: 750; }
+h3 { font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 650; }
+.lead { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--fg-2); max-width: 60ch; margin: 0; }
+.muted { color: var(--fg-3); }
+.small { font-size: 0.9rem; line-height: 1.55; }
+
+/* Hero */
+.hero { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: clamp(36px, 6vw, 80px) clamp(28px, 4vw, 48px); }
+.hero .wrap { gap: 22px; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tile .v { font-size: clamp(2rem, 3.4vw, 2.7rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1; }
+.tile .k { font-size: 0.9rem; line-height: 1.45; color: var(--fg-2); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.toc a { font-size: 0.85rem; text-decoration: none; color: var(--fg-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 5px 12px; }
+.toc a:hover { color: var(--fg); border-color: var(--fg-3); }
+
+/* Lists */
+.findings { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0; counter-reset: f; }
+.findings li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); counter-increment: f; }
+.findings li:last-child { border-bottom: 1px solid var(--line); }
+.findings li::before { content: counter(f); font-weight: 700; color: var(--accent-ink); font-size: 1.05rem; padding-top: 1px; }
+.findings b { font-weight: 650; }
+ul.plain { padding-left: 1.1rem; display: flex; flex-direction: column; gap: 6px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; line-height: 1.45; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--fg-3); white-space: nowrap; background: var(--surface); }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.nowrap { white-space: nowrap; }
+td b { font-weight: 650; }
+tfoot td { font-weight: 650; border-top: 1px solid var(--line-2); border-bottom: 0; }
+.caption { font-size: 0.85rem; color: var(--fg-3); line-height: 1.5; max-width: 80ch; }
+
+.pill { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 1px 8px; vertical-align: 1px; white-space: nowrap; }
+.pill.m { background: var(--pill); color: var(--accent-ink); }
+.pill.e { border: 1px solid var(--line-2); color: var(--fg-2); }
+.pill.b { border: 1px dashed var(--line-2); color: var(--fg-3); }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { font-size: 0.82rem; line-height: 1.3; padding: 4px 10px; border-radius: 999px; background: var(--sand); border: 1px solid var(--line); }
+.group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.group-head .meta { font-size: 0.85rem; color: var(--fg-3); }
+.card.wide { grid-column: 1 / -1; }
+table.ideas { min-width: 820px; }
+table.ideas td:first-child, table.ideas th:first-child { width: 2.6rem; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+table.ideas td:nth-child(2) { min-width: 190px; }
+table.ideas td:nth-child(3) { min-width: 200px; }
+table.ideas td:last-child { min-width: 240px; color: var(--fg-2); }
+.wave { display: inline-block; font-size: 0.75rem; font-weight: 650; border-radius: 6px; padding: 1px 7px; background: var(--sand); border: 1px solid var(--line); white-space: nowrap; }
+
+/* Market facts */
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fact .v { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.fact p { margin: 0; font-size: 0.93rem; line-height: 1.5; color: var(--fg-2); }
+.fact .src { font-size: 0.8rem; color: var(--fg-3); margin-top: auto; }
+
+/* Bar chart */
+.chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 2.5vw, 26px); display: flex; flex-direction: column; gap: 14px; }
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; align-items: baseline; }
+.chart-head h3 { font-size: 1.1rem; }
+.bars { display: flex; flex-direction: column; gap: 6px; position: relative; }
+.bar-row { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); gap: 14px; align-items: center; min-height: 30px; border-radius: 6px; outline-offset: 2px; }
+.bar-row .name { font-size: 0.9rem; line-height: 1.25; color: var(--fg); }
+.track { position: relative; height: 30px; }
+.grid-line { position: absolute; top: -4px; bottom: -4px; width: 1px; background: var(--line); }
+.bar { position: absolute; left: 0; top: 7px; height: 16px; background: var(--mark); border-radius: 0 4px 4px 0; transition: filter 0.15s ease; }
+.bar-val { position: absolute; top: 4px; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--fg-2); white-space: nowrap; padding-left: 8px; }
+.bar-row:hover .bar, .bar-row:focus-visible .bar { filter: brightness(1.18); }
+.axis { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); gap: 14px; }
+.axis .ticks { position: relative; height: 18px; font-size: 0.75rem; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.axis .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.axis .ticks span:first-child { transform: none; }
+
+/* Line chart */
+.line-chart { width: 100%; position: relative; }
+.line-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.line-chart text { font-family: var(--font-sans); }
+
+.tooltip { position: fixed; z-index: 20; pointer-events: none; background: var(--tip-bg); color: var(--tip-fg); border-radius: 8px; padding: 8px 11px; font-size: 0.82rem; line-height: 1.4; max-width: 260px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); }
+.tooltip strong { display: block; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.tooltip .t2 { opacity: 0.75; }
+
+/* Tool notes */
+.waves { display: flex; flex-direction: column; gap: 28px; }
+.wave-block { display: flex; flex-direction: column; gap: 12px; }
+.wave-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.wave-head .meta { font-size: 0.9rem; color: var(--fg-3); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card h3 { font-size: 1.12rem; }
+.card .demand { font-size: 0.9rem; color: var(--fg-2); line-height: 1.5; }
+.card dl { margin: 0; display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 6px 12px; font-size: 0.9rem; line-height: 1.5; }
+.card dt { color: var(--fg-3); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; padding-top: 3px; }
+.card dd { margin: 0; color: var(--fg); }
+
+.two { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+details { border-top: 1px solid var(--line); padding-top: 10px; }
+summary { cursor: pointer; font-size: 0.9rem; color: var(--fg-2); }
+details .table-wrap { margin-top: 10px; max-height: 320px; overflow: auto; }
+
+.callout { border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; color: var(--fg-2); max-width: var(--measure); }
+.callout p { margin: 0; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.steps li { display: grid; grid-template-columns: minmax(130px, 190px) minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps .when { font-weight: 650; }
+.steps .when span { display: block; font-weight: 400; font-size: 0.85rem; color: var(--fg-3); }
+
+.sources { columns: 2; column-gap: 32px; font-size: 0.88rem; line-height: 1.5; padding-left: 1.1rem; margin: 0; }
+.sources li { break-inside: avoid; margin-bottom: 8px; }
+
+footer.band { padding-block: 28px 40px; }
+
+@media (max-width: 900px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .cards, .facts { grid-template-columns: minmax(0, 1fr); }
+  .bar-row, .axis { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .axis .spacer { display: none; }
+  .bar-row { padding-top: 4px; }
+  .steps li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .sources { columns: 1; }
+  .card dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .card dd { margin-bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="label">Arcade Alliance Network · Growth report · 17 November 2026 · Version 3: 64 tools in 5 groups</div>
+    <h1>Fourteen <em>free tools</em> that bring buyers and creators to your site</h1>
+    <p class="lead">Built from your codebase, your three business lines and search data for India pulled on 17 November 2026. Every tool here runs in the visitor's browser or on a free Google quota, reuses code you already have, and leads to a service you sell. Fifty more ideas follow, grouped by business line.</p>
+    <div class="tiles">
+      <div class="tile"><div class="v">1.40M</div><div class="k">Monthly searches in India for the 14 tools. 65% measured by Ahrefs, 35% estimated from Google Trends.</div></div>
+      <div class="tile"><div class="v">~35 days</div><div class="k">Developer time for all four waves. Wave 1 takes about 6.5 days.</div></div>
+      <div class="tile"><div class="v">₹0</div><div class="k">Cost per use. Tools run in the browser or on free YouTube and PageSpeed quotas.</div></div>
+      <div class="tile"><div class="v">−58%</div><div class="k">Clicks lost by the #1 article when Google shows an AI Overview. Tools keep their clicks because the work happens on your page.</div></div>
+    </div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#summary">Summary</a><a href="#business">Your business</a><a href="#market">Market</a><a href="#evidence">Evidence</a><a href="#demand">Demand</a><a href="#shortlist">Shortlist</a><a href="#tools">Tool notes</a><a href="#more">50 more ideas</a><a href="#groups">5 groups</a><a href="#timing">Timing</a><a href="#skip">What to skip</a><a href="#cost">Cost</a><a href="#template">Page template</a><a href="#projection">Projection</a><a href="#roadmap">Roadmap</a><a href="#method">Method &amp; sources</a><a href="free-tools-roadmap.html">Build roadmap →</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="summary">
+  <div class="wrap">
+    <div class="label">Summary</div>
+    <h2>What to build, in order</h2>
+    <ol class="findings prose" style="max-width: 78ch">
+      <li><div><b>Start with three tools that reuse code you already have.</b> A GST calculator, a set of invoice and quotation makers built on your existing GST invoice engine, and a YouTube thumbnail downloader with a feed preview. Together they cover about 559K monthly searches in India, take about 6.5 developer-days and cost nothing to run.</div></li>
+      <li><div><b>The creator side has the most measured demand and the weakest competition.</b> Hashtags (398K a month), thumbnail downloads (218K) and YouTube tags (116K) are all measured India volumes. The site ranking #1 for "youtube thumbnail download" has a Domain Rating of 34 and gets about 255K search visits a month.</div></li>
+      <li><div><b>The business side has the best buyers.</b> Masters India, a GST software vendor, gets about 803K search visits a month, 99% from India, and its top keywords are free GST lookup tools. That is the model for your billing, ERP and e-invoice solutions.</div></li>
+      <li><div><b>Two low-volume tools sell your highest-value work.</b> An influencer cost calculator backed by your 1,740+ creators (publish the data yearly as an India Creator Rate Card to earn press links), and a website speed and SEO checker that hands visitors a fix list.</div></li>
+      <li><div><b>Launch the rent receipt generator by 12 December.</b> Searches climb through December and peak in the first week of January at about 6× the mid-year level. Interest is down about half on last year, so give it one day of work and no more.</div></li>
+      <li><div><b>Fifty more ideas extend the list.</b> The strongest ten take about 14.5 days: a TDS section finder for the new Income-tax Act (people still search "194c" ≈69K times a month), a gratuity calculator (151K, measured), a barcode generator, payroll calculators, HR letters, certificates, a Google review link maker, YouTube size templates and a creator media kit. <a href="#more">See all 50</a>.</div></li>
+      <li><div><b>Organise all 64 into five groups,</b> one per kind of visitor: GST, Tax &amp; Payroll (≈1.13M searches), Invoices &amp; Documents (≈249K), Shop, School &amp; Site Tools (≈164K plus barcodes), Website &amp; Marketing (≈112K) and Creator Studio (≈920K). <a href="#groups">See the groups</a>.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band sand" id="business">
+  <div class="wrap">
+    <div class="label">Your business, as the site describes it</div>
+    <h2>Three lines of work, one free tool so far</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Business line</th><th>What you sell</th><th>Who buys</th><th>Proof on the site</th></tr></thead>
+        <tbody>
+          <tr><td><b>Development</b></td><td>Websites, apps, custom software and AI; 98 solutions with live demos (ERP, CRM, GST billing, POS, school, hospital, AI agents)</td><td>Indian SMBs, schools, hospitals, distributors; overseas firms outsourcing to India</td><td>780+ projects, 100+ clients</td></tr>
+          <tr><td><b>Creator marketing</b></td><td>Brand campaigns run through YouTube and Instagram creators</td><td>D2C, tech, gaming and fintech brands</td><td>1,740+ creators in touch, 100M+ combined subscribers; Samsung and Epomaker campaigns</td></tr>
+          <tr><td><b>Creator services</b></td><td>Video editing, thumbnails, scripts, UGC</td><td>YouTubers and Instagram creators</td><td>7 creator video reviews</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two">
+      <div class="stack prose">
+        <h3>What you already have that makes tools cheap</h3>
+        <ul class="plain">
+          <li><code>gst.ts</code>: state codes, GSTIN check, CGST/SGST/IGST split, amount in words, already on the GST 2.0 slabs (0, 3, 5, 18, 40%).</li>
+          <li>The GST invoice maker with print and PDF, live at <a href="https://arcadealliancenetwork.com/solutions/gst-billing-software">/solutions/gst-billing-software</a>, already marked up as a free <code>WebApplication</code>.</li>
+          <li>98 demo engines, a savings calculator, Upstash rate limiting, a server-side YouTube API key, the IndexNow script and the forms-to-Google-Sheets pipeline for leads.</li>
+          <li>First-party data nobody else has: rates and earnings across your creator network.</li>
+        </ul>
+      </div>
+      <div class="stack prose">
+        <h3>Gaps</h3>
+        <ul class="plain">
+          <li>The only free tool sits inside a solution page. There is no <code>/tools</code> hub and no "Free tools" item in the header; the footer link is the only way in.</li>
+          <li>The content plan relies on two blog posts a month. Informational articles are the pages losing the most clicks to AI Overviews.</li>
+          <li>The site is not yet in Ahrefs' traffic dataset, so authority is low. Single-purpose tools are among the few page types that rank on a young domain.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="market">
+  <div class="wrap">
+    <div class="label">Market needs in numbers</div>
+    <h2>Who is searching, and why now</h2>
+    <div class="facts">
+      <div class="fact"><div class="v">1.67 crore</div><p>Active GST taxpayers on 30 June 2026. Each one issues GST invoices, quotes and challans and checks GST rates.</p><div class="src">GSTN, nine-years-of-GST report</div></div>
+      <div class="fact"><div class="v">9+ crore</div><p>Enterprises registered on Udyam and the Udyam Assist platform by July 2026. Most are micro businesses without billing or HR software.</p><div class="src">Ministry of MSME, July 2026</div></div>
+      <div class="fact"><div class="v">5 · 18 · 40%</div><p>GST 2.0 slabs since 22 September 2025, replacing 5/12/18/28%. Calculators, rate lists and invoice templates made before then are out of date.</p><div class="src">56th GST Council meeting</div></div>
+      <div class="fact"><div class="v">2–2.5M</div><p>Active creators in India (1,000+ followers). Only 8–10% monetise effectively, so free growth tools get used heavily.</p><div class="src">BCG, May 2025</div></div>
+      <div class="fact"><div class="v">₹3,375 cr</div><p>EY's April 2024 projection for India's influencer marketing market in 2026. Other estimates run from ₹3,600 crore to ₹10,000 crore.</p><div class="src">EY &amp; Collective Artists Network</div></div>
+      <div class="fact"><div class="v">−58%</div><p>Click-through rate of the #1 result when an AI Overview shows, December 2025 against December 2023. Up from −34.5% in Ahrefs' April 2025 study.</p><div class="src">Ahrefs, February 2026 update</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="evidence">
+  <div class="wrap">
+    <div class="label">Evidence</div>
+    <h2>Sites that win search with free tools</h2>
+    <p class="prose muted">Ahrefs estimates for October 2026. "Search visits" is each site's total organic search traffic; the keyword is the tool search it ranks for.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Site</th><th>What it is</th><th class="num">Domain Rating</th><th class="num">Search visits / month</th><th>Tool keyword (country)</th><th class="num">Searches / month</th><th class="num">Rank</th></tr></thead>
+        <tbody>
+          <tr><td><b>mastersindia.co</b></td><td>GST software vendor</td><td class="num">45</td><td class="num">≈803K <span class="muted">(99% India)</span></td><td>know your gst (IN)</td><td class="num">31K</td><td class="num">#4</td></tr>
+          <tr><td><b>youtube-thumbnail-grabber.com</b></td><td>Single tool</td><td class="num">34</td><td class="num">≈255K</td><td>youtube thumbnail download (IN)</td><td class="num">102K</td><td class="num">#1</td></tr>
+          <tr><td><b>rapidtags.io</b></td><td>Single tool</td><td class="num">53</td><td class="num">≈196K <span class="muted">(75% India)</span></td><td>youtube tag generator (IN)</td><td class="num">47K</td><td class="num">#1</td></tr>
+          <tr><td><b>best-hashtags.com</b></td><td>Single tool</td><td class="num">70</td><td class="num">≈290K <span class="muted">(79% India)</span></td><td>instagram hashtags (IN)</td><td class="num">122K</td><td class="num">#1</td></tr>
+          <tr><td><b>youtubethumbnaildownloader.com</b></td><td>Single tool</td><td class="num">25</td><td class="num">≈84K</td><td>youtube thumbnail downloader (IN)</td><td class="num">11K</td><td class="num">#3</td></tr>
+          <tr><td><b>socialcounts.org</b></td><td>Single tool</td><td class="num">34</td><td class="num">≈34K <span class="muted">(61% India)</span></td><td>live subscriber count (IN)</td><td class="num">10K</td><td class="num">#1</td></tr>
+          <tr><td><b>cleartax.in</b></td><td>Tax software</td><td class="num">79</td><td class="num">≈4.6M</td><td>hsn code (IN)</td><td class="num">167K</td><td class="num">#1</td></tr>
+          <tr><td><b>invoice-generator.com</b></td><td>Single tool</td><td class="num">58</td><td class="num">≈750K</td><td>invoice generator (US)</td><td class="num">58K</td><td class="num">#1</td></tr>
+          <tr><td><b>shopify.com</b></td><td>E-commerce platform</td><td class="num">n/a</td><td class="num">≈11.2M</td><td>business name generator (US)</td><td class="num">113K</td><td class="num">#1</td></tr>
+          <tr><td><b>hubspot.com</b></td><td>CRM</td><td class="num">n/a</td><td class="num">≈4.5M</td><td>email signature (US)</td><td class="num">37K</td><td class="num">#1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">Two patterns: one-tool sites with modest authority (DR 25–53) hold #1 for six-figure India searches, and software companies (Masters India, ClearTax, Shopify, HubSpot) use free tools as their front door. n/a: Domain Rating not collected for those two domains.</p>
+  </div>
+</section>
+
+<section class="band" id="demand">
+  <div class="wrap">
+    <div class="label">Demand</div>
+    <h2>Monthly searches in India for each recommended tool</h2>
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>Searches per month, India, by tool</h3>
+        <span class="small muted"><span class="pill m">Measured</span> Ahrefs, Oct 2026 &nbsp; <span class="pill e">Est.</span> Google Trends, scaled</span>
+      </div>
+      <div class="bars" id="bars" role="list" aria-label="Monthly searches in India per tool"></div>
+      <div class="axis" aria-hidden="true"><div class="spacer"></div><div class="ticks" id="ticks"></div></div>
+    </div>
+    <p class="caption">Each figure adds up the main search phrases for that tool (for example, the thumbnail figure is 102K + 69K + 20K + 16K + 11K). Estimated figures can be off by up to 2×; see <a href="#method">Method</a>. The same numbers are in the shortlist table below.</p>
+  </div>
+</section>
+
+<section class="band sand" id="shortlist">
+  <div class="wrap">
+    <div class="label">Shortlist</div>
+    <h2>The 14 tools, scored</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tool</th><th>Wave</th><th class="num">Searches / month (India)</th><th>Leads to</th><th class="num">Effort</th><th>Running cost</th><th>Competition</th></tr></thead>
+        <tbody>
+          <tr><td><b>GST calculator</b></td><td><span class="wave">1</span></td><td class="num">≈246K <span class="pill e">Est.</span></td><td>GST billing, e-invoice, Tally integration</td><td class="num">1 day</td><td>₹0</td><td>High: finance portals (not measured)</td></tr>
+          <tr><td><b>Invoice, quotation, proforma, challan &amp; PO makers</b></td><td><span class="wave">1</span></td><td class="num">≈95K <span class="pill e">Est.</span></td><td>Billing software, payment reminders, ERP</td><td class="num">3 days</td><td>₹0</td><td>Medium: #1 in US is DR 58</td></tr>
+          <tr><td><b>YouTube thumbnail downloader + preview</b></td><td><span class="wave">1</span></td><td class="num">218K <span class="pill m">Measured</span></td><td>Thumbnail design, video editing</td><td class="num">1.5 days</td><td>₹0</td><td>Low: #1 is DR 34</td></tr>
+          <tr><td><b>Rent receipt generator</b></td><td><span class="wave">2</span></td><td class="num">≈25K <span class="pill e">Est.</span></td><td>Rental and PG software (weak link)</td><td class="num">1 day</td><td>₹0</td><td>Not measured</td></tr>
+          <tr><td><b>Salary slip generator</b></td><td><span class="wave">2</span></td><td class="num">≈46K <span class="pill e">Est.</span></td><td>HRMS &amp; payroll</td><td class="num">1.5 days</td><td>₹0</td><td>Not measured</td></tr>
+          <tr><td><b>UPI QR code generator</b></td><td><span class="wave">2</span></td><td class="num">≈26K <span class="pill e">Est.</span></td><td>POS, QR ordering, D2C apps</td><td class="num">1 day</td><td>₹0</td><td>Not measured</td></tr>
+          <tr><td><b>WhatsApp link generator</b></td><td><span class="wave">2</span></td><td class="num">≈4.7K <span class="pill e">Est.</span></td><td>WhatsApp AI agents</td><td class="num">0.5 day</td><td>₹0</td><td>Not measured</td></tr>
+          <tr><td><b>YouTube tag generator &amp; extractor</b></td><td><span class="wave">3</span></td><td class="num">116K <span class="pill m">Measured</span></td><td>Editing, organic growth</td><td class="num">2 days</td><td>₹0 (free API quota)</td><td>Medium: #1 is DR 53</td></tr>
+          <tr><td><b>Hashtag generator for Reels &amp; Shorts</b></td><td><span class="wave">3</span></td><td class="num">398K <span class="pill m">Measured</span></td><td>Social media, organic growth</td><td class="num">3 days</td><td>₹0</td><td>Hard: #1 is DR 70</td></tr>
+          <tr><td><b>YouTube earnings calculator (India)</b></td><td><span class="wave">3</span></td><td class="num">≈4.4K <span class="pill e">Est.</span></td><td>Creator network, growth services</td><td class="num">2 days</td><td>₹0 (free API quota)</td><td>Hard: Social Blade, DR 79</td></tr>
+          <tr><td><b>Influencer cost + engagement calculators</b></td><td><span class="wave">3</span></td><td class="num">&lt;1K <span class="pill e">Est.</span></td><td>Influencer marketing</td><td class="num">5 days</td><td>₹0</td><td>Low volume; sells the top service</td></tr>
+          <tr><td><b>Website speed &amp; SEO checker</b></td><td><span class="wave">4</span></td><td class="num">≈41K <span class="pill e">Est.</span></td><td>Web development</td><td class="num">4 days</td><td>₹0 (free API quota)</td><td>Hard: GTmetrix DR 90, Seoptimer DR 81</td></tr>
+          <tr><td><b>Website &amp; app cost estimator</b></td><td><span class="wave">4</span></td><td class="num">&lt;3K <span class="pill e">Est.</span></td><td>Web and app development</td><td class="num">2 days</td><td>₹0</td><td>Low volume; converts readers</td></tr>
+          <tr><td><b>HSN/SAC code &amp; GST rate finder</b></td><td><span class="wave">4</span></td><td class="num">179K <span class="pill m">Measured</span></td><td>GST billing, ERP</td><td class="num">6 days</td><td>₹0</td><td>Hard: ClearTax, DR 79</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total, plus 1 day for the /tools hub and page template</td><td></td><td class="num">≈1.40M</td><td></td><td class="num">34.5 days</td><td>₹0</td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <p class="caption">Effort is developer-days for someone who knows this codebase, including the written content on each page. Competition comes from the Domain Rating of the site ranking #1 (Ahrefs); "not measured" means no single-purpose competitor was found in the dataset.</p>
+  </div>
+</section>
+
+<section class="band" id="tools">
+  <div class="wrap">
+    <div class="label">Tool notes</div>
+    <h2>What each tool should do</h2>
+    <div class="waves">
+
+      <div class="wave-block">
+        <div class="wave-head"><h3>Wave 1 · reuse what exists</h3><span class="meta">≈559K searches · 6.5 days including the hub</span></div>
+        <div class="cards">
+          <article class="card">
+            <h3>GST calculator</h3>
+            <div class="demand">≈246K/month "gst calculator" family, India <span class="pill e">Est.</span></div>
+            <dl>
+              <dt>Build</dt><dd>Add or remove GST at 0, 3, 5, 18 and 40%; CGST + SGST or IGST split; GST-inclusive reverse calculation; worked examples. Logic is already in <code>gst.ts</code>.</dd>
+              <dt>Angle</dt><dd>Old rate vs new rate for items that moved from 12% to 5% and 28% to 18% on 22 Sep 2025.</dd>
+              <dt>Ranking</dt><dd>Finance portals hold the head term. Target "reverse GST calculator", "GST inclusive calculator" and "18% GST calculator" first.</dd>
+              <dt>Leads to</dt><dd>GST billing software, e-invoice software, Tally integration.</dd>
+            </dl>
+          </article>
+          <article class="card">
+            <h3>Invoice, quotation, proforma, delivery challan &amp; purchase order makers</h3>
+            <div class="demand">invoice generator ≈44–51K, quotation format ≈48K (India) <span class="pill e">Est.</span> · invoice generator 58K, invoice template 133K (US) <span class="pill m">Measured</span></div>
+            <dl>
+              <dt>Build</dt><dd>Five pages on the existing invoice engine, each with its own fields: validity date on quotes, "not a tax invoice" on proformas, vehicle and transporter on challans.</dd>
+              <dt>Angle</dt><dd>GST-correct, works in the browser, nothing uploaded.</dd>
+              <dt>Ranking</dt><dd>Medium. Zoho, Vyapar and Refrens compete in India.</dd>
+              <dt>Leads to</dt><dd>Billing software, invoicing with payment reminders, ERP.</dd>
+            </dl>
+          </article>
+          <article class="card">
+            <h3>YouTube thumbnail downloader + feed preview</h3>
+            <div class="demand">218K/month India: youtube thumbnail download 102K, thumbnail download 69K, thumbnail downloader 20K, thumbnail grabber 16K, youtube thumbnail downloader 11K <span class="pill m">Measured</span></div>
+            <dl>
+              <dt>Build</dt><dd>Paste a link to get every size from YouTube's public image URLs. Add a preview of the creator's own thumbnail in a mock home feed, search results and mobile view, light and dark, with title truncation.</dd>
+              <dt>Angle</dt><dd>The preview gives creators a reason to come back; the downloader brings the traffic. Add a note that thumbnails belong to their creators.</dd>
+              <dt>Cost</dt><dd>₹0. Images load from YouTube's servers, not yours.</dd>
+              <dt>Leads to</dt><dd>Thumbnail design, video editing.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+
+      <div class="wave-block">
+        <div class="wave-head"><h3>Wave 2 · documents and payments</h3><span class="meta">≈102K searches · 4 days</span></div>
+        <div class="cards">
+          <article class="card">
+            <h3>Rent receipt generator</h3>
+            <div class="demand">≈25K/month average, India; first week of January peaks at about 6× mid-year <span class="pill e">Est.</span></div>
+            <dl>
+              <dt>Build</dt><dd>Monthly receipts for a date range, landlord PAN field (asked for when yearly rent is above ₹1 lakh), PDF and print.</dd>
+              <dt>Why</dt><dd>One day of work for seasonal traffic and links from personal-finance blogs. Interest is down about half on last year, probably because more salaried people now file under the new tax regime, which has no HRA exemption.</dd>
+              <dt>Leads to</dt><dd>Rental and PG management software (a weak link).</dd>
+            </dl>
+          </article>
+          <article class="card">
+            <h3>Salary slip generator</h3>
+            <div class="demand">salary slip format ≈40–46K, salary slip generator ≈3.3K (India) <span class="pill e">Est.</span></div>
+            <dl>
+              <dt>Build</dt><dd>Earnings and deductions with PF, ESI and professional tax, net pay in words, logo, PDF. Reuses the invoice layout code.</dd>
+              <dt>Leads to</dt><dd>HRMS &amp; payroll software.</dd>
+            </dl>
+          </article>
+          <article class="card">
+            <h3>UPI QR code generator</h3>
+            <div class="demand">≈26K/month "upi qr code generator", India <span class="pill e">Est.</span></div>
+            <dl>
+              <dt>Build</dt><dd>UPI ID, payee name and optional fixed amount to a standard <code>upi://pay</code> link and QR, drawn in the browser, plus a printable counter standee with the shop name.</dd>
+              <dt>Why this one</dt><dd>The generic "qr code generator" (538K in the US) is held by DR 77+ sites. The UPI version is winnable and fits your POS work.</dd>
+              <dt>Leads to</dt><dd>Retail POS, QR ordering for restaurants, D2C apps.</dd>
+            </dl>
+          </article>
+          <article class="card">
+            <h3>WhatsApp link generator</h3>
+            <div class="demand">≈4.7K/month, India <span class="pill e">Est.</span></div>
+            <dl>
+              <dt>Build</dt><dd>Number plus prefilled message to a <code>wa.me</code> link and QR. Your site's WhatsApp button already does this.</dd>
+              <dt>Leads to</dt><dd>WhatsApp AI chatbot and sales agent.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+
+      <div class="wave-block">
+        <div class="wave-head"><h3>Wave 3 · creators and brands</h3><span class="meta">≈519K searches · 12 days</span></div>
+        <div class="cards">
+          <article class="card">
+            <h3>YouTube tag generator &amp; extractor</h3>
+            <div class="demand">116K/month India: tag generator 49K, youtube tag generator 47K, tags for youtube 20K <span class="pill m">Measured</span></div>
+            <dl>
+              <dt>Build</dt><dd>Extractor through YouTube Data API <code>videos.list</code> (1 quota unit per lookup, 10,000 free units a day, cached 24 hours). Generator combines the title's key phrases with curated niche sets.</dd>
+              <dt>Angle</dt><dd>Say on the page that YouTube treats tags as a minor signal and titles and thumbnails matter more, then link to those services.</dd>
+              <dt>Leads to</dt><dd>Editing, thumbnails, organic growth.</dd>
+            </dl>
+          </article>
+          <article class="card">
+            <h3>Hashtag generator for Reels &amp; Shorts</h3>
+            <div class="demand">398K/month India: instagram hashtags 122K, hashtags for instagram 92K, hashtag generator 72K, trending hashtags 62K, hashtags for instagram reels 50K <span class="pill m">Measured</span></div>
+            <dl>
+              <dt>Build</dt><dd>Curated sets by niche, city and language (gaming, tech, food, fashion, Lucknow, Hindi) with a copy button. No API. Refresh monthly.</dd>
+              <dt>Ranking</dt><dd>Hard for the head terms (#1 is DR 70). Indian niche and city sets are the opening.</dd>
+              <dt>Leads to</dt><dd>Social media marketing, organic growth.</dd>
+            </dl>
+          </article>
+          <article class="card">
+            <h3>YouTube earnings calculator (India)</h3>
+            <div class="demand">≈4.4K/month India <span class="pill e">Est.</span> · youtube money calculator 6K (US) <span class="pill m">Measured</span></div>
+            <dl>
+              <dt>Build</dt><dd>Daily views or a channel link gives an earnings range from Indian RPM ranges by niche, taken from your network's real numbers, anonymised.</dd>
+              <dt>Angle</dt><dd>First-party Indian data. Social Blade (DR 79) uses global averages.</dd>
+              <dt>Leads to</dt><dd>Joining your creator network, growth services.</dd>
+            </dl>
+          </article>
+          <article class="card">
+            <h3>Influencer cost calculator, engagement rate calculator &amp; India Creator Rate Card</h3>
+            <div class="demand">Under 1K/month for the tool phrases <span class="pill e">Est.</span>; instagram engagement rate calculator 3.2K (US) <span class="pill m">Measured</span></div>
+            <dl>
+              <dt>Build</dt><dd>A brand picks platform, niche, follower tier and deliverables and gets a price range from your network's rates. Add an engagement rate calculator (manual inputs).</dd>
+              <dt>Links</dt><dd>Publish the data once a year as the India Creator Rate Card and pitch it to exchange4media, Social Samosa and afaqs, which cover influencer market reports.</dd>
+              <dt>Leads to</dt><dd>Influencer marketing, your highest-value service.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+
+      <div class="wave-block">
+        <div class="wave-head"><h3>Wave 4 · lead magnets and the GST data hub</h3><span class="meta">≈223K searches · 12 days</span></div>
+        <div class="cards">
+          <article class="card">
+            <h3>Website speed &amp; SEO checker</h3>
+            <div class="demand">website speed test ≈41K (India) <span class="pill e">Est.</span> · website speed test 16K, seo audit 8.6K (US) <span class="pill m">Measured</span></div>
+            <dl>
+              <dt>Build</dt><dd>PageSpeed Insights API (25,000 free checks a day) plus on-page checks: title, meta description, H1, schema, robots, sitemap, llms.txt. Rate-limited with your existing Upstash setup.</dd>
+              <dt>Value</dt><dd>GTmetrix (DR 90) and Seoptimer (DR 81) will outrank it for a long time. The value is the "Send me the fix list" step, which collects web development leads.</dd>
+            </dl>
+          </article>
+          <article class="card">
+            <h3>Website &amp; app cost estimator</h3>
+            <div class="demand">Under 3K/month for the tool phrase <span class="pill e">Est.</span></div>
+            <dl>
+              <dt>Build</dt><dd>Page count, features, e-commerce, logins and apps give a price range. Embed it in your "website development cost in India" article.</dd>
+              <dt>Needs</dt><dd>Your price ranges. Prices are hidden on the site today (decision D-043).</dd>
+              <dt>Leads to</dt><dd>Web and app development enquiries.</dd>
+            </dl>
+          </article>
+          <article class="card">
+            <h3>HSN/SAC code &amp; GST rate finder</h3>
+            <div class="demand">179K/month India: hsn code 167K, sac code 12K <span class="pill m">Measured</span></div>
+            <dl>
+              <dt>Build</dt><dd>Searchable index of CBIC's HSN and SAC lists with GST 2.0 rates, and one page per chapter (about 100 pages), never one page per code. Show the source and a "rates verified on" date.</dd>
+              <dt>Risk</dt><dd>Accuracy. Re-check after every rate notification. ClearTax (DR 79) is #1, so expect slow gains on the head term and faster ones on chapter and product queries.</dd>
+              <dt>Leads to</dt><dd>GST billing software, ERP.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+
+      <div class="callout"><p><b>Optional, after wave 4:</b> AI title and description generators for YouTube (≈5.9K and ≈8K searches a month in India, estimated). On Claude Haiku 5.5 ($0.10 per million input tokens, $0.50 per million output) one generation costs about $0.0003–0.001, so 10,000 generations a month come to about $3–10. Rate-limit per visitor with Upstash.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="more">
+  <div class="wrap">
+    <div class="label">50 more ideas</div>
+    <h2>Fifty more tools, by business line</h2>
+    <p class="prose">These come after the four waves, or replace a wave item when one fits a client conversation better. Numbering continues from the 14 above. Every tool runs in the browser at ₹0 per use; three use the free YouTube API quota. India searches are Google Trends estimates unless marked <span class="pill m">Measured</span>. <span class="pill b">Broad</span> marks a short phrase whose Trends figure includes many related searches, so it overstates the tool's own demand.</p>
+
+    <div class="stack">
+      <h3>The ten to build first from this list</h3>
+      <ol class="findings" style="max-width: 82ch">
+        <li><div><b>#15 TDS rate chart with an old-to-new section finder.</b> Most non-salary TDS moved to Section 393 of the Income-tax Act, 2025 on 1 April 2026, yet people still search "194c" (≈69K a month) and "194j" (≈54K). "tds" alone gets 111K (measured). 1.5 days.</div></li>
+        <li><div><b>#24 Gratuity &amp; leave encashment calculator.</b> 151K searches a month, measured. ClearTax (DR 79) holds #1. Sits next to the salary slip generator. 1 day.</div></li>
+        <li><div><b>#34 Barcode generator &amp; label sheets.</b> 188K a month in the US (measured); the India figure is large but broad. Feeds POS, inventory and warehouse work. 2 days.</div></li>
+        <li><div><b>#25 EPF &amp; ESI calculator</b> (≈29K) and <b>#26 CTC to in-hand salary calculator</b> (≈25K). They share payroll rules with the salary slip generator. 2 days together.</div></li>
+        <li><div><b>#27–28 Offer, experience and relieving letter generators.</b> ≈20K and ≈19K a month. One template set on the invoice print engine. 2 days.</div></li>
+        <li><div><b>#39 Bulk certificate generator.</b> ≈40K a month. Paste a list of names and get one PDF each. Leads to e-learning and school software. 2 days.</div></li>
+        <li><div><b>#46 Google review link &amp; QR generator.</b> ≈26K a month. Every local business wants more reviews, and the tool opens conversations about local SEO and websites. 1 day.</div></li>
+        <li><div><b>#53 YouTube banner, thumbnail &amp; Shorts size templates.</b> ≈53K a month. Downloadable templates with safe areas, next to the thumbnail tools. 1 day.</div></li>
+        <li><div><b>#59 Creator media kit generator.</b> ≈28K a month. Creators fill in their stats and get a PDF, and you offer to add them to your network. 2 days.</div></li>
+      </ol>
+      <p class="small muted" style="margin:0">These ten tools take about 14.5 developer-days.</p>
+    </div>
+
+    <div class="stack">
+      <div class="wave-head"><h3>GST, tax &amp; compliance</h3><span class="meta">9 tools · 9.5 days · sells GST billing, e-invoice, ERP, payroll</span></div>
+      <div class="table-wrap">
+        <table class="ideas">
+          <thead><tr><th>#</th><th>Tool</th><th>Searches / month (India)</th><th>Leads to</th><th class="num">Effort</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>15</td><td><b>TDS rate chart &amp; old-to-new section finder</b></td><td>tds 111K <span class="pill m">Measured</span>; 194c ≈69K; 194j ≈54K; tds rate chart ≈24K</td><td>Billing, payroll, Tally integration</td><td class="num">1.5 d</td><td>Map 194C, 194J and the rest to Section 393 of the 2025 Act, with rates and thresholds.</td></tr>
+            <tr><td>16</td><td><b>GST due-date calendar</b></td><td>gst due date ≈51K</td><td>GST billing, ERP</td><td class="num">1 d</td><td>Add-to-calendar file for GSTR-1, 3B and 9. Update when dates are extended.</td></tr>
+            <tr><td>17</td><td><b>Income tax calculator, old vs new regime</b></td><td>income tax calculator ≈243K</td><td>Payroll &amp; HRMS</td><td class="num">2 d</td><td>Huge demand, led by ClearTax and the tax department. Target salary-band variants first.</td></tr>
+            <tr><td>18</td><td><b>HRA exemption calculator</b></td><td>hra calculator ≈22K</td><td>Payroll</td><td class="num">1 d</td><td>Same January season as the rent receipt generator; link the two.</td></tr>
+            <tr><td>19</td><td><b>GST late fee &amp; interest calculator</b></td><td>gst late fee ≈13K</td><td>GST billing</td><td class="num">1 d</td><td>Shows what filing late costs; the next step is automated filing reminders.</td></tr>
+            <tr><td>20</td><td><b>GSTIN validator &amp; decoder</b></td><td>gst number check ≈167K <span class="pill b">Broad</span></td><td>GST billing</td><td class="num">0.5 d</td><td>Checksum, state, PAN and entity type, from code you already have. Most searchers want the live record, so link the official search.</td></tr>
+            <tr><td>21</td><td><b>MSME classification checker</b></td><td>msme classification ≈12K</td><td>MSME software, content hub</td><td class="num">0.5 d</td><td>Limits raised from 1 April 2025: micro is up to ₹2.5 crore investment and ₹10 crore turnover.</td></tr>
+            <tr><td>22</td><td><b>E-invoice applicability checker</b></td><td>e invoice applicability ≈5.4K</td><td>E-invoice software</td><td class="num">1 d</td><td>Direct buyer intent: businesses above ₹5 crore turnover must e-invoice.</td></tr>
+            <tr><td>23</td><td><b>MSME 45-day payment &amp; interest calculator</b></td><td>msme interest calculator &lt;1K</td><td>Payment reminder software</td><td class="num">1 d</td><td>Low volume, high intent: paying micro and small suppliers late costs the buyer interest and the tax deduction for that year.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="wave-head"><h3>HR &amp; payroll</h3><span class="meta">5 tools · 5 days · sells HRMS &amp; payroll</span></div>
+      <div class="table-wrap">
+        <table class="ideas">
+          <thead><tr><th>#</th><th>Tool</th><th>Searches / month (India)</th><th>Leads to</th><th class="num">Effort</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>24</td><td><b>Gratuity &amp; leave encashment calculator</b></td><td>gratuity calculator 151K <span class="pill m">Measured</span>; leave encashment calculator ≈4K</td><td>HRMS &amp; payroll</td><td class="num">1 d</td><td>ClearTax (DR 79) is #1. The biggest measured HR search on this list.</td></tr>
+            <tr><td>25</td><td><b>EPF &amp; ESI calculator</b></td><td>epf calculator ≈29K; esi calculator &lt;1K</td><td>HRMS &amp; payroll</td><td class="num">1 d</td><td>epfindia.gov.in gets ≈32.7M search visits a month, a very large payroll audience.</td></tr>
+            <tr><td>26</td><td><b>CTC to in-hand salary calculator</b></td><td>in hand salary calculator ≈25K</td><td>HRMS &amp; payroll</td><td class="num">1 d</td><td>Uses the same PF, professional tax and income tax rules as #17 and #25.</td></tr>
+            <tr><td>27</td><td><b>Offer letter generator</b></td><td>offer letter format ≈20K</td><td>HRMS</td><td class="num">1 d</td><td>Fill a form, get a clean PDF from the invoice print engine.</td></tr>
+            <tr><td>28</td><td><b>Experience &amp; relieving letter generator</b></td><td>experience letter format ≈19K</td><td>HRMS</td><td class="num">1 d</td><td>Built with #27 as one template set.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="wave-head"><h3>Billing &amp; business documents</h3><span class="meta">5 tools · 3.5 days · sells billing, DMS, branding</span></div>
+      <div class="table-wrap">
+        <table class="ideas">
+          <thead><tr><th>#</th><th>Tool</th><th>Searches / month (India)</th><th>Leads to</th><th class="num">Effort</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>29</td><td><b>Price list &amp; rate list maker</b></td><td>price list format ≈19K</td><td>Distributor management, POS</td><td class="num">1 d</td><td>PDF plus a WhatsApp-ready image. Distributors send these every day.</td></tr>
+            <tr><td>30</td><td><b>Letterhead maker</b></td><td>letterhead format ≈20K</td><td>Branding &amp; design</td><td class="num">1 d</td><td>Competes with Canva; win on Indian details such as GSTIN, CIN and Udyam number.</td></tr>
+            <tr><td>31</td><td><b>Credit &amp; debit note generator</b></td><td>credit note format ≈3.1K</td><td>Billing software</td><td class="num">0.5 d</td><td>Same engine as the invoice maker.</td></tr>
+            <tr><td>32</td><td><b>Cash memo &amp; receipt maker</b></td><td>cash memo format ≈2.3K; receipt maker 13K (US) <span class="pill m">Measured</span></td><td>Billing, POS</td><td class="num">0.5 d</td><td>Same engine as the invoice maker.</td></tr>
+            <tr><td>33</td><td><b>Payment reminder message templates</b></td><td>&lt;1K</td><td>Payment reminder software</td><td class="num">0.5 d</td><td>Polite, firm and final versions for WhatsApp, SMS and email.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="wave-head"><h3>Retail, inventory &amp; restaurants</h3><span class="meta">5 tools · 5.5 days · sells POS, inventory, QR ordering</span></div>
+      <div class="table-wrap">
+        <table class="ideas">
+          <thead><tr><th>#</th><th>Tool</th><th>Searches / month (India)</th><th>Leads to</th><th class="num">Effort</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>34</td><td><b>Barcode generator &amp; label sheets</b></td><td>barcode generator 188K (US) <span class="pill m">Measured</span>; India ≈640K <span class="pill b">Broad</span></td><td>POS, inventory, WMS</td><td class="num">2 d</td><td>EAN-13 and Code 128 on A4 label layouts, made in the browser. The #2 site is DR 75.</td></tr>
+            <tr><td>35</td><td><b>Discount &amp; selling price calculator</b></td><td>discount calculator ≈24K</td><td>Retail POS</td><td class="num">0.5 d</td><td>Include GST-inclusive MRP and margin after discount.</td></tr>
+            <tr><td>36</td><td><b>Menu QR &amp; table tent maker</b></td><td>menu qr code ≈4K</td><td>QR ordering system</td><td class="num">1.5 d</td><td>QR for a menu the restaurant already hosts (PDF or Drive link) plus a printable table tent. No hosting on your side.</td></tr>
+            <tr><td>37</td><td><b>Food cost &amp; menu price calculator</b></td><td>food cost calculator ≈2K</td><td>Restaurant POS</td><td class="num">1 d</td><td>Plate cost to menu price at a target food-cost percentage.</td></tr>
+            <tr><td>38</td><td><b>Reorder level, safety stock &amp; EOQ calculator</b></td><td>eoq formula ≈2K; reorder level ≈1.5K</td><td>Inventory, WMS</td><td class="num">0.5 d</td><td>Students search these too; the worked example sells the inventory module.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="wave-head"><h3>Industry tools</h3><span class="meta">7 tools · 11 days · sells school, construction, fleet and e-learning software</span></div>
+      <div class="table-wrap">
+        <table class="ideas">
+          <thead><tr><th>#</th><th>Tool</th><th>Searches / month (India)</th><th>Leads to</th><th class="num">Effort</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>39</td><td><b>Bulk certificate generator</b></td><td>certificate generator ≈40K</td><td>E-learning, school ERP, events</td><td class="num">2 d</td><td>Paste names from a sheet, get one PDF each, all in the browser. certifier.io (DR 73) leads globally.</td></tr>
+            <tr><td>40</td><td><b>ID card maker (school, staff, visitor)</b></td><td>id card maker ≈30K</td><td>School ERP, HRMS, visitor management</td><td class="num">2 d</td><td>Bulk from a sheet with photos and a QR code. Competes with Canva on bulk and print layouts.</td></tr>
+            <tr><td>41</td><td><b>Construction cost &amp; material calculator</b></td><td>construction cost calculator ≈8.8K; brick calculator ≈5.6K</td><td>Construction ERP</td><td class="num">1.5 d</td><td>Cost per sq ft by finish level, plus bricks, cement and sand quantities.</td></tr>
+            <tr><td>42</td><td><b>Report card generator</b></td><td>report card format ≈6.8K</td><td>School ERP</td><td class="num">1.5 d</td><td>Marks to grades and a printable card for a whole class.</td></tr>
+            <tr><td>43</td><td><b>Fuel &amp; trip cost calculator</b></td><td>fuel cost calculator ≈11.9K</td><td>Fleet management</td><td class="num">0.5 d</td><td>Per trip and per month, for one vehicle or a fleet.</td></tr>
+            <tr><td>44</td><td><b>School timetable generator</b></td><td>timetable generator ≈1.5K</td><td>School ERP</td><td class="num">3 d</td><td>Low volume, very high intent: the people searching run schools.</td></tr>
+            <tr><td>45</td><td><b>Fee receipt generator</b></td><td>fee receipt format &lt;1K</td><td>School &amp; coaching software</td><td class="num">0.5 d</td><td>Same engine as the invoice maker.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="wave-head"><h3>Web, SEO &amp; AI search</h3><span class="meta">7 tools · 8.5 days · sells websites, SEO, branding</span></div>
+      <div class="table-wrap">
+        <table class="ideas">
+          <thead><tr><th>#</th><th>Tool</th><th>Searches / month (India)</th><th>Leads to</th><th class="num">Effort</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>46</td><td><b>Google review link &amp; QR generator</b></td><td>google review link ≈26K</td><td>Local SEO, Google Business Profile, websites</td><td class="num">1 d</td><td>Printable "Review us" card. Every local business client needs one.</td></tr>
+            <tr><td>47</td><td><b>UTM link builder</b></td><td>utm builder ≈10.7K</td><td>Digital marketing</td><td class="num">0.5 d</td><td>Presets for WhatsApp, Instagram and creator campaigns.</td></tr>
+            <tr><td>48</td><td><b>Favicon generator</b></td><td>favicon generator ≈9.9K</td><td>Web development</td><td class="num">1 d</td><td>One image to every icon size plus the HTML tags, in the browser.</td></tr>
+            <tr><td>49</td><td><b>Schema markup generator</b></td><td>schema markup generator ≈6.8K</td><td>Web development, SEO</td><td class="num">2 d</td><td>LocalBusiness, FAQ, Product and Organization. You already write this for your own site.</td></tr>
+            <tr><td>50</td><td><b>Privacy policy &amp; terms generator for Indian sites</b></td><td>privacy policy generator ≈8.6K</td><td>Web development</td><td class="num">2 d</td><td>Written for India's DPDP Act, 2023. Needs a lawyer's review and a "not legal advice" note.</td></tr>
+            <tr><td>51</td><td><b>Colour palette &amp; contrast checker</b></td><td>color palette generator 117K (US) <span class="pill m">Measured</span>; color contrast checker ≈1.7K</td><td>Branding &amp; design</td><td class="num">1.5 d</td><td>Coolors (DR 86) leads globally; the contrast check supports accessibility work.</td></tr>
+            <tr><td>52</td><td><b>llms.txt &amp; robots.txt generator</b></td><td>&lt;1K</td><td>Web development, AI search</td><td class="num">0.5 d</td><td>Shows off the AI-search setup your own site already has.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="wave-head"><h3>Creators &amp; brands</h3><span class="meta">12 tools · 12.5 days · sells editing, thumbnails, social media, influencer marketing</span></div>
+      <div class="table-wrap">
+        <table class="ideas">
+          <thead><tr><th>#</th><th>Tool</th><th>Searches / month (India)</th><th>Leads to</th><th class="num">Effort</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>53</td><td><b>YouTube banner, thumbnail &amp; Shorts size templates</b></td><td>youtube banner size ≈53K</td><td>Thumbnails, branding</td><td class="num">1 d</td><td>Downloadable templates with safe areas marked.</td></tr>
+            <tr><td>54</td><td><b>Online teleprompter</b></td><td>teleprompter ≈65K <span class="pill b">Broad</span></td><td>Script writing, video production</td><td class="num">1 d</td><td>Runs in the browser, with mirror mode and speed control.</td></tr>
+            <tr><td>55</td><td><b>Best time to post on Instagram in India</b></td><td>best time to post on instagram ≈55K</td><td>Social media marketing</td><td class="num">2 d</td><td>Built from your network's real posting data; refresh twice a year.</td></tr>
+            <tr><td>56</td><td><b>YouTube monetization tracker</b></td><td>youtube monetization ≈122K <span class="pill b">Broad</span></td><td>Growth services, editing</td><td class="num">1 d</td><td>Progress to 1,000 subscribers and 4,000 watch hours (or 10M Shorts views), and the daily pace needed.</td></tr>
+            <tr><td>57</td><td><b>YouTube channel ID finder</b></td><td>youtube channel id ≈35K</td><td>Creator tools hub</td><td class="num">0.5 d</td><td>One YouTube API unit per lookup.</td></tr>
+            <tr><td>58</td><td><b>Instagram grid planner</b></td><td>instagram grid ≈31K <span class="pill b">Broad</span></td><td>Social media management</td><td class="num">1.5 d</td><td>Drag photos into a three-column preview before posting.</td></tr>
+            <tr><td>59</td><td><b>Creator media kit generator</b></td><td>media kit ≈28K</td><td>Influencer marketing (creator side)</td><td class="num">2 d</td><td>Creators fill in their stats and get a PDF; offer to list them in your network.</td></tr>
+            <tr><td>60</td><td><b>Words-to-minutes script timer</b></td><td>words to minutes ≈9.5K</td><td>Script writing</td><td class="num">0.5 d</td><td>Reading speeds for Hindi and English.</td></tr>
+            <tr><td>61</td><td><b>Caption &amp; title character counter</b></td><td>character counter 216K (US) <span class="pill m">Measured</span></td><td>Social media, scripts</td><td class="num">0.5 d</td><td>Shows each platform's limit, such as 100 characters for YouTube titles and 2,200 for Instagram captions.</td></tr>
+            <tr><td>62</td><td><b>Reels &amp; Shorts safe-zone checker</b></td><td>instagram safe zone ≈2K</td><td>Video editing</td><td class="num">1 d</td><td>Upload a frame and see where buttons and captions will cover it.</td></tr>
+            <tr><td>63</td><td><b>YouTube comment picker for giveaways</b></td><td>youtube comment picker &lt;1K</td><td>Brand campaigns</td><td class="num">1 d</td><td>Brands run giveaways through creators. One API unit per 100 comments.</td></tr>
+            <tr><td>64</td><td><b>Creator invoice for brand deals</b></td><td>&lt;1K</td><td>Billing, creator services</td><td class="num">0.5 d</td><td>GST and TDS fields for creator payments, on the invoice engine.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="caption">All 50 together: about 55.5 developer-days and ₹0 per use. Effort is an estimate for someone who knows this codebase, including each page's written content.</p>
+  </div>
+</section>
+
+<section class="band" id="groups">
+  <div class="wrap">
+    <div class="label">Five tool groups</div>
+    <h2>All 64 tools in <em>five</em> groups</h2>
+    <p class="prose">Each group is one section of the "Free tools" menu and one hub page, aimed at one kind of visitor and linked to the services that visitor buys. Tool numbers match the tables above. Searches add up each tool's own phrases for India; tools marked Broad or measured only in the US are left out of the totals, so the figures are on the low side.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Group</th><th>Hub page</th><th class="num">Tools</th><th class="num">Searches / month (India)</th><th class="num">Effort</th><th>Sells</th><th>Build first</th></tr></thead>
+        <tbody>
+          <tr><td><b>GST, Tax &amp; Payroll</b></td><td><code>/tools/gst-tax-payroll</code></td><td class="num">14</td><td class="num">≈1.13M</td><td class="num">19.5 d</td><td>GST billing, e-invoice, Tally integration, HRMS &amp; payroll</td><td>#1 GST calculator, #24 gratuity calculator, #15 TDS section finder</td></tr>
+          <tr><td><b>Invoices &amp; Documents</b></td><td><code>/tools/invoices-documents</code></td><td class="num">11</td><td class="num">≈249K</td><td class="num">11.5 d</td><td>Billing software, payment reminders, HRMS</td><td>#2 invoice &amp; quotation makers, #5 salary slip, #4 rent receipt (by 12 Dec)</td></tr>
+          <tr><td><b>Shop, School &amp; Site Tools</b></td><td><code>/tools/business-operations</code></td><td class="num">12</td><td class="num">≈164K <span class="muted">+ barcode</span></td><td class="num">17 d</td><td>POS, inventory, QR ordering, school ERP, construction, fleet</td><td>#34 barcode generator, #39 certificate generator, #6 UPI QR</td></tr>
+          <tr><td><b>Website &amp; Marketing</b></td><td><code>/tools/website-marketing</code></td><td class="num">10</td><td class="num">≈112K</td><td class="num">15 d</td><td>Websites, SEO, branding, WhatsApp AI agents</td><td>#46 Google review link, #12 speed &amp; SEO checker</td></tr>
+          <tr><td><b>Creator Studio</b></td><td><code>/tools/creators</code></td><td class="num">17</td><td class="num">≈920K</td><td class="num">26 d</td><td>Editing, thumbnails, social media, influencer marketing</td><td>#3 thumbnail downloader &amp; preview, #8 tag generator, #9 hashtag generator</td></tr>
+        </tbody>
+        <tfoot><tr><td>All five</td><td></td><td class="num">64</td><td class="num">≈2.57M</td><td class="num">89 d</td><td></td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <p class="caption">"+ barcode": the barcode generator's India figure is Broad (≈640K) and is not in the total; it gets 188K searches a month in the US (measured). Effort excludes the one day for the /tools template.</p>
+
+    <div class="cards groups">
+      <article class="card">
+        <div class="group-head"><h3>GST, Tax &amp; Payroll</h3><span class="meta">14 tools · ≈1.13M searches · 19.5 days</span></div>
+        <p class="small" style="margin:0"><b>For</b> business owners, accountants and HR teams checking a rate, a deadline or a payout.</p>
+        <ul class="chips">
+          <li>#1 GST calculator</li><li>#14 HSN/SAC &amp; GST rate finder</li><li>#15 TDS rate chart &amp; section finder</li><li>#16 GST due-date calendar</li><li>#17 Income tax calculator</li><li>#18 HRA calculator</li><li>#19 GST late fee &amp; interest</li><li>#20 GSTIN validator</li><li>#21 MSME classification checker</li><li>#22 E-invoice applicability checker</li><li>#23 MSME 45-day payment calculator</li><li>#24 Gratuity &amp; leave encashment</li><li>#25 EPF &amp; ESI calculator</li><li>#26 CTC to in-hand salary</li>
+        </ul>
+        <p class="small muted" style="margin:0">The largest group by search demand. Four tools pass 150K searches a month: the GST calculator (≈246K), income tax calculator (≈243K), HSN/SAC finder (179K, measured) and gratuity calculator (151K, measured). The rules change often (GST 2.0, the Income-tax Act 2025, new MSME limits), so show an "updated" date on every tool.</p>
+      </article>
+
+      <article class="card">
+        <div class="group-head"><h3>Invoices &amp; Documents</h3><span class="meta">11 tools · ≈249K searches · 11.5 days</span></div>
+        <p class="small" style="margin:0"><b>For</b> anyone who needs a correct business document as a PDF in two minutes.</p>
+        <ul class="chips">
+          <li>#2 Invoice, quotation, proforma, challan &amp; PO makers</li><li>#4 Rent receipt generator</li><li>#5 Salary slip generator</li><li>#27 Offer letter generator</li><li>#28 Experience &amp; relieving letter</li><li>#29 Price list maker</li><li>#30 Letterhead maker</li><li>#31 Credit &amp; debit notes</li><li>#32 Cash memo &amp; receipt maker</li><li>#33 Payment reminder templates</li><li>#45 Fee receipt generator</li>
+        </ul>
+        <p class="small muted" style="margin:0">One engine for the whole group: your existing GST invoice maker (line items, tax split, amount in words, print and PDF). After the first tool, each new document is mostly a new layout.</p>
+      </article>
+
+      <article class="card">
+        <div class="group-head"><h3>Shop, School &amp; Site Tools</h3><span class="meta">12 tools · ≈164K searches + barcode · 17 days</span></div>
+        <p class="small" style="margin:0"><b>For</b> shops, restaurants, warehouses, schools, builders and fleet owners running day-to-day work.</p>
+        <ul class="chips">
+          <li>#6 UPI QR code generator</li><li>#34 Barcode generator &amp; labels</li><li>#35 Discount &amp; selling price</li><li>#36 Menu QR &amp; table tent</li><li>#37 Food cost &amp; menu price</li><li>#38 Reorder level &amp; EOQ</li><li>#39 Bulk certificate generator</li><li>#40 ID card maker</li><li>#41 Construction cost &amp; materials</li><li>#42 Report card generator</li><li>#43 Fuel &amp; trip cost</li><li>#44 School timetable generator</li>
+        </ul>
+        <p class="small muted" style="margin:0">Lower search volume per tool, but each one points straight at a solution you already demo: POS, QR ordering, inventory, school ERP, construction ERP and fleet management. Link each tool to its solution page.</p>
+      </article>
+
+      <article class="card">
+        <div class="group-head"><h3>Website &amp; Marketing</h3><span class="meta">10 tools · ≈112K searches · 15 days</span></div>
+        <p class="small" style="margin:0"><b>For</b> business owners and marketers improving their website, Google listing and campaigns.</p>
+        <ul class="chips">
+          <li>#7 WhatsApp link generator</li><li>#12 Website speed &amp; SEO checker</li><li>#13 Website &amp; app cost estimator</li><li>#46 Google review link &amp; QR</li><li>#47 UTM link builder</li><li>#48 Favicon generator</li><li>#49 Schema markup generator</li><li>#50 Privacy policy for Indian sites</li><li>#51 Colour palette &amp; contrast</li><li>#52 llms.txt &amp; robots.txt</li>
+        </ul>
+        <p class="small muted" style="margin:0">The smallest group by searches and the best one for enquiries. The speed checker and cost estimator end in a fix list or a quote, which is where web development leads come from.</p>
+      </article>
+
+      <article class="card wide">
+        <div class="group-head"><h3>Creator Studio</h3><span class="meta">17 tools · ≈920K searches · 26 days</span></div>
+        <p class="small" style="margin:0"><b>For</b> YouTubers, Instagram creators and their editors, plus brands planning creator campaigns.</p>
+        <ul class="chips">
+          <li>#3 Thumbnail downloader &amp; preview</li><li>#8 Tag generator &amp; extractor</li><li>#9 Hashtag generator</li><li>#10 YouTube earnings calculator</li><li>#11 Influencer cost &amp; engagement</li><li>#53 Banner, thumbnail &amp; Shorts sizes</li><li>#54 Online teleprompter</li><li>#55 Best time to post in India</li><li>#56 Monetization tracker</li><li>#57 Channel ID finder</li><li>#58 Instagram grid planner</li><li>#59 Creator media kit</li><li>#60 Words-to-minutes timer</li><li>#61 Character counter</li><li>#62 Reels &amp; Shorts safe zones</li><li>#63 Comment picker</li><li>#64 Creator invoice</li>
+        </ul>
+        <p class="small muted" style="margin:0">The biggest group and the most measured demand: hashtags (398K), thumbnails (218K) and tags (116K) are all Ahrefs figures. Competition is the weakest here (the #1 thumbnail site is DR 34). It also feeds both sides of creator marketing: creators join your network, and brands price campaigns with you.</p>
+      </article>
+    </div>
+
+    <div class="two">
+      <div class="stack prose">
+        <h3>How to set it up on the site</h3>
+        <ul class="plain">
+          <li>"Free tools" in the header opens a menu with the five groups, using the mega-menu pattern the header already has.</li>
+          <li>Hub pages at <code>/tools/{group}</code> list their tools with a one-line description each and link to the matching services and solutions.</li>
+          <li>Tools stay at flat URLs, <code>/tools/{tool}</code>, so a tool can move between groups without a redirect. Breadcrumbs show Tools › Group › Tool.</li>
+          <li>Each tool page ends with links to two or three other tools in its group. That internal linking helps the whole group rank.</li>
+        </ul>
+      </div>
+      <div class="stack prose">
+        <h3>Order of work</h3>
+        <ul class="plain">
+          <li>The four waves above still set the order. Each wave adds tools to two or three groups.</li>
+          <li>Launch all five hub pages with wave 1, even if a group has one tool. Unbuilt tools stay off the hub until they exist, so there are no empty pages.</li>
+          <li>Creator Studio and GST, Tax &amp; Payroll hold 80% of the demand (≈2.05M of ≈2.57M searches), so they get the most tools early.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="timing">
+  <div class="wrap">
+    <div class="label">Timing</div>
+    <h2>Rent receipts are a January search</h2>
+    <div class="two">
+      <div class="chart-card">
+        <div class="chart-head"><h3>"rent receipt" searches, India, weekly</h3><span class="small muted">Google Trends index, 100 = highest point in the comparison</span></div>
+        <div class="line-chart" id="line" role="img" aria-label="Weekly Google Trends interest for rent receipt in India, November 2025 to November 2026. It rises from 11 in mid-November to a peak of 63 in the week of 4 to 10 January 2026, falls to about 11 by April, and drifts down to 5 or 6 in November 2026."></div>
+        <details>
+          <summary>Show weekly values</summary>
+          <div class="table-wrap"><table><thead><tr><th>Week</th><th class="num">Index</th></tr></thead><tbody id="line-table"></tbody></table></div>
+        </details>
+      </div>
+      <div class="stack prose">
+        <p>Salaried employees submit rent receipts to their employers for HRA between January and March. Searches rise from early December and peak in the week of 4–10 January at 63, against about 11 from April to September.</p>
+        <p>Google needs a few weeks to index and rank a new page, so the generator should be live by <b>12 December 2026</b>.</p>
+        <p>Interest in November 2026 (5–6) is about half of November 2025 (11–14). Keep this tool to one day of work.</p>
+        <p class="muted small">The same pattern applies to anything tied to the financial year: form-16 and tax-proof tools rise in January–March, and GST tools spike after each rate change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skip">
+  <div class="wrap">
+    <div class="label">What to skip</div>
+    <h2>Big numbers that would not help you</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Idea</th><th>Demand (Ahrefs, measured)</th><th>Why skip it</th></tr></thead>
+        <tbody>
+          <tr><td><b>Stylish name and fancy font generators</b></td><td>stylish name 535K, free fire name 222K (IN); font generator 432K (US)</td><td>No buyer intent, and they pull the site's topic away from business and creator services.</td></tr>
+          <tr><td><b>PDF converters, background remover, image compressor</b></td><td>jpg to pdf 4.8M, remove bg 5.8M, compress image 313K (IN)</td><td>Owned by iLovePDF (≈86M visits a month), remove.bg (≈37.5M) and iLoveIMG (≈10.2M). Heavy processing.</td></tr>
+          <tr><td><b>Reels and video downloaders</b></td><td>instagram reels download 11M (IN)</td><td>Copyright and platform-terms risk.</td></tr>
+          <tr><td><b>GST number search by name</b></td><td>search gst number by name 14K, gst number search by name 10K (IN)</td><td>Needs paid GST data access through a GSP. A free GSTIN format check answers a different question.</td></tr>
+          <tr><td><b>Live subscriber counter</b></td><td>live subscriber count 10K (IN)</td><td>Constant polling uses up the YouTube API quota.</td></tr>
+          <tr><td><b>Generic QR code generator</b></td><td>qr code generator 538K (US)</td><td>Top sites are DR 77+. Build the UPI version instead.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="cost">
+  <div class="wrap">
+    <div class="label">Cost and capacity</div>
+    <h2>What running the tools takes</h2>
+    <p class="prose">Measured in Chrome on a phone-sized screen on 17 November 2026: landing on your GST tool page takes <b>31 requests and 642 KB</b>. Scrolling it adds 24 requests (18 of them automatic link prefetches) and opening a second page adds 10. A typical visit is about <b>65 requests and 1 MB</b>. Turning prefetching off on tool pages would cut that to about 40 requests.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Resource</th><th>Free allowance</th><th>What it covers</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td><b>Vercel Hobby</b></td><td>1M CDN requests and 100 GB a month</td><td>≈15K typical visits a month (≈25K with prefetching off). Going over pauses the feature for up to 30 days. Non-commercial use only.</td><td>₹0</td></tr>
+          <tr><td><b>Vercel Pro</b></td><td>1M CDN requests and 1 TB included; the next tier gives 10M requests</td><td>≈15K typical visits included; ≈154K on the 10M tier (≈250K with prefetching off). One-day spikes don't change the bill.</td><td>$20 a month; $40 with the 10M tier</td></tr>
+          <tr><td><b>YouTube Data API v3</b></td><td>10,000 units a day; <code>videos.list</code> and <code>channels.list</code> cost 1 unit</td><td>Tag extractor, earnings calculator; about 10,000 lookups a day before caching</td><td>₹0</td></tr>
+          <tr><td><b>PageSpeed Insights API</b></td><td>25,000 queries a day</td><td>Website speed &amp; SEO checker</td><td>₹0</td></tr>
+          <tr><td><b>Claude Haiku 5.5</b> (optional)</td><td>Pay per use</td><td>AI title and description generators</td><td>≈$3–10 per 10,000 generations</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">Vercel pricing as documented in September 2026. At the base-case traffic below (≈70K visits a month, ≈4.6M requests) you need Pro with the 10M tier, or pay-as-you-go requests at about $2.20 per million in Mumbai. Search and AI crawlers also use requests, so leave headroom. The other 12 tools need no server at all.</p>
+  </div>
+</section>
+
+<section class="band" id="template">
+  <div class="wrap">
+    <div class="label">Page template</div>
+    <h2>How every tool page should be built</h2>
+    <div class="two">
+      <div class="stack prose">
+        <h3>On the page</h3>
+        <ul class="plain">
+          <li>URL <code>/tools/{slug}</code>, a <code>/tools</code> hub, and "Free tools" in the header and footer.</li>
+          <li>The tool first, above the fold, opened with a filled-in example.</li>
+          <li>A 40–60 word answer box, how it works, the formula with a worked example, FAQs from real autocomplete questions, an "Updated" date and source links (CBIC for tax tools).</li>
+          <li><code>WebApplication</code> schema with a free offer (as on the GST page), plus <code>BreadcrumbList</code> and <code>FAQPage</code>.</li>
+          <li>One next step per tool, never a gate. Example: "Need this inside your own billing system?" linking to the GST billing solution.</li>
+          <li>An optional "Send the PDF to my WhatsApp" or "Email me the fix list", stored through your existing Google Sheets form pipeline.</li>
+          <li>"Runs in your browser. Nothing is uploaded." where that is true.</li>
+        </ul>
+      </div>
+      <div class="stack prose">
+        <h3>Around the page</h3>
+        <ul class="plain">
+          <li>Track <code>tool_used</code>, <code>tool_cta_click</code> and <code>generate_lead</code> (form_type: tool) in GA4; filter Search Console by <code>/tools/</code>.</li>
+          <li>After each release: sitemap, <code>pnpm indexnow</code>, request indexing in Search Console.</li>
+          <li>Keep keywords apart: the solution page keeps "GST billing software"; <code>/tools/invoice-generator</code> takes "invoice generator".</li>
+          <li>No page per HSN code, per city or per niche variant. Google's scaled content abuse policy targets exactly that.</li>
+          <li>Links: share creator tools with partner creators, your WhatsApp channel and Discord (YouTube description links are nofollow but send real users); offer the GST tools to CA and tax bloggers; pitch the Creator Rate Card to marketing press.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sand" id="projection">
+  <div class="wrap">
+    <div class="label">Projection</div>
+    <h2>What 1.40M searches could mean at month 12</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Scenario</th><th>Where the tools rank</th><th class="num">Share of searches that click to you</th><th class="num">Visits / month</th><th class="num">Enquiries at 0.1%</th><th class="num">Enquiries at 0.3%</th></tr></thead>
+        <tbody>
+          <tr><td><b>Slow</b></td><td>Mostly page 2, a few in the top 10</td><td class="num">2%</td><td class="num">≈28,000</td><td class="num">≈28</td><td class="num">≈84</td></tr>
+          <tr><td><b>Base</b></td><td>Top 10 for most, top 3 for a few</td><td class="num">5%</td><td class="num">≈70,000</td><td class="num">≈70</td><td class="num">≈210</td></tr>
+          <tr><td><b>Strong</b></td><td>Top 3 for several of the big ones</td><td class="num">12%</td><td class="num">≈168,000</td><td class="num">≈168</td><td class="num">≈505</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">Click shares and enquiry rates are planning assumptions, not measurements. For scale: the #1 thumbnail site gets ≈255K visits from a ≈218K-search family, because it also ranks for long-tail and overseas searches. Replace the enquiry rates with your own GA4 numbers after 60 days.</p>
+  </div>
+</section>
+
+<section class="band" id="roadmap">
+  <div class="wrap">
+    <div class="label">Roadmap</div>
+    <h2>Four waves, finished by March</h2>
+    <ol class="steps">
+      <li><div class="when">Wave 1<span>17–30 Nov 2026 · 6.5 days</span></div><div><code>/tools</code> hub and template, GST calculator, invoice and quotation family, thumbnail downloader with preview. Add "Free tools" to the header.</div></li>
+      <li><div class="when">Wave 2<span>1–12 Dec 2026 · 4 days</span></div><div>Rent receipt generator (before the January peak), salary slip generator, UPI QR and WhatsApp link generators.</div></li>
+      <li><div class="when">Wave 3<span>mid-Dec 2026 – Jan 2027 · 12 days</span></div><div>Tag generator and extractor, hashtag generator, YouTube earnings calculator, influencer cost and engagement calculators. Collect rate data from the network for the Creator Rate Card.</div></li>
+      <li><div class="when">Wave 4<span>Feb – Mar 2027 · 12 days</span></div><div>Website speed and SEO checker, cost estimator (after you set price ranges), HSN/SAC and GST rate finder with verified rates. Publish the Creator Rate Card and pitch it.</div></li>
+      <li><div class="when">Review<span>April 2027</span></div><div>Search Console impressions and clicks per tool, GA4 enquiry rate per tool. Put more work into the top three and stop adding to the bottom three.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band sand" id="method">
+  <div class="wrap">
+    <div class="label">Method &amp; sources</div>
+    <h2>How the numbers were collected</h2>
+    <div class="two">
+      <div class="stack prose small">
+        <p><b>Measured volumes.</b> Ahrefs data from its public AhrefsTop pages (October 2026): each tool site's search traffic, top country, top five keywords with monthly volume and country, and Domain Rating. 100 domains were queried and 66 had data. These are Ahrefs' own estimates. Your Search Console figures will be the real ones once pages are live.</p>
+        <p><b>Estimated volumes.</b> Google Trends, India, 16 Nov 2025 – 21 Nov 2026, scaled against keywords whose Ahrefs volume is known ("gratuity calculator" 151K and "youtube thumbnail download" 102K). Trends counts every search containing the words, while Ahrefs counts the exact phrase. On four control keywords the method came out 13%, 17%, 55% and 59% below Ahrefs. Read the estimates as conservative and possibly off by up to 2×. Two anchors gave matching results for "invoice generator" (44K and 51K) and "salary slip format" (40K and 46K).</p>
+        <p><b>The 50 more ideas.</b> A second Trends pull on 17 November 2026 covered 68 more phrases with the same anchor. Checked against four smaller keywords with known Ahrefs volumes, specific multi-word phrases came out 1.2–1.9× above Ahrefs, while a short phrase with a long tail ("sac code") came out 16× above. Short phrases like that are marked Broad. Trends ignores word order, so phrases such as "jpg to webp" (mixed with "webp to jpg") were left out.</p>
+        <p><b>Site and code.</b> Read from this repository: content files, solution catalogue, SEO docs and decisions. Page weight measured on the live site on 17 November 2026. AI pricing from Anthropic's current price list.</p>
+        <p><b>To confirm before large bets:</b> check exact India volumes in Google Keyword Planner and your own domain's authority in Ahrefs Webmaster Tools (free for verified owners).</p>
+      </div>
+      <ol class="sources">
+        <li><a href="https://ahrefstop.com/websites">AhrefsTop</a>: domain traffic, keywords and Domain Rating, October 2026</li>
+        <li><a href="https://trends.google.com/trends/explore?geo=IN">Google Trends</a>, India, 12 months to November 2026</li>
+        <li><a href="https://tutorial.gst.gov.in/offlineutilities/gst_statistics/9YearsReport.pdf">GSTN: Nine years of GST report</a> (active taxpayers)</li>
+        <li><a href="https://www.newkerala.com/news/a/nearly-crore-msmes-registered-udyam-platforms-generating-38-913.htm">Udyam registrations, July 2026</a> (Ministry of MSME via IANS)</li>
+        <li><a href="https://www.business-standard.com/amp/economy/news/gst-council-adopts-two-rate-structure-with-exemptions-125090301624_1.html">Business Standard: GST Council adopts two-rate structure</a></li>
+        <li><a href="https://www.bcg.com/publications/2025/india-from-content-to-commerce-mapping-indias-creator-economy">BCG: From Content to Commerce</a> (May 2025)</li>
+        <li><a href="https://www.businesstoday.in/technology/news/story/not-everyone-making-youtube-videos-is-rich-bcg-report-reveals-harsh-truth-about-indias-creators-474634-2025-05-04">Business Today on the BCG creator figures</a></li>
+        <li><a href="https://ey.com/en_in/news/2024/04/indias-influencer-marketing-industry-estimated-to-reach-inr-3375-crore-by-2026-ey-collective-artists-networks-big-bang-social-report">EY: influencer marketing to reach ₹3,375 crore by 2026</a></li>
+        <li><a href="https://www.exchange4media.com/influence-zone-news/global-networks-scale-up-is-influencer-marketing-now-a-rs-10000-cr-market-149704.html">exchange4media: is influencer marketing a ₹10,000 crore market?</a></li>
+        <li><a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/">Ahrefs: AI Overviews reduce clicks by 58%</a> (February 2026)</li>
+        <li><a href="https://ahrefs.com/blog/the-free-tools-seo-strategy/">Ahrefs: the free tools SEO strategy</a></li>
+        <li><a href="https://www.zoho.com/in/books/academy/taxes-and-compliance/income-tax-act-tds-tcs-updates-india.html">Zoho: TDS and TCS under the Income-tax Act, 2025</a></li>
+        <li><a href="https://india-briefing.com/news/section-393-income-tax-act-2025-tds-rules-rates-compliance-guide-44450.html/">India Briefing: Section 393 of the Income-tax Act, 2025</a></li>
+        <li><a href="https://newsonair.gov.in/govt-notifies-revised-criteria-for-classifying-msmes">News on AIR: revised MSME classification criteria</a></li>
+        <li><a href="https://vercel.com/docs/plans/hobby">Vercel Hobby plan</a> and <a href="https://vercel.com/docs/limits">limits</a></li>
+        <li><a href="https://unlighthouse.dev/learn-lighthouse/pagespeed-insights-api/rate-limits">PageSpeed Insights API rate limits</a></li>
+        <li><a href="https://developers.google.com/youtube/v3/determine_quota_cost">YouTube Data API quota costs</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap"><p class="small muted" style="margin:0">Prepared for Arcade Alliance Network, Lucknow · 17 November 2026 · Figures marked "Est." are estimates; everything else is a measured third-party estimate or read from your own site.</p></div>
+</footer>
+
+<div class="tooltip" id="tip" hidden></div>
+
+<script>
+(function () {
+  var tip = document.getElementById('tip');
+  function showTip(x, y, strong, lines) {
+    tip.textContent = '';
+    var s = document.createElement('strong'); s.textContent = strong; tip.appendChild(s);
+    lines.forEach(function (l, i) { var d = document.createElement('div'); d.textContent = l; if (i > 0) d.className = 't2'; tip.appendChild(d); });
+    tip.hidden = false;
+    var r = tip.getBoundingClientRect();
+    var left = Math.min(window.innerWidth - r.width - 12, Math.max(12, x + 14));
+    var top = y - r.height - 12; if (top < 12) top = y + 16;
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  function hideTip() { tip.hidden = true; }
+
+  /* Bar chart: one series, one colour; provenance shown as text. */
+  var tools = [
+    ['Hashtag generator', 398000, 'm', 'instagram hashtags 122K · hashtags for instagram 92K · hashtag generator 72K · trending hashtags 62K · reels 50K'],
+    ['GST calculator', 246000, 'e', 'Google Trends vs "gratuity calculator" (151K)'],
+    ['Thumbnail downloader', 218000, 'm', '102K + 69K + 20K + 16K + 11K'],
+    ['HSN/SAC & GST rate finder', 179000, 'm', 'hsn code 167K · sac code 12K'],
+    ['YouTube tag generator', 116000, 'm', 'tag generator 49K · youtube tag generator 47K · tags for youtube 20K'],
+    ['Invoice & quotation makers', 95000, 'e', 'invoice generator ≈47K · quotation format ≈48K'],
+    ['Salary slip generator', 46000, 'e', 'salary slip format ≈43K · generator ≈3.3K'],
+    ['Speed & SEO checker', 41000, 'e', 'website speed test'],
+    ['UPI QR generator', 26000, 'e', 'upi qr code generator'],
+    ['Rent receipt generator', 25000, 'e', '12-month average; January peak is higher'],
+    ['WhatsApp link generator', 4700, 'e', 'whatsapp link generator'],
+    ['YouTube earnings calculator', 4400, 'e', 'youtube money calculator'],
+    ['Website & app cost estimator', 3000, 'e', 'under 3K'],
+    ['Influencer cost calculator', 1000, 'e', 'under 1K']
+  ];
+  var MAX = 400000, SPAN = 0.8;
+  function fmt(v) { return v >= 1000 ? (v % 1000 === 0 ? (v / 1000) + 'K' : (v / 1000).toFixed(1) + 'K') : String(v); }
+  function label(t) { var v = t[1]; if (t[0] === 'Website & app cost estimator') return '<3K'; if (t[0] === 'Influencer cost calculator') return '<1K'; return (t[2] === 'e' ? '≈' : '') + fmt(v); }
+  var bars = document.getElementById('bars');
+  var ticksEl = document.getElementById('ticks');
+  var gridPos = [0, 1, 2, 3, 4].map(function (k) { return k * 100000 / MAX * SPAN * 100; });
+  tools.forEach(function (t) {
+    var row = document.createElement('div');
+    row.className = 'bar-row'; row.setAttribute('role', 'listitem'); row.tabIndex = 0;
+    var src = t[2] === 'm' ? 'Measured (Ahrefs)' : 'Estimate (Google Trends)';
+    row.setAttribute('aria-label', t[0] + ': ' + label(t) + ' searches a month in India, ' + src.toLowerCase());
+    var name = document.createElement('div'); name.className = 'name'; name.textContent = t[0];
+    var track = document.createElement('div'); track.className = 'track';
+    gridPos.forEach(function (p) { var g = document.createElement('div'); g.className = 'grid-line'; g.style.left = p + '%'; track.appendChild(g); });
+    var pct = Math.max(0.4, t[1] / MAX * SPAN * 100);
+    var bar = document.createElement('div'); bar.className = 'bar'; bar.style.width = pct + '%';
+    var val = document.createElement('div'); val.className = 'bar-val'; val.style.left = pct + '%';
+    val.textContent = label(t) + (t[2] === 'e' ? ' est.' : '');
+    track.appendChild(bar); track.appendChild(val);
+    row.appendChild(name); row.appendChild(track);
+    function show(e) {
+      var x, y;
+      if (e && e.clientX !== undefined && e.type !== 'focus') { x = e.clientX; y = e.clientY; }
+      else { var r = bar.getBoundingClientRect(); x = r.right; y = r.top; }
+      showTip(x, y, label(t) + ' / month', [t[0], src, t[3]]);
+    }
+    row.addEventListener('pointermove', show);
+    row.addEventListener('pointerleave', hideTip);
+    row.addEventListener('focus', show);
+    row.addEventListener('blur', hideTip);
+    bars.appendChild(row);
+  });
+  ['0', '100K', '200K', '300K', '400K'].forEach(function (s, i) {
+    var sp = document.createElement('span'); sp.textContent = s; sp.style.left = gridPos[i] + '%'; ticksEl.appendChild(sp);
+  });
+
+  /* Line chart: rent receipt weekly index. */
+  var weeks = [["Nov 16 – 22, 2025",11],["Nov 23 – 29, 2025",14],["Nov 30 – Dec 6, 2025",16],["Dec 7 – 13, 2025",22],["Dec 14 – 20, 2025",29],["Dec 21 – 27, 2025",34],["Dec 28, 2025 – Jan 3, 2026",31],["Jan 4 – 10, 2026",63],["Jan 11 – 17, 2026",51],["Jan 18 – 24, 2026",45],["Jan 25 – 31, 2026",34],["Feb 1 – 7, 2026",34],["Feb 8 – 14, 2026",33],["Feb 15 – 21, 2026",31],["Feb 22 – 28, 2026",22],["Mar 1 – 7, 2026",20],["Mar 8 – 14, 2026",23],["Mar 15 – 21, 2026",15],["Mar 22 – 28, 2026",16],["Mar 29 – Apr 4, 2026",14],["Apr 5 – 11, 2026",13],["Apr 12 – 18, 2026",12],["Apr 19 – 25, 2026",12],["Apr 26 – May 2, 2026",11],["May 3 – 9, 2026",13],["May 10 – 16, 2026",11],["May 17 – 23, 2026",10],["May 24 – 30, 2026",10],["May 31 – Jun 6, 2026",11],["Jun 7 – 13, 2026",13],["Jun 14 – 20, 2026",13],["Jun 21 – 27, 2026",11],["Jun 28 – Jul 4, 2026",11],["Jul 5 – 11, 2026",15],["Jul 12 – 18, 2026",14],["Jul 19 – 25, 2026",15],["Jul 26 – Aug 1, 2026",16],["Aug 2 – 8, 2026",11],["Aug 9 – 15, 2026",9],["Aug 16 – 22, 2026",9],["Aug 23 – 29, 2026",10],["Aug 30 – Sep 5, 2026",10],["Sep 6 – 12, 2026",8],["Sep 13 – 19, 2026",7],["Sep 20 – 26, 2026",7],["Sep 27 – Oct 3, 2026",6],["Oct 4 – 10, 2026",8],["Oct 11 – 17, 2026",9],["Oct 18 – 24, 2026",3],["Oct 25 – 31, 2026",6],["Nov 1 – 7, 2026",5],["Nov 8 – 14, 2026",5],["Nov 15 – 21, 2026",6]];
+  var tbody = document.getElementById('line-table');
+  weeks.forEach(function (w) { var tr = document.createElement('tr'); var a = document.createElement('td'); a.textContent = w[0]; var b = document.createElement('td'); b.className = 'num'; b.textContent = w[1]; tr.appendChild(a); tr.appendChild(b); tbody.appendChild(tr); });
+
+  var host = document.getElementById('line');
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function draw() {
+    var W = Math.max(280, host.clientWidth), H = W < 480 ? 200 : 230;
+    var m = { l: 30, r: 46, t: 22, b: 26 };
+    var iw = W - m.l - m.r, ih = H - m.t - m.b, n = weeks.length, YMAX = 70;
+    var X = function (i) { return m.l + i / (n - 1) * iw; };
+    var Y = function (v) { return m.t + ih - v / YMAX * ih; };
+    host.textContent = '';
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H });
+    svg.style.height = H + 'px';
+    [0, 20, 40, 60].forEach(function (v) {
+      svg.appendChild(el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: 'var(--line)', 'stroke-width': 1 }));
+      var t = el('text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--fg-3)' }); t.textContent = v; svg.appendChild(t);
+    });
+    var prev = '', step = W < 480 ? 2 : 1, count = 0;
+    weeks.forEach(function (w, i) {
+      var mon = w[0].slice(0, 3);
+      if (mon !== prev) {
+        if (count % step === 0 && i > 0 && i < n - 2) {
+          var t = el('text', { x: X(i), y: H - 6, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--fg-3)' });
+          t.textContent = mon === 'Jan' ? 'Jan ’26' : mon; svg.appendChild(t);
+        }
+        count++; prev = mon;
+      }
+    });
+    var d = '', area = '';
+    weeks.forEach(function (w, i) { d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(w[1]).toFixed(1); });
+    area = d + 'L' + X(n - 1).toFixed(1) + ' ' + Y(0) + 'L' + X(0) + ' ' + Y(0) + 'Z';
+    svg.appendChild(el('path', { d: area, fill: 'var(--mark-wash)', stroke: 'none' }));
+    svg.appendChild(el('path', { d: d, fill: 'none', stroke: 'var(--mark)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
+    var pk = 7;
+    svg.appendChild(el('circle', { cx: X(pk), cy: Y(weeks[pk][1]), r: 4.5, fill: 'var(--mark)', stroke: 'var(--surface)', 'stroke-width': 2 }));
+    var pl = el('text', { x: X(pk) + 9, y: Y(weeks[pk][1]) + 4, 'font-size': 12, fill: 'var(--fg)', 'font-weight': 600 }); pl.textContent = 'Peak 63 · 4–10 Jan'; svg.appendChild(pl);
+    var last = n - 1;
+    svg.appendChild(el('circle', { cx: X(last), cy: Y(weeks[last][1]), r: 4.5, fill: 'var(--mark)', stroke: 'var(--surface)', 'stroke-width': 2 }));
+    var el2 = el('text', { x: X(last) + 8, y: Y(weeks[last][1]) + 4, 'font-size': 12, fill: 'var(--fg-2)' }); el2.textContent = 'Now 6'; svg.appendChild(el2);
+    var cross = el('line', { x1: 0, x2: 0, y1: m.t, y2: m.t + ih, stroke: 'var(--fg-3)', 'stroke-width': 1, visibility: 'hidden' });
+    var dot = el('circle', { r: 4.5, fill: 'var(--mark)', stroke: 'var(--surface)', 'stroke-width': 2, visibility: 'hidden' });
+    svg.appendChild(cross); svg.appendChild(dot);
+    var hit = el('rect', { x: m.l, y: m.t, width: iw, height: ih, fill: 'transparent' });
+    svg.appendChild(hit);
+    hit.addEventListener('pointermove', function (e) {
+      var r = svg.getBoundingClientRect();
+      var i = Math.round((e.clientX - r.left - m.l) / iw * (n - 1)); i = Math.max(0, Math.min(n - 1, i));
+      cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i)); cross.setAttribute('visibility', 'visible');
+      dot.setAttribute('cx', X(i)); dot.setAttribute('cy', Y(weeks[i][1])); dot.setAttribute('visibility', 'visible');
+      showTip(e.clientX, e.clientY, 'Index ' + weeks[i][1], [weeks[i][0]]);
+    });
+    hit.addEventListener('pointerleave', function () { cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); hideTip(); });
+    host.appendChild(svg);
+  }
+  draw();
+  if ('ResizeObserver' in window) { var rt; new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(draw, 80); }).observe(host); }
+  window.addEventListener('scroll', hideTip, { passive: true });
+})();
+</script>
+</body>
+</html>

@@ -17,7 +17,9 @@ function getLimiter(): Ratelimit | null {
     url && token
       ? new Ratelimit({
           redis: new Redis({ url, token }),
-          limiter: Ratelimit.slidingWindow(5, '10 m'),
+          // fixedWindow uses one Redis round-trip per check (slidingWindow reads two buckets) — fewer Upstash
+          // commands for the same 5-per-10-min limit, which matters once tool traffic shares this database (D-088).
+          limiter: Ratelimit.fixedWindow(5, '10 m'),
           prefix: 'aan:forms',
         })
       : null;
