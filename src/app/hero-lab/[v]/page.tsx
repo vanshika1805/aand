@@ -72,7 +72,6 @@ const variants = {
 type Key = keyof typeof variants;
 
 export const dynamicParams = false;
-export const revalidate = 86400;
 
 export function generateStaticParams() {
   return Object.keys(variants).map((v) => ({ v }));

@@ -28,7 +28,6 @@ import { PrototypeCard } from '@/components/prototypes/PrototypeCard';
 import { deskItems } from '@/components/prototypes/desk-items';
 import { Rail } from '@/components/portfolio/Rail';
 
-export const revalidate = 86400;
 
 export const metadata: Metadata = pageMetadata({
   title: 'Portfolio — Creator Videos, Websites, Apps & Software Demos',

@@ -14,7 +14,6 @@ import { ScrubText } from '@/components/motion/ScrubText';
 import { StatsSection } from '@/components/sections/StatsSection';
 import { CtaBand } from '@/components/sections/CtaBand';
 
-export const revalidate = 86400;
 
 export const metadata: Metadata = pageMetadata({
   title: 'About Us — Development & Creator Studio in Lucknow, India',

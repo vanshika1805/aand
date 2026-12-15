@@ -21,7 +21,7 @@ import { ReviewsWall } from '@/components/sections/ReviewsWall';
 import { CtaBand } from '@/components/sections/CtaBand';
 
 export const dynamicParams = false;
-export const revalidate = 86400;
+
 
 interface Props {
   params: Promise<{ slug: string }>;

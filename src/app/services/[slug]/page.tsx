@@ -13,7 +13,6 @@ import { ServiceView } from '@/components/pages/ServiceView';
  * URLs are unchanged from the old site: /services/<slug>.
  */
 export const dynamicParams = false;
-export const revalidate = 86400;
 
 interface Props {
   params: Promise<{ slug: string }>;
