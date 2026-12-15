@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { submitProject } from '@/app/actions/forms';
 import { budgets, timelines } from '@/lib/forms/options';
 import { site } from '@/content/site';
 import { FormShell } from './FormShell';
-import { ChoiceGroup, Field, SelectField, TextArea } from './Fields';
+import { Checkbox, ChoiceGroup, Field, SelectField, TextArea } from './Fields';
 
 interface Props {
   groups: { label: string; options: { value: string; label: string }[] }[];
@@ -64,6 +65,13 @@ export function ProjectForm({ groups }: Props) {
         placeholder="What are you building or promoting? Who is it for? What does success look like?"
       />
       <TextArea name="additionalRequirements" label="Links or references" rows={3} placeholder="Optional — current website, competitors, examples you like…" />
+      <Checkbox name="consent" required>
+        I agree that {site.name} may use the details I provide to respond to my enquiry, as described in the{' '}
+        <Link prefetch={false} href="/privacy" className="font-medium text-fg underline underline-offset-2">
+          Privacy Policy
+        </Link>
+        .
+      </Checkbox>
     </FormShell>
   );
 }

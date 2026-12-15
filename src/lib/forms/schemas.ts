@@ -49,6 +49,17 @@ const optionalUrl = z
 
 const oneOf = <T extends readonly [string, ...string[]]>(values: T, message: string) => z.enum(values, message);
 
+/**
+ * A required tick-box, for DPDP/GDPR consent and the 18+ confirmation. An unchecked box is simply absent
+ * from the submitted FormData, so `undefined` must fail; a checked box arrives as the string "on". The
+ * parsed value is normalised to `true` so the submission payload carries a clear record that it was given.
+ */
+const agreement = (message: string) =>
+  z
+    .unknown()
+    .refine((v) => v === 'on' || v === true || v === 'true', message)
+    .transform(() => true as const);
+
 const serviceSlugs = [...services.map((s) => s.slug), 'not-sure'] as unknown as [string, ...string[]];
 
 // ─── Schemas (field names match the old Google Sheets columns) ────────────
@@ -61,6 +72,7 @@ export const contactSchema = z.object({
     'Please choose what this is about',
   ),
   message: z.string().trim().min(10, 'Please tell us a little more (10+ characters)').max(3000, 'Please keep it under 3,000 characters'),
+  consent: agreement('Please agree to the privacy policy so we can reply'),
 });
 
 export const projectSchema = z.object({
@@ -79,6 +91,7 @@ export const projectSchema = z.object({
   additionalRequirements: optionalText(1500),
   /** Solution page the visitor came from (D-052), if any */
   solution: optionalText(100),
+  consent: agreement('Please agree to the privacy policy so we can reply'),
 });
 
 export const creatorSchema = z.object({
@@ -97,6 +110,8 @@ export const creatorSchema = z.object({
   portfolioUrl: optionalUrl,
   bio: z.string().trim().min(20, 'Tell us a bit about your channel (20+ characters)').max(1500),
   collaborationInterest: optionalText(800),
+  ageConfirm: agreement('You must be 18 or older to apply'),
+  consent: agreement('Please agree to the privacy policy so we can review your application'),
 });
 
 export const careerSchema = z.object({
@@ -118,6 +133,8 @@ export const careerSchema = z.object({
     .trim()
     .min(30, 'Please tell us a little about yourself (30+ characters)')
     .max(2500, 'Please keep it under 2,500 characters'),
+  ageConfirm: agreement('You must be 18 or older to apply'),
+  consent: agreement('Please agree to the privacy policy so we can review your application'),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

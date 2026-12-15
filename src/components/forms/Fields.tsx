@@ -159,6 +159,55 @@ export const SelectField = forwardRef<
   );
 });
 
+/**
+ * A single required tick-box, used for the privacy-policy consent and the 18+ confirmation (DPDP/GDPR).
+ * An unchecked box is left out of the submission, so the server-side schema reports the error, which is
+ * shown here and focused like any other field.
+ */
+export function Checkbox({
+  name,
+  required,
+  children,
+  className,
+}: {
+  name: string;
+  required?: boolean;
+  children: ReactNode;
+  className?: string;
+}) {
+  const error = useFieldError(name);
+  const id = `f-${name}`;
+  return (
+    <div className={cx('field', className)}>
+      <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-fg-2">
+        <input
+          id={id}
+          name={name}
+          type="checkbox"
+          required={required}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-err` : undefined}
+          className="mt-0.5 size-4 shrink-0"
+        />
+        <span>
+          {children}
+          {required && (
+            <span className="text-accent-text" aria-hidden="true">
+              {' '}
+              *
+            </span>
+          )}
+        </span>
+      </label>
+      {error && (
+        <p id={`${id}-err`} className="field-error">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /** Radio (single) or checkbox (multiple) choices rendered as selectable chips. */
 export function ChoiceGroup({
   name,

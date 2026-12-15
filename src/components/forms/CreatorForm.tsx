@@ -1,9 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { submitCreator } from '@/app/actions/forms';
 import { contentTypes, followerRanges, platforms } from '@/lib/forms/options';
+import { site } from '@/content/site';
 import { FormShell } from './FormShell';
-import { ChoiceGroup, Field, SelectField, TextArea } from './Fields';
+import { Checkbox, ChoiceGroup, Field, SelectField, TextArea } from './Fields';
 
 export function CreatorForm() {
   return (
@@ -32,6 +34,17 @@ export function CreatorForm() {
       </div>
       <TextArea name="bio" label="Tell us about your channel" required placeholder="Your content, audience and highlights so far…" />
       <TextArea name="collaborationInterest" label="Brands or collaborations you'd love" rows={3} placeholder="Optional" />
+      <Checkbox name="ageConfirm" required>
+        I confirm I am 18 years of age or older.
+      </Checkbox>
+      <Checkbox name="consent" required>
+        I agree that {site.name} may use the details I provide to review and respond to my application, as described
+        in the{' '}
+        <Link prefetch={false} href="/privacy" className="font-medium text-fg underline underline-offset-2">
+          Privacy Policy
+        </Link>
+        .
+      </Checkbox>
     </FormShell>
   );
 }

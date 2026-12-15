@@ -1,9 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { submitCareer } from '@/app/actions/forms';
 import { availabilityOptions, experienceLevels, hourlyRates, skills } from '@/lib/forms/options';
+import { site } from '@/content/site';
 import { FormShell } from './FormShell';
-import { ChoiceGroup, Field, SelectField, TextArea } from './Fields';
+import { Checkbox, ChoiceGroup, Field, SelectField, TextArea } from './Fields';
 
 export function CareerForm() {
   return (
@@ -30,6 +32,17 @@ export function CareerForm() {
         <Field name="github" label="GitHub / Behance / Dribbble" type="url" placeholder="Optional" />
       </div>
       <TextArea name="coverLetter" label="Why you?" required rows={6} placeholder="Your experience, best projects and what you'd like to work on…" />
+      <Checkbox name="ageConfirm" required>
+        I confirm I am 18 years of age or older.
+      </Checkbox>
+      <Checkbox name="consent" required>
+        I agree that {site.name} may use the details I provide to review and respond to my application, as described
+        in the{' '}
+        <Link prefetch={false} href="/privacy" className="font-medium text-fg underline underline-offset-2">
+          Privacy Policy
+        </Link>
+        .
+      </Checkbox>
     </FormShell>
   );
 }

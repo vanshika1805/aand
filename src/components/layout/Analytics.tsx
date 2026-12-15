@@ -22,10 +22,13 @@ export const CONSENT_KEY = 'aan-analytics-consent';
 const LIVE_HOST = new URL(SITE_URL).hostname.replace(/^www\./, '');
 export const isLiveHost = (host: string) => host === LIVE_HOST || host.endsWith(`.${LIVE_HOST}`);
 
-/** EEA, UK and Switzerland: no analytics cookies until the visitor agrees (GDPR, UK GDPR/PECR, FADP). */
+/**
+ * No analytics cookies until the visitor agrees: EEA, UK and Switzerland (GDPR, UK GDPR/PECR, FADP) and
+ * India (DPDP Act, 2023 — consent before processing). Other countries are not gated.
+ */
 const CONSENT_REGIONS = [
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
-  'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH',
+  'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH', 'IN',
 ];
 
 export function trackEvent(name: string, params?: Record<string, unknown>) {

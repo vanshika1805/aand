@@ -1,10 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { submitContact } from '@/app/actions/forms';
 import { inquiryTypes } from '@/lib/forms/options';
 import { site } from '@/content/site';
 import { FormShell } from './FormShell';
-import { ChoiceGroup, Field, TextArea } from './Fields';
+import { Checkbox, ChoiceGroup, Field, TextArea } from './Fields';
 
 export function ContactForm() {
   return (
@@ -16,6 +17,13 @@ export function ContactForm() {
       </div>
       <Field name="company" label="Company or channel" autoComplete="organization" placeholder="Optional" />
       <TextArea name="message" label="Message" required placeholder="Tell us what you need, your goals and any deadlines…" rows={6} />
+      <Checkbox name="consent" required>
+        I agree that {site.name} may use the details I provide to respond to my enquiry, as described in the{' '}
+        <Link prefetch={false} href="/privacy" className="font-medium text-fg underline underline-offset-2">
+          Privacy Policy
+        </Link>
+        .
+      </Checkbox>
     </FormShell>
   );
 }

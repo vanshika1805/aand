@@ -33,6 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/tools', '2026-11-19', 0.9, 'weekly'),
     ...toolGroups.map((g) => page(`/tools/${g.slug}`, '2026-11-19', 0.8)),
     ...tools.map((t) => page(`/tools/${t.slug}`, t.updated, 0.8)),
+    // Video store (D-089): one hub page; products are in-page anchors, not separate URLs
+    page('/store', '2026-12-06', 0.8, 'weekly'),
     // HSN chapter pages and the SAC list (D-084)
     ...liveChapters().map((c) => page(hsnSubHref(chapterSub(c.code)), '2026-11-18', 0.5)),
     page(hsnSubHref(SAC_SUB), '2026-11-18', 0.6),

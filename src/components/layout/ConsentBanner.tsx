@@ -4,8 +4,11 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { CONSENT_KEY, GA_ID, isLiveHost } from './Analytics';
 
-/** Browser time zones in the EEA, UK and Switzerland (plus nearby European zones — asking there is harmless). */
-const EUROPE_TZ = /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Asia\/(Nicosia|Famagusta)|Arctic\/Longyearbyen)/;
+/**
+ * Browser time zones where we ask before using analytics cookies: the EEA, UK and Switzerland (plus nearby
+ * European zones — asking there is harmless) and India (Asia/Kolkata, legacy Asia/Calcutta) for the DPDP Act.
+ */
+const ASK_TZ = /^(Europe\/|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)|Asia\/(Nicosia|Famagusta|Kolkata|Calcutta)|Arctic\/Longyearbyen)/;
 
 /** Fired by the footer's "Cookie settings" button to show the banner again. */
 const OPEN_EVENT = 'aan:consent-open';
@@ -31,7 +34,7 @@ export function ConsentBanner() {
         // storage blocked: ask again on each visit rather than assume consent
       }
       const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
-      if (!stored && EUROPE_TZ.test(zone)) timer = window.setTimeout(reopen, 800);
+      if (!stored && ASK_TZ.test(zone)) timer = window.setTimeout(reopen, 800);
     }
     return () => {
       window.removeEventListener(OPEN_EVENT, reopen);

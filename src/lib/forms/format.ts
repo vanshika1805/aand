@@ -45,6 +45,8 @@ const LABELS: Record<string, string> = {
   bio: 'About the channel',
   collaborationInterest: 'Collaboration interest',
   coverLetter: 'Cover letter',
+  ageConfirm: 'Age confirmed',
+  consent: 'Consent',
   page: 'Sent from',
   timestamp: 'Received',
 };
@@ -65,6 +67,8 @@ export const isUrl = (v: string) => /^https?:\/\//i.test(v);
 
 function displayValue(key: string, raw: unknown): string {
   const v = text(raw).trim();
+  if (key === 'consent') return raw === true || v === 'true' ? 'Agreed to privacy policy' : '';
+  if (key === 'ageConfirm') return raw === true || v === 'true' ? '18 or older' : '';
   if (key === 'inquiryType') return inquiryTypes.find((i) => i.value === v)?.label ?? v;
   if (key === 'timestamp') {
     const d = new Date(v);

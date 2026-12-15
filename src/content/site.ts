@@ -22,6 +22,8 @@ export const site = {
 
   /** The one business email, everywhere on the site (owner, 3 Nov 2026, D-074). */
   email: 'contact@arcadealliancenetwork.com',
+  /** Grievance / data-protection contact for DPDP & privacy requests (privacy policy). Create this mailbox. */
+  privacyEmail: 'privacy@arcadealliancenetwork.com',
   phone: '+91 91610 98406',
   phoneHref: 'tel:+919161098406',
   whatsappNumber: '919161098406',
